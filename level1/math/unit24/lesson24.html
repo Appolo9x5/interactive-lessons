@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرِّيَاضِيَّاتُ – السَّنَةُ الأُولَى – الدَّرْسُ 24: أُجَنِّدُ مَعَارِفِي -1- + الحَصِيلَةُ -1-</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- استيراد خط تجوال وكايرو لدعم التشكيل الكامل والوضوح العالي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --secondary: #f59e0b;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 50%, #f0fdf4 100%);
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      line-height: 1.85;
+    }
+
+    /* عزل الاتجاه الصارم للعمليات الحسابية والأعداد */
+    .ltr-math {
+      direction: ltr !important;
+      display: inline-block;
+      unicode-bidi: isolate;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+    }
+
+    /* تنسيق التمارين المقفلة للتسلسل الإلزامي */
+    .exercise-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .exercise-locked {
+      opacity: 0.55;
+      pointer-events: none;
+      filter: grayscale(0.35);
+      user-select: none;
+    }
+
+    .exercise-locked::after {
+      content: "🔒 أَكْمِلِ التَّمْرِينَ السَّابِقَ أَوَّلاً لِفَتْحِ هَذَا التَّمْرِينِ";
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #334155;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* تلوين الإجابات بعد التحقق */
+    .ans-correct {
+      background-color: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #14532d !important;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25) !important;
+    }
+
+    .ans-wrong {
+      background-color: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #7f1d1d !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+    }
+
+    /* حقول الإدخال الرقمية */
+    .math-input {
+      direction: ltr;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      border: 3px solid #94a3b8;
+      border-radius: 0.85rem;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .math-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
+    }
+
+    /* أزرار التفاعل */
+    .btn-check {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: white;
+      font-weight: 800;
+      border-radius: 1rem;
+      padding: 0.7rem 1.75rem;
+      box-shadow: 0 4px 0 #075985;
+      transition: transform 0.1s, box-shadow 0.1s;
+      cursor: pointer;
+    }
+
+    .btn-check:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .btn-check:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #075985;
+    }
+
+    .btn-check:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    /* مناطق التلوين في SVG الصاروخ */
+    .rocket-zone {
+      cursor: pointer;
+      transition: opacity 0.2s, stroke-width 0.2s;
+    }
+
+    .rocket-zone:hover {
+      opacity: 0.88;
+    }
+
+    /* عناصر قابلة للشطب */
+    .slashable-item {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .slashable-item:hover {
+      transform: scale(1.06);
+    }
+
+    /* تحسين عرض الأرقام بدون أسهم افتراضية مزعجة */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+      font-family: 'Cairo', sans-serif;
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto 30px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+      font-family: 'Cairo', sans-serif;
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- ========================================
+       نافذة قفل الاشتراك الإجباري
+       ======================================== -->
+  <div id="sub-lock-screen">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+      <div class="lock-desc">
+        لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+      </div>
+      <a href="https://t.me/c/4456852024" target="_blank" class="btn-channel">
+        📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+      </a>
+      <button class="btn-check-sub" onclick="verifySubscription()">
+        ✅ تَأْكِيدُ الاِشْتِرَاكِ
+      </button>
+      <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي الترحيبي -->
+  <header class="bg-gradient-to-l from-sky-600 via-blue-600 to-indigo-600 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="bg-amber-400 text-slate-900 font-black px-3 py-1 rounded-xl text-sm sm:text-base shadow">
+          السَّنَةُ الأُولَى ابْتِدَائِي
+        </span>
+        <h1 class="text-lg sm:text-2xl font-black tracking-wide">
+          الدَّرْسُ <span class="ltr-math">24</span> : أُجَنِّدُ مَعَارِفِي <span class="ltr-math">-1-</span> + الحَصِيلَةُ <span class="ltr-math">-1-</span>
+        </h1>
+      </div>
+      <div class="flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl text-sm font-bold">
+        <span>الصَّفْحَتَانِ:</span>
+        <span class="ltr-math bg-white text-sky-800 px-2 py-0.5 rounded-lg">35 - 36</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 mt-6 space-y-10">
+
+    <!-- =====================================================================
+         القسم الأول: أُجَنِّدُ مَعَارِفِي -1- (صفحة 35)
+    ====================================================================== -->
+    <section id="section-stage1" class="bg-white rounded-3xl shadow-xl border-4 border-amber-300 overflow-hidden">
+      <!-- عنوان المحطة الأولى -->
+      <div class="bg-gradient-to-l from-amber-400 to-orange-400 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="bg-white text-orange-600 w-10 h-10 rounded-2xl flex items-center justify-center font-black text-xl shadow">
+            🌟
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+            أُجَنِّدُ مَعَارِفِي <span class="ltr-math">-1-</span>
+          </h2>
+        </div>
+        <span class="bg-white/90 text-orange-800 font-extrabold px-3 py-1 rounded-xl text-sm">
+          صَفْحَةُ <span class="ltr-math">35</span>
+        </span>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-8">
+        <!-- المشهد الافتتاحي: قصة العائلة والغابة (SVG متكامل) -->
+        <div class="bg-emerald-50/70 rounded-2xl p-4 sm:p-5 border-2 border-emerald-200">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+            <!-- حوار العائلة -->
+            <div class="space-y-3">
+              <div class="bg-white rounded-2xl p-3.5 shadow-sm border-r-4 border-sky-500">
+                <span class="inline-block bg-sky-100 text-sky-800 font-extrabold text-xs px-2.5 py-0.5 rounded-full mb-1">
+                  👨 الأَبُ:
+                </span>
+                <p class="text-base sm:text-lg font-bold text-slate-800">
+                  «غَدًا يَوْمُ عُطْلَةٍ، حَضِّرُوا مَا يَلْزَمُكُمْ. سَنَقْضِي يَوْمًا مُمْتِعًا بِالْغَابَةِ.»
+                </p>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 shadow-sm border-r-4 border-amber-500">
+                <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs px-2.5 py-0.5 rounded-full mb-1">
+                  👧👦 الأَطْفَالُ:
+                </span>
+                <p class="text-base sm:text-lg font-bold text-slate-800">
+                  «آه... شُكْرًا أَبِي.»
+                </p>
+                <p class="text-base sm:text-lg font-bold text-slate-800 mt-1">
+                  «هَيَّا بِنَا نُحَضِّرُ لَوَازِمَنَا. الطَّرِيقُ طَوِيلَةٌ عَلَيْنَا أَنْ نَنْهَضَ بَاكِرًا.»
+                </p>
+              </div>
+            </div>
+
+            <!-- رسم SVG لمشهد الغابة ومباراة كرة القدم بين الفريق الأحمر والأخضر -->
+            <div class="bg-white rounded-2xl p-2 shadow-sm border border-emerald-200">
+              <svg viewBox="0 0 520 230" class="w-full h-auto rounded-xl" aria-label="مشهد الأطفال يلعبون كرة القدم في الغابة">
+                <!-- السماء والعشب -->
+                <rect x="0" y="0" width="520" height="145" fill="#e0f2fe" />
+                <ellipse cx="260" cy="180" rx="250" ry="65" fill="#bef264" />
+                <ellipse cx="260" cy="188" rx="220" ry="45" fill="#fde047" opacity="0.55" />
+                <!-- شمس لطيفة -->
+                <circle cx="465" cy="40" r="24" fill="#facc15" />
+                <!-- أشجار الغابة -->
+                <g>
+                  <rect x="42" y="105" width="10" height="35" fill="#78350f" />
+                  <polygon points="47,35 20,110 74,110" fill="#15803d" />
+                  <polygon points="47,55 24,110 70,110" fill="#16a34a" />
+
+                  <rect x="112" y="95" width="12" height="45" fill="#78350f" />
+                  <polygon points="118,22 86,102 150,102" fill="#166534" />
+                  <polygon points="118,45 90,102 146,102" fill="#22c55e" />
+
+                  <rect x="205" y="100" width="10" height="38" fill="#78350f" />
+                  <polygon points="210,30 182,105 238,105" fill="#15803d" />
+
+                  <rect x="305" y="95" width="12" height="42" fill="#78350f" />
+                  <polygon points="311,25 280,102 342,102" fill="#166534" />
+
+                  <rect x="395" y="102" width="10" height="36" fill="#78350f" />
+                  <polygon points="400,32 372,108 428,108" fill="#16a34a" />
+                </g>
+
+                <!-- لاعبو الفريق الأحمر (قمصان حمراء) -->
+                <g transform="translate(95, 130)">
+                  <circle cx="15" cy="12" r="10" fill="#fed7aa" />
+                  <path d="M5,10 Q15,-2 25,10" fill="#1e293b" />
+                  <rect x="6" y="22" width="18" height="22" rx="4" fill="#ef4444" />
+                  <rect x="7" y="44" width="16" height="10" fill="#1e293b" />
+                  <line x1="10" y1="54" x2="6" y2="68" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+                  <line x1="20" y1="54" x2="26" y2="66" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+                </g>
+
+                <g transform="translate(160, 145)">
+                  <circle cx="15" cy="12" r="10" fill="#fed7aa" />
+                  <path d="M5,10 Q15,-2 25,10" fill="#78350f" />
+                  <rect x="6" y="22" width="18" height="22" rx="4" fill="#ef4444" />
+                  <rect x="7" y="44" width="16" height="10" fill="#1e293b" />
+                  <line x1="10" y1="54" x2="4" y2="68" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+                  <line x1="20" y1="54" x2="26" y2="68" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+                </g>
+
+                <!-- لاعبو الفريق الأخضر (قمصان خضراء) -->
+                <g transform="translate(245, 142)">
+                  <circle cx="15" cy="12" r="10" fill="#fed7aa" />
+                  <path d="M5,10 Q15,-2 25,10" fill="#0f172a" />
+                  <rect x="6" y="22" width="18" height="22" rx="4" fill="#22c55e" />
+                  <rect x="7" y="44" width="16" height="10" fill="#1e293b" />
+                  <line x1="10" y1="54" x2="8" y2="68" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+                  <line x1="20" y1="54" x2="24" y2="68" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+                </g>
+
+                <g transform="translate(335, 138)">
+                  <circle cx="15" cy="12" r="10" fill="#fed7aa" />
+                  <path d="M5,10 Q15,-2 25,10" fill="#451a03" />
+                  <rect x="6" y="22" width="18" height="22" rx="4" fill="#22c55e" />
+                  <rect x="7" y="44" width="16" height="10" fill="#1e293b" />
+                  <line x1="10" y1="54" x2="5" y2="68" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+                  <line x1="20" y1="54" x2="26" y2="65" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+                </g>
+
+                <!-- كرة القدم -->
+                <circle cx="305" cy="195" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                <polygon points="305,190 301,194 303,199 307,199 309,194" fill="#0f172a" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 1 (أجند معارفي): مقارنة نتيجتي الفريقين
+        ================================================================ -->
+        <div id="ex-s1-1" class="exercise-card bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-white ml-2 text-lg">1</span>
+              الْفَرِيقُ الأَحْمَرُ <span class="ltr-math bg-red-100 text-red-700 px-2.5 py-0.5 rounded-lg mx-1">7</span>
+              وَالْفَرِيقُ الأَخْضَرُ <span class="ltr-math bg-green-100 text-green-700 px-2.5 py-0.5 rounded-lg mx-1">12</span> ، مَنِ الْفَائِزُ ؟
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto my-4">
+            <button type="button" data-team="red" onclick="selectTeam('red')"
+              class="team-choice flex items-center justify-between p-4 rounded-2xl border-3 border-red-300 bg-white hover:bg-red-50 transition shadow-sm cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center font-black text-lg">👕</span>
+                <span class="text-xl font-black text-red-700">الْفَرِيقُ الأَحْمَرُ</span>
+              </div>
+              <span class="ltr-math text-2xl font-black bg-red-100 text-red-800 px-3 py-1 rounded-xl">7</span>
+            </button>
+
+            <button type="button" data-team="green" onclick="selectTeam('green')"
+              class="team-choice flex items-center justify-between p-4 rounded-2xl border-3 border-emerald-300 bg-white hover:bg-emerald-50 transition shadow-sm cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-black text-lg">👕</span>
+                <span class="text-xl font-black text-emerald-700">الْفَرِيقُ الأَخْضَرُ</span>
+              </div>
+              <span class="ltr-math text-2xl font-black bg-emerald-100 text-emerald-800 px-3 py-1 rounded-xl">12</span>
+            </button>
+          </div>
+
+          <div id="feedback-s1-1" class="hidden text-center font-extrabold text-lg p-3 rounded-xl mb-3"></div>
+
+          <div class="flex justify-center mt-4">
+            <button id="btn-s1-1" type="button" onclick="checkExS1_1()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ الإِجَابَةِ
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 2 (أجند معارفي): تلوين الصورة حسب نتائج الطرح
+        ================================================================ -->
+        <div id="ex-s1-2" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-white ml-2 text-lg">2</span>
+              لَوِّنِ الصُّورَةَ حَسْبَ نَتَائِجِ الطَّرْحِ.
+            </h3>
+            <p class="text-sm sm:text-base text-slate-600 font-bold mt-1">
+              اخْتَرِ اللَّوْنَ الْمُنَاسِبَ لِلنَّتِيجَةِ مِنَ اللَّوْحَةِ، ثُمَّ انْقُرْ عَلَى كُلِّ جُزْءٍ فِي الرَّسْمِ لِتَلْوِينِهِ:
+            </p>
+          </div>
+
+          <!-- لوحة الألوان التفاعلية (Palette) -->
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 bg-white p-3.5 rounded-2xl border-2 border-slate-200 shadow-inner mb-5">
+            <button type="button" onclick="pickRocketColor('#38bdf8', 0, this)"
+              class="palette-btn ring-4 ring-sky-400 scale-105 flex items-center gap-2.5 px-4 py-2 rounded-xl border-2 border-sky-500 bg-sky-50 cursor-pointer transition">
+              <span class="w-7 h-7 rounded-full bg-[#38bdf8] border border-slate-400 shadow-inner"></span>
+              <span class="ltr-math text-xl font-black text-slate-800">0</span>
+              <span class="text-xs font-bold text-sky-800">(أَزْرَقُ سَمَاوِيٌّ)</span>
+            </button>
+
+            <button type="button" onclick="pickRocketColor('#facc15', 1, this)"
+              class="palette-btn flex items-center gap-2.5 px-4 py-2 rounded-xl border-2 border-yellow-400 bg-yellow-50 cursor-pointer transition">
+              <span class="w-7 h-7 rounded-full bg-[#facc15] border border-slate-400 shadow-inner"></span>
+              <span class="ltr-math text-xl font-black text-slate-800">1</span>
+              <span class="text-xs font-bold text-yellow-800">(أَصْفَرُ)</span>
+            </button>
+
+            <button type="button" onclick="pickRocketColor('#4ade80', 2, this)"
+              class="palette-btn flex items-center gap-2.5 px-4 py-2 rounded-xl border-2 border-green-400 bg-green-50 cursor-pointer transition">
+              <span class="w-7 h-7 rounded-full bg-[#4ade80] border border-slate-400 shadow-inner"></span>
+              <span class="ltr-math text-xl font-black text-slate-800">2</span>
+              <span class="text-xs font-bold text-green-800">(أَخْضَرُ)</span>
+            </button>
+
+            <button type="button" onclick="pickRocketColor('#f87171', 3, this)"
+              class="palette-btn flex items-center gap-2.5 px-4 py-2 rounded-xl border-2 border-red-400 bg-red-50 cursor-pointer transition">
+              <span class="w-7 h-7 rounded-full bg-[#f87171] border border-slate-400 shadow-inner"></span>
+              <span class="ltr-math text-xl font-black text-slate-800">3</span>
+              <span class="text-xs font-bold text-red-800">(أَحْمَرُ)</span>
+            </button>
+          </div>
+
+          <!-- رسم SVG تفاعلي لصاروخ الفضاء والنجوم والكواكب (11 منطقة) -->
+          <div class="max-w-xl mx-auto bg-indigo-950 p-3 rounded-3xl shadow-lg border-4 border-indigo-200">
+            <svg id="rocket-svg" viewBox="0 0 460 400" class="w-full h-auto rounded-2xl select-none">
+              <!-- خلفية الفضاء -->
+              <rect x="0" y="0" width="460" height="400" fill="#1e1b4b" />
+              <!-- نجوم صغيرة للزينة -->
+              <circle cx="40" cy="40" r="2.5" fill="#fef08a" />
+              <circle cx="415" cy="50" r="3" fill="#fef08a" />
+              <circle cx="55" cy="340" r="2.5" fill="#fef08a" />
+              <circle cx="420" cy="355" r="3" fill="#fef08a" />
+
+              <!-- 7. نجمة علوية يسار: 3 - 3 = 0 -->
+              <g class="rocket-zone" data-zone="z7" data-expected="0" onclick="paintZone('z7')">
+                <polygon id="path-z7" points="85,45 96,72 125,75 103,94 110,122 85,107 60,122 67,94 45,75 74,72"
+                  fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+                <text x="85" y="92" text-anchor="middle" direction="ltr" font-size="16" font-weight="900" fill="#0f172a" pointer-events="none">3 - 3</text>
+              </g>
+
+              <!-- 8. كوكب علوي يمين: 3 - 3 = 0 -->
+              <g class="rocket-zone" data-zone="z8" data-expected="0" onclick="paintZone('z8')">
+                <circle id="path-z8" cx="370" cy="85" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+                <ellipse cx="370" cy="85" rx="52" ry="11" fill="none" stroke="#cbd5e1" stroke-width="4" transform="rotate(-18 370 85)" pointer-events="none" />
+                <text x="370" y="91" text-anchor="middle" direction="ltr" font-size="17" font-weight="900" fill="#0f172a" pointer-events="none">3 - 3</text>
+              </g>
+
+              <!-- 9. نجمة وسطى يسار: 2 - 2 = 0 -->
+              <g class="rocket-zone" data-zone="z9" data-expected="0" onclick="paintZone('z9')">
+                <polygon id="path-z9" points="70,180 79,200 101,202 84,216 89,237 70,226 51,237 56,216 39,202 61,200"
+                  fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+                <text x="70" y="216" text-anchor="middle" direction="ltr" font-size="15" font-weight="900" fill="#0f172a" pointer-events="none">2 - 2</text>
+              </g>
+
+              <!-- 10. كوكب سفلي يسار: 2 - 2 = 0 -->
+              <g class="rocket-zone" data-zone="z10" data-expected="0" onclick="paintZone('z10')">
+                <circle id="path-z10" cx="85" cy="315" r="32" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+                <text x="85" y="321" text-anchor="middle" direction="ltr" font-size="17" font-weight="900" fill="#0f172a" pointer-events="none">2 - 2</text>
+              </g>
+
+              <!-- 11. نجمة سفلية يمين: 1 - 1 = 0 -->
+              <g class="rocket-zone" data-zone="z11" data-expected="0" onclick="paintZone('z11')">
+                <polygon id="path-z11" points="385,260 396,285 424,288 403,306 409,333 385,319 361,333 367,306 346,288 374,285"
+                  fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+                <text x="385" y="304" text-anchor="middle" direction="ltr" font-size="16" font-weight="900" fill="#0f172a" pointer-events="none">1 - 1</text>
+              </g>
+
+              <!-- لهب الصاروخ (زينة ثابتة) -->
+              <path d="M195,320 Q230,395 265,320 Z" fill="#fb923c" stroke="#ea580c" stroke-width="2" />
+              <path d="M208,320 Q230,368 252,320 Z" fill="#fde047" />
+
+              <!-- 4. جناح الصاروخ الأيسر: 3 - 1 = 2 -->
+              <g class="rocket-zone" data-zone="z4" data-expected="2" onclick="paintZone('z4')">
+                <path id="path-z4" d="M175,215 L115,285 L175,295 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+                <text x="152" y="276" text-anchor="middle" direction="ltr" font-size="16" font-weight="900" fill="#0f172a" pointer-events="none">3 - 1</text>
+              </g>
+
+              <!-- 5. جناح الصاروخ الأيمن: 3 - 1 = 2 -->
+              <g class="rocket-zone" data-zone="z5" data-expected="2" onclick="paintZone('z5')">
+                <path id="path-z5" d="M285,215 L345,285 L285,295 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+                <text x="308" y="276" text-anchor="middle" direction="ltr" font-size="16" font-weight="900" fill="#0f172a" pointer-events="none">3 - 1</text>
+              </g>
+
+              <!-- 1. مقدمة الصاروخ: 5 - 2 = 3 -->
+              <g class="rocket-zone" data-zone="z1" data-expected="3" onclick="paintZone('z1')">
+                <path id="path-z1" d="M230,35 Q182,85 175,125 L285,125 Q278,85 230,35 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+                <text x="230" y="102" text-anchor="middle" direction="ltr" font-size="19" font-weight="900" fill="#0f172a" pointer-events="none">5 - 2</text>
+              </g>
+
+              <!-- 2. جسم الصاروخ العلوي: 3 - 2 = 1 -->
+              <g class="rocket-zone" data-zone="z2" data-expected="1" onclick="paintZone('z2')">
+                <rect id="path-z2" x="175" y="125" width="110" height="75" fill="#ffffff" stroke="#0f172a" stroke-width="3.5" />
+                <text x="230" y="170" text-anchor="middle" direction="ltr" font-size="20" font-weight="900" fill="#0f172a" pointer-events="none">3 - 2</text>
+              </g>
+
+              <!-- 3. جسم الصاروخ السفلي: 5 - 4 = 1 -->
+              <g class="rocket-zone" data-zone="z3" data-expected="1" onclick="paintZone('z3')">
+                <rect id="path-z3" x="175" y="200" width="110" height="75" fill="#ffffff" stroke="#0f172a" stroke-width="3.5" />
+                <text x="230" y="245" text-anchor="middle" direction="ltr" font-size="20" font-weight="900" fill="#0f172a" pointer-events="none">5 - 4</text>
+              </g>
+
+              <!-- 6. قاعدة الصاروخ: 5 - 2 = 3 -->
+              <g class="rocket-zone" data-zone="z6" data-expected="3" onclick="paintZone('z6')">
+                <polygon id="path-z6" points="175,275 285,275 270,320 190,320" fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+                <text x="230" y="304" text-anchor="middle" direction="ltr" font-size="18" font-weight="900" fill="#0f172a" pointer-events="none">5 - 2</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="feedback-s1-2" class="hidden text-center font-extrabold text-lg p-3 rounded-xl mt-4"></div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s1-2" type="button" onclick="checkExS1_2()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ التَّلْوِينِ
+            </button>
+          </div>
+        </div>
+
+        <!-- عداد المرحلة الأولى -->
+        <div class="bg-amber-100/80 border-2 border-amber-300 rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-2 font-extrabold text-base sm:text-lg">
+          <span class="text-amber-900">📊 حَصِيلَةُ «أُجَنِّدُ مَعَارِفِي <span class="ltr-math">-1-</span>»:</span>
+          <div class="flex items-center gap-4">
+            <span class="text-emerald-700 bg-white px-3 py-1 rounded-xl shadow-sm">
+              ✓ الصَّوَابُ: <span id="stage1-correct" class="ltr-math">0</span>
+            </span>
+            <span class="text-red-700 bg-white px-3 py-1 rounded-xl shadow-sm">
+              ✗ الْخَطَأُ: <span id="stage1-wrong" class="ltr-math">0</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         القسم الثاني: الحَصِيلَةُ -1- (صفحة 36)
+    ====================================================================== -->
+    <section id="section-stage2" class="bg-white rounded-3xl shadow-xl border-4 border-sky-300 overflow-hidden">
+      <!-- عنوان المحطة الثانية -->
+      <div class="bg-gradient-to-l from-sky-500 to-cyan-500 px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-3">
+          <span class="bg-white text-sky-600 w-10 h-10 rounded-2xl flex items-center justify-center font-black text-xl shadow">
+            🏆
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black">
+            الحَصِيلَةُ <span class="ltr-math">-1-</span>
+          </h2>
+        </div>
+        <span class="bg-white/95 text-sky-800 font-extrabold px-3 py-1 rounded-xl text-sm">
+          صَفْحَةُ <span class="ltr-math">36</span>
+        </span>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-8">
+
+        <!-- ===============================================================
+             التمرين 1 (الحصيلة): اكتب العدد
+        ================================================================ -->
+        <div id="ex-s2-1" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-600 text-white ml-2 text-lg">1</span>
+            اكْتُبِ الْعَدَدَ.
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- المجموعة الأولى: 8 يعاسيب -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 flex flex-col items-center gap-4 shadow-sm">
+              <svg viewBox="0 0 320 150" class="w-full max-w-xs h-auto">
+                <rect x="4" y="4" width="312" height="142" rx="18" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="3" />
+                <!-- 8 يعاسيب ملونة في صفين (4 في الأعلى و 4 في الأسفل) -->
+                <g id="dragonflies-group"></g>
+              </svg>
+              <div class="flex items-center gap-3">
+                <label for="inp-s2-1a" class="font-bold text-slate-700">الْعَدَدُ:</label>
+                <input id="inp-s2-1a" type="number" inputmode="numeric" placeholder="؟" class="math-input w-24 h-14" />
+              </div>
+              <span id="hint-s2-1a" class="hidden text-sm font-extrabold"></span>
+            </div>
+
+            <!-- المجموعة الثانية: 9 كريات/أقراص حلوى ملونة -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center gap-4 shadow-sm">
+              <svg viewBox="0 0 320 150" class="w-full max-w-xs h-auto">
+                <rect x="4" y="4" width="312" height="142" rx="18" fill="#fffbeb" stroke="#fcd34d" stroke-width="3" />
+                <!-- 9 قطع حلوى/أقراص -->
+                <g id="candies-group"></g>
+              </svg>
+              <div class="flex items-center gap-3">
+                <label for="inp-s2-1b" class="font-bold text-slate-700">الْعَدَدُ:</label>
+                <input id="inp-s2-1b" type="number" inputmode="numeric" placeholder="؟" class="math-input w-24 h-14" />
+              </div>
+              <span id="hint-s2-1b" class="hidden text-sm font-extrabold"></span>
+            </div>
+          </div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s2-1" type="button" onclick="checkExS2_1()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ الإِجَابَةِ
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 2 (الحصيلة): اشطب الأشياء الزائدة
+        ================================================================ -->
+        <div id="ex-s2-2" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-600 text-white ml-2 text-lg">2</span>
+            أُشْطُبِ الأَشْيَاءَ الزَّائِدَةَ.
+          </h3>
+          <p class="text-sm font-bold text-slate-600 mb-4">
+            انْقُرْ عَلَى الأَشْيَاءِ الزَّائِدَةِ لِشَطْبِهَا بِعَلَامَةِ (<span class="text-red-600 font-black">✗</span>) حَتَّى يَبْقَى الْعَدَدُ الْمَكْتُوبُ فِي الْبِطَاقَةِ:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- البطاقة الأولى: العدد 4 (معروض 6 قمصان -> يشطب 2) -->
+            <div id="card-s2-2a" class="bg-white p-4 rounded-2xl border-2 border-slate-200 flex items-center gap-4 shadow-sm">
+              <div class="w-16 h-20 rounded-2xl bg-amber-100 border-3 border-amber-400 flex items-center justify-center shrink-0">
+                <span class="ltr-math text-3xl font-black text-amber-900">4</span>
+              </div>
+              <div id="shirts-container" class="grid grid-cols-3 gap-2.5 flex-1"></div>
+            </div>
+
+            <!-- البطاقة الثانية: العدد 7 (معروض 10 أزرار -> يشطب 3) -->
+            <div id="card-s2-2b" class="bg-white p-4 rounded-2xl border-2 border-slate-200 flex items-center gap-4 shadow-sm">
+              <div class="w-16 h-20 rounded-2xl bg-emerald-100 border-3 border-emerald-400 flex items-center justify-center shrink-0">
+                <span class="ltr-math text-3xl font-black text-emerald-900">7</span>
+              </div>
+              <div id="buttons-container" class="grid grid-cols-5 gap-2 flex-1"></div>
+            </div>
+          </div>
+
+          <div id="feedback-s2-2" class="hidden text-center font-extrabold text-base p-3 rounded-xl mt-4"></div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s2-2" type="button" onclick="checkExS2_2()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ الشَّطْبِ
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 3 (الحصيلة): لون البطاقة التي تدل على عدد الأطفال تحت الشجرة
+        ================================================================ -->
+        <div id="ex-s2-3" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-600 text-white ml-2 text-lg">3</span>
+            لَوِّنِ الْبِطَاقَةَ الَّتِي تَدُلُّ عَلَى عَدَدِ الأَطْفَالِ الَّذِينَ يَلْعَبُونَ تَحْتَ الشَّجَرَةِ.
+          </h3>
+
+          <div class="max-w-lg mx-auto bg-white p-4 rounded-2xl border-2 border-emerald-200 shadow-sm">
+            <!-- رسم SVG لشجرة كبيرة وتحتها 4 أطفال يلعبون -->
+            <svg viewBox="0 0 420 210" class="w-full h-auto rounded-xl mb-4">
+              <rect x="0" y="0" width="420" height="210" fill="#f0fdf4" />
+              <ellipse cx="210" cy="185" rx="195" ry="24" fill="#86efac" />
+              <!-- جذع الشجرة وأغصانها -->
+              <rect x="192" y="85" width="36" height="90" rx="6" fill="#78350f" />
+              <circle cx="210" cy="68" r="55" fill="#16a34a" />
+              <circle cx="165" cy="82" r="42" fill="#22c55e" />
+              <circle cx="255" cy="82" r="42" fill="#22c55e" />
+              <circle cx="210" cy="45" r="40" fill="#4ade80" />
+
+              <!-- 4 أطفال يلعبون تحت الشجرة -->
+              <!-- طفل 1 -->
+              <g transform="translate(80, 128)">
+                <circle cx="14" cy="10" r="9" fill="#fed7aa" />
+                <path d="M5,8 Q14,-2 23,8" fill="#1e293b" />
+                <rect x="6" y="19" width="16" height="20" rx="4" fill="#3b82f6" />
+                <line x1="10" y1="39" x2="7" y2="52" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="18" y1="39" x2="21" y2="52" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+              <!-- طفل 2 -->
+              <g transform="translate(135, 132)">
+                <circle cx="14" cy="10" r="9" fill="#fed7aa" />
+                <path d="M5,8 Q14,-2 23,8" fill="#78350f" />
+                <rect x="6" y="19" width="16" height="20" rx="4" fill="#ec4899" />
+                <line x1="10" y1="39" x2="7" y2="52" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="18" y1="39" x2="21" y2="52" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+              <!-- طفل 3 -->
+              <g transform="translate(255, 132)">
+                <circle cx="14" cy="10" r="9" fill="#fed7aa" />
+                <path d="M5,8 Q14,-2 23,8" fill="#0f172a" />
+                <rect x="6" y="19" width="16" height="20" rx="4" fill="#f59e0b" />
+                <line x1="10" y1="39" x2="7" y2="52" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="18" y1="39" x2="21" y2="52" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+              <!-- طفل 4 -->
+              <g transform="translate(310, 128)">
+                <circle cx="14" cy="10" r="9" fill="#fed7aa" />
+                <path d="M5,8 Q14,-2 23,8" fill="#451a03" />
+                <rect x="6" y="19" width="16" height="20" rx="4" fill="#8b5cf6" />
+                <line x1="10" y1="39" x2="7" y2="52" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="18" y1="39" x2="21" y2="52" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+            </svg>
+
+            <!-- بطاقات الأعداد مرتبة من اليسار إلى اليمين: 2 ، 3 ، 4 ، 10 -->
+            <div dir="ltr" class="grid grid-cols-4 gap-3">
+              <button type="button" data-val="2" onclick="selectTreeCard(2)"
+                class="tree-card h-16 rounded-2xl border-3 border-slate-300 bg-slate-50 hover:bg-sky-50 text-2xl font-black text-slate-800 transition cursor-pointer">
+                2
+              </button>
+              <button type="button" data-val="3" onclick="selectTreeCard(3)"
+                class="tree-card h-16 rounded-2xl border-3 border-slate-300 bg-slate-50 hover:bg-sky-50 text-2xl font-black text-slate-800 transition cursor-pointer">
+                3
+              </button>
+              <button type="button" data-val="4" onclick="selectTreeCard(4)"
+                class="tree-card h-16 rounded-2xl border-3 border-slate-300 bg-slate-50 hover:bg-sky-50 text-2xl font-black text-slate-800 transition cursor-pointer">
+                4
+              </button>
+              <button type="button" data-val="10" onclick="selectTreeCard(10)"
+                class="tree-card h-16 rounded-2xl border-3 border-slate-300 bg-slate-50 hover:bg-sky-50 text-2xl font-black text-slate-800 transition cursor-pointer">
+                10
+              </button>
+            </div>
+          </div>
+
+          <div id="feedback-s2-3" class="hidden text-center font-extrabold text-base p-3 rounded-xl mt-4"></div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s2-3" type="button" onclick="checkExS2_3()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ الإِجَابَةِ
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 4 (الحصيلة): لون أكبر عدد بالأخضر وأصغر عدد بالأصفر
+        ================================================================ -->
+        <div id="ex-s2-4" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-600 text-white ml-2 text-lg">4</span>
+            لَوِّنْ أَكْبَرَ عَدَدٍ بِالْأَخْضَرِ وَأَصْغَرَ عَدَدٍ بِالْأَصْفَرِ.
+          </h3>
+
+          <!-- أداتا التلوين -->
+          <div class="flex flex-wrap items-center justify-center gap-4 mb-5">
+            <button type="button" onclick="selectMinMaxBrush('green', this)"
+              class="minmax-brush ring-4 ring-emerald-400 scale-105 flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-emerald-900 cursor-pointer">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 inline-block"></span>
+              أَكْبَرُ عَدَدٍ (بِالْأَخْضَرِ)
+            </button>
+            <button type="button" onclick="selectMinMaxBrush('yellow', this)"
+              class="minmax-brush flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-yellow-400 bg-yellow-50 font-extrabold text-yellow-900 cursor-pointer">
+              <span class="w-6 h-6 rounded-full bg-yellow-400 inline-block"></span>
+              أَصْغَرُ عَدَدٍ (بِالْأَصْفَرِ)
+            </button>
+          </div>
+
+          <!-- الدوائر المبعثرة للأعداد: 3 ، 6 ، 9 ، 10 ، 5 -->
+          <div dir="ltr" class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 bg-white p-5 rounded-2xl border-2 border-slate-200 max-w-xl mx-auto">
+            <button type="button" data-num="3" onclick="paintMinMax(3)"
+              class="minmax-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-slate-300 bg-slate-50 text-2xl sm:text-3xl font-black text-slate-800 shadow-sm transition cursor-pointer">
+              3
+            </button>
+            <button type="button" data-num="6" onclick="paintMinMax(6)"
+              class="minmax-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-slate-300 bg-slate-50 text-2xl sm:text-3xl font-black text-slate-800 shadow-sm transition cursor-pointer">
+              6
+            </button>
+            <button type="button" data-num="9" onclick="paintMinMax(9)"
+              class="minmax-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-slate-300 bg-slate-50 text-2xl sm:text-3xl font-black text-slate-800 shadow-sm transition cursor-pointer">
+              9
+            </button>
+            <button type="button" data-num="10" onclick="paintMinMax(10)"
+              class="minmax-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-slate-300 bg-slate-50 text-2xl sm:text-3xl font-black text-slate-800 shadow-sm transition cursor-pointer">
+              10
+            </button>
+            <button type="button" data-num="5" onclick="paintMinMax(5)"
+              class="minmax-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-slate-300 bg-slate-50 text-2xl sm:text-3xl font-black text-slate-800 shadow-sm transition cursor-pointer">
+              5
+            </button>
+          </div>
+
+          <div id="feedback-s2-4" class="hidden text-center font-extrabold text-base p-3 rounded-xl mt-4"></div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s2-4" type="button" onclick="checkExS2_4()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ التَّلْوِينِ
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 5 (الحصيلة): أكمل كتابة الأعداد من الأكبر إلى الأصغر
+        ================================================================ -->
+        <div id="ex-s2-5" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-600 text-white ml-2 text-lg">5</span>
+            أَكْمِلْ كِتَابَةَ الأَعْدَادِ مِنَ الأَكْبَرِ إِلَى الأَصْغَرِ.
+          </h3>
+
+          <!-- 5 خانات من اليسار إلى اليمين: 9 ، [8] ، [7] ، [6] ، 5 -->
+          <div dir="ltr" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 my-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sky-100 border-3 border-sky-400 flex items-center justify-center text-2xl sm:text-3xl font-black text-sky-900">
+              9
+            </div>
+            <span class="text-2xl font-black text-slate-400">→</span>
+            <input id="inp-s2-5-1" type="number" inputmode="numeric" placeholder="؟" class="math-input w-16 h-16 sm:w-20 sm:h-20" />
+            <span class="text-2xl font-black text-slate-400">→</span>
+            <input id="inp-s2-5-2" type="number" inputmode="numeric" placeholder="؟" class="math-input w-16 h-16 sm:w-20 sm:h-20" />
+            <span class="text-2xl font-black text-slate-400">→</span>
+            <input id="inp-s2-5-3" type="number" inputmode="numeric" placeholder="؟" class="math-input w-16 h-16 sm:w-20 sm:h-20" />
+            <span class="text-2xl font-black text-slate-400">→</span>
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sky-100 border-3 border-sky-400 flex items-center justify-center text-2xl sm:text-3xl font-black text-sky-900">
+              5
+            </div>
+          </div>
+
+          <div id="feedback-s2-5" class="hidden text-center font-extrabold text-base p-3 rounded-xl mt-3"></div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s2-5" type="button" onclick="checkExS2_5()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ الإِجَابَةِ
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 6 (الحصيلة): حوط المجموعة الأكثر عددا
+        ================================================================ -->
+        <div id="ex-s2-6" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-600 text-white ml-2 text-lg">6</span>
+            حَوِّطِ الْمَجْمُوعَةَ الأَكْثَرَ عَدَدًا.
+          </h3>
+
+          <div dir="ltr" class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            <!-- المجموعة اليسرى: 14 عنصرا -->
+            <button type="button" data-grp="left14" onclick="selectMoreGroup('left14')"
+              class="more-group-btn p-4 rounded-3xl border-4 border-slate-300 bg-white hover:border-sky-400 transition shadow-sm cursor-pointer">
+              <svg viewBox="0 0 240 130" class="w-full h-auto">
+                <g id="group-14-svg"></g>
+              </svg>
+            </button>
+
+            <!-- المجموعة اليمنى: 10 عناصر -->
+            <button type="button" data-grp="right10" onclick="selectMoreGroup('right10')"
+              class="more-group-btn p-4 rounded-3xl border-4 border-slate-300 bg-white hover:border-sky-400 transition shadow-sm cursor-pointer">
+              <svg viewBox="0 0 240 130" class="w-full h-auto">
+                <g id="group-10-svg"></g>
+              </svg>
+            </button>
+          </div>
+
+          <div id="feedback-s2-6" class="hidden text-center font-extrabold text-base p-3 rounded-xl mt-4"></div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s2-6" type="button" onclick="checkExS2_6()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ الإِجَابَةِ
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 7 (الحصيلة): أكمل بالكلمة المناسبة : أمام ، وراء
+        ================================================================ -->
+        <div id="ex-s2-7" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-600 text-white ml-2 text-lg">7</span>
+            أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ :
+            <span class="bg-amber-100 text-amber-900 px-3 py-0.5 rounded-xl mx-1">أَمَامَ</span> ،
+            <span class="bg-sky-100 text-sky-900 px-3 py-0.5 rounded-xl mx-1">وَرَاءَ</span> .
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- الصورة 1: البنت أمام الكرسي -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-slate-200 flex flex-col items-center gap-4 shadow-sm">
+              <svg viewBox="0 0 240 175" class="w-52 h-auto">
+                <rect x="0" y="0" width="240" height="175" rx="16" fill="#fefce8" />
+                <ellipse cx="120" cy="158" rx="95" ry="12" fill="#fde047" opacity="0.5" />
+                <!-- الكرسي في الخلف (يمين قليلا) -->
+                <g transform="translate(115, 42)">
+                  <rect x="8" y="0" width="8" height="105" rx="3" fill="#475569" />
+                  <rect x="64" y="0" width="8" height="105" rx="3" fill="#475569" />
+                  <rect x="16" y="10" width="48" height="14" rx="3" fill="#f87171" />
+                  <rect x="16" y="32" width="48" height="14" rx="3" fill="#f87171" />
+                  <polygon points="8,56 72,56 58,72 -6,72" fill="#fde047" stroke="#475569" stroke-width="2" />
+                  <rect x="-4" y="72" width="8" height="42" rx="3" fill="#22c55e" />
+                  <rect x="52" y="72" width="8" height="42" rx="3" fill="#22c55e" />
+                </g>
+                <!-- البنت تقف أمام الكرسي -->
+                <g transform="translate(55, 36)">
+                  <!-- ضفيرتان -->
+                  <circle cx="14" cy="18" r="9" fill="#9a3412" />
+                  <circle cx="46" cy="18" r="9" fill="#9a3412" />
+                  <circle cx="30" cy="24" r="15" fill="#fed7aa" />
+                  <path d="M15,20 Q30,4 45,20" fill="#9a3412" />
+                  <circle cx="25" cy="23" r="2" fill="#0f172a" />
+                  <circle cx="35" cy="23" r="2" fill="#0f172a" />
+                  <path d="M26,31 Q30,35 34,31" fill="none" stroke="#be123c" stroke-width="2" />
+                  <!-- فستان وردي -->
+                  <polygon points="18,40 42,40 48,78 12,78" fill="#f472b6" />
+                  <!-- ساقان وحذاء -->
+                  <rect x="20" y="78" width="7" height="28" fill="#1d4ed8" />
+                  <rect x="33" y="78" width="7" height="28" fill="#1d4ed8" />
+                  <ellipse cx="22" cy="108" rx="7" ry="4" fill="#db2777" />
+                  <ellipse cx="37" cy="108" rx="7" ry="4" fill="#db2777" />
+                </g>
+              </svg>
+
+              <div class="flex flex-wrap items-center justify-center gap-2 text-lg sm:text-xl font-black text-slate-800">
+                <span>الْبِنْتُ</span>
+                <select id="sel-s2-7a" class="border-3 border-sky-400 rounded-xl px-3 py-1.5 bg-sky-50 font-black text-sky-900 outline-none cursor-pointer">
+                  <option value="">-- اخْتَرْ --</option>
+                  <option value="أَمَامَ">أَمَامَ</option>
+                  <option value="وَرَاءَ">وَرَاءَ</option>
+                </select>
+                <span>الْكُرْسِيِّ.</span>
+              </div>
+              <span id="hint-s2-7a" class="hidden text-sm font-extrabold"></span>
+            </div>
+
+            <!-- الصورة 2: الولد وراء الكرسي -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-slate-200 flex flex-col items-center gap-4 shadow-sm">
+              <svg viewBox="0 0 240 175" class="w-52 h-auto">
+                <rect x="0" y="0" width="240" height="175" rx="16" fill="#f0f9ff" />
+                <ellipse cx="120" cy="158" rx="95" ry="12" fill="#bae6fd" opacity="0.6" />
+                <!-- الولد يقف وراء الكرسي -->
+                <g transform="translate(115, 32)">
+                  <circle cx="28" cy="22" r="15" fill="#fed7aa" />
+                  <path d="M13,19 Q28,3 43,19" fill="#1e293b" />
+                  <circle cx="23" cy="21" r="2" fill="#0f172a" />
+                  <circle cx="33" cy="21" r="2" fill="#0f172a" />
+                  <path d="M24,29 Q28,33 32,29" fill="none" stroke="#0f172a" stroke-width="2" />
+                  <rect x="15" y="38" width="26" height="36" rx="5" fill="#38bdf8" />
+                  <rect x="18" y="74" width="8" height="32" fill="#334155" />
+                  <rect x="30" y="74" width="8" height="32" fill="#334155" />
+                </g>
+                <!-- الكرسي في الأمام يغطي جزءا من الولد -->
+                <g transform="translate(75, 48)">
+                  <rect x="8" y="0" width="8" height="102" rx="3" fill="#475569" />
+                  <rect x="64" y="0" width="8" height="102" rx="3" fill="#475569" />
+                  <rect x="16" y="10" width="48" height="14" rx="3" fill="#f87171" />
+                  <rect x="16" y="32" width="48" height="14" rx="3" fill="#f87171" />
+                  <polygon points="8,54 72,54 84,70 20,70" fill="#fde047" stroke="#475569" stroke-width="2" />
+                  <rect x="18" y="70" width="8" height="38" rx="3" fill="#22c55e" />
+                  <rect x="74" y="70" width="8" height="38" rx="3" fill="#22c55e" />
+                </g>
+              </svg>
+
+              <div class="flex flex-wrap items-center justify-center gap-2 text-lg sm:text-xl font-black text-slate-800">
+                <span>الْوَلَدُ</span>
+                <select id="sel-s2-7b" class="border-3 border-sky-400 rounded-xl px-3 py-1.5 bg-sky-50 font-black text-sky-900 outline-none cursor-pointer">
+                  <option value="">-- اخْتَرْ --</option>
+                  <option value="أَمَامَ">أَمَامَ</option>
+                  <option value="وَرَاءَ">وَرَاءَ</option>
+                </select>
+                <span>الْكُرْسِيِّ.</span>
+              </div>
+              <span id="hint-s2-7b" class="hidden text-sm font-extrabold"></span>
+            </div>
+          </div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s2-7" type="button" onclick="checkExS2_7()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ الإِجَابَةِ
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 8 (الحصيلة): أكمل بالكلمة المناسبة : بين ، أمام ، وراء
+        ================================================================ -->
+        <div id="ex-s2-8" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-600 text-white ml-2 text-lg">8</span>
+            أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ :
+            <span class="bg-purple-100 text-purple-900 px-3 py-0.5 rounded-xl mx-1">بَيْنَ</span> ،
+            <span class="bg-amber-100 text-amber-900 px-3 py-0.5 rounded-xl mx-1">أَمَامَ</span> ،
+            <span class="bg-sky-100 text-sky-900 px-3 py-0.5 rounded-xl mx-1">وَرَاءَ</span> .
+          </h3>
+
+          <div class="max-w-xl mx-auto bg-white p-4 rounded-2xl border-2 border-slate-200 flex flex-col items-center gap-4 shadow-sm">
+            <!-- رسم SVG: النحلة والجرادة والفراشة في صف واحد -->
+            <svg viewBox="0 0 420 130" class="w-full h-auto rounded-xl">
+              <rect x="0" y="0" width="420" height="130" rx="16" fill="#f0fdf4" />
+              <line x1="25" y1="108" x2="395" y2="108" stroke="#86efac" stroke-width="4" stroke-linecap="round" />
+
+              <!-- الفراشة (يسار) -->
+              <g transform="translate(55, 30)">
+                <ellipse cx="22" cy="24" rx="16" ry="12" fill="#f472b6" stroke="#db2777" stroke-width="2" />
+                <ellipse cx="48" cy="24" rx="16" ry="12" fill="#f472b6" stroke="#db2777" stroke-width="2" />
+                <ellipse cx="24" cy="42" rx="12" ry="10" fill="#fbcfe8" stroke="#db2777" stroke-width="2" />
+                <ellipse cx="46" cy="42" rx="12" ry="10" fill="#fbcfe8" stroke="#db2777" stroke-width="2" />
+                <rect x="32" y="14" width="6" height="40" rx="3" fill="#1e293b" />
+                <text x="35" y="72" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">الْفَرَاشَةُ</text>
+              </g>
+
+              <!-- الجرادة (في الوسط بينهما) -->
+              <g transform="translate(175, 34)">
+                <ellipse cx="35" cy="34" rx="26" ry="11" fill="#22c55e" stroke="#15803d" stroke-width="2" />
+                <circle cx="12" cy="28" r="8" fill="#4ade80" stroke="#15803d" stroke-width="2" />
+                <circle cx="10" cy="26" r="2" fill="#0f172a" />
+                <path d="M35,34 L52,16 L64,46" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="22" y1="42" x2="18" y2="52" stroke="#15803d" stroke-width="2.5" />
+                <line x1="34" y1="42" x2="34" y2="52" stroke="#15803d" stroke-width="2.5" />
+                <text x="35" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">الْجَرَادَةُ</text>
+              </g>
+
+              <!-- النحلة (يمين) -->
+              <g transform="translate(300, 30)">
+                <ellipse cx="30" cy="18" rx="12" ry="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" />
+                <ellipse cx="44" cy="18" rx="12" ry="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" />
+                <ellipse cx="36" cy="36" rx="22" ry="14" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+                <line x1="28" y1="23" x2="28" y2="49" stroke="#0f172a" stroke-width="4" />
+                <line x1="38" y1="22" x2="38" y2="50" stroke="#0f172a" stroke-width="4" />
+                <circle cx="16" cy="34" r="3" fill="#0f172a" />
+                <text x="36" y="72" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">النَّحْلَةُ</text>
+              </g>
+            </svg>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 text-lg sm:text-xl font-black text-slate-800">
+              <span>الْجَرَادَةُ</span>
+              <select id="sel-s2-8" class="border-3 border-purple-400 rounded-xl px-3 py-1.5 bg-purple-50 font-black text-purple-900 outline-none cursor-pointer">
+                <option value="">-- اخْتَرْ --</option>
+                <option value="بَيْنَ">بَيْنَ</option>
+                <option value="أَمَامَ">أَمَامَ</option>
+                <option value="وَرَاءَ">وَرَاءَ</option>
+              </select>
+              <span>الْفَرَاشَةِ وَالنَّحْلَةِ.</span>
+            </div>
+            <span id="hint-s2-8" class="hidden text-sm font-extrabold"></span>
+          </div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s2-8" type="button" onclick="checkExS2_8()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ الإِجَابَةِ
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             التمرين 9 (الحصيلة): أكمل كتابة سلسلة الأعداد (1 إلى 10)
+        ================================================================ -->
+        <div id="ex-s2-9" class="exercise-card exercise-locked bg-slate-50 rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-600 text-white ml-2 text-lg">9</span>
+            أَكْمِلْ كِتَابَةَ سِلْسِلَةِ الأَعْدَادِ.
+          </h3>
+
+          <!-- السلسلة من اليسار إلى اليمين: 1 ، [2] ، [3] ، 4 ، [5] ، [6] ، [7] ، [8] ، [9] ، 10 -->
+          <div dir="ltr" class="grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-2.5 max-w-4xl mx-auto my-4">
+            <div class="h-14 sm:h-16 rounded-2xl bg-emerald-100 border-3 border-emerald-400 flex items-center justify-center text-xl sm:text-2xl font-black text-emerald-900">1</div>
+            <input id="seq-2" type="number" inputmode="numeric" placeholder="؟" class="math-input w-full h-14 sm:h-16" />
+            <input id="seq-3" type="number" inputmode="numeric" placeholder="؟" class="math-input w-full h-14 sm:h-16" />
+            <div class="h-14 sm:h-16 rounded-2xl bg-emerald-100 border-3 border-emerald-400 flex items-center justify-center text-xl sm:text-2xl font-black text-emerald-900">4</div>
+            <input id="seq-5" type="number" inputmode="numeric" placeholder="؟" class="math-input w-full h-14 sm:h-16" />
+            <input id="seq-6" type="number" inputmode="numeric" placeholder="؟" class="math-input w-full h-14 sm:h-16" />
+            <input id="seq-7" type="number" inputmode="numeric" placeholder="؟" class="math-input w-full h-14 sm:h-16" />
+            <input id="seq-8" type="number" inputmode="numeric" placeholder="؟" class="math-input w-full h-14 sm:h-16" />
+            <input id="seq-9" type="number" inputmode="numeric" placeholder="؟" class="math-input w-full h-14 sm:h-16" />
+            <div class="h-14 sm:h-16 rounded-2xl bg-emerald-100 border-3 border-emerald-400 flex items-center justify-center text-xl sm:text-2xl font-black text-emerald-900">10</div>
+          </div>
+
+          <div id="feedback-s2-9" class="hidden text-center font-extrabold text-base p-3 rounded-xl mt-3"></div>
+
+          <div class="flex justify-center mt-5">
+            <button id="btn-s2-9" type="button" onclick="checkExS2_9()" class="btn-check">
+              ✓ تَحَقَّقْ مِنَ الإِجَابَةِ
+            </button>
+          </div>
+        </div>
+
+        <!-- عداد المرحلة الثانية -->
+        <div class="bg-sky-100/80 border-2 border-sky-300 rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-2 font-extrabold text-base sm:text-lg">
+          <span class="text-sky-900">📊 حَصِيلَةُ «الحَصِيلَةُ <span class="ltr-math">-1-</span>»:</span>
+          <div class="flex items-center gap-4">
+            <span class="text-emerald-700 bg-white px-3 py-1 rounded-xl shadow-sm">
+              ✓ الصَّوَابُ: <span id="stage2-correct" class="ltr-math">0</span>
+            </span>
+            <span class="text-red-700 bg-white px-3 py-1 rounded-xl shadow-sm">
+              ✗ الْخَطَأُ: <span id="stage2-wrong" class="ltr-math">0</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         القسم الثالث: التقييم الكلي في أسفل الصفحة الرئيسية (وليس نافذة منبثقة)
+    ====================================================================== -->
+    <section id="final-evaluation" class="bg-white rounded-3xl shadow-2xl border-4 border-indigo-400 overflow-hidden">
+      <div class="bg-gradient-to-l from-indigo-600 via-purple-600 to-blue-600 px-6 py-4 text-white flex items-center gap-3">
+        <span class="text-2xl">🎓</span>
+        <h2 class="text-2xl sm:text-3xl font-black">
+          التَّقْيِيمُ الْكُلِّيُّ وَنَتِيجَةُ الدَّرْسِ
+        </h2>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <!-- دائرة النسبة المئوية (SVG Circular Progress Gauge) -->
+          <div class="flex flex-col items-center justify-center">
+            <div class="relative w-44 h-44 flex items-center justify-center">
+              <svg class="w-44 h-44 -rotate-90" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="66" fill="none" stroke="#e2e8f0" stroke-width="14" />
+                <circle id="progress-ring" cx="80" cy="80" r="66" fill="none" stroke="#22c55e" stroke-width="14"
+                  stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="414.69"
+                  style="transition: stroke-dashoffset 0.7s ease, stroke 0.4s ease;" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="final-percent" class="ltr-math text-3xl sm:text-4xl font-black text-slate-800">0%</span>
+                <span class="text-xs font-bold text-slate-500">نِسْبَةُ النَّجَاحِ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- إحصائيات الإجابات الصحيحة والخاطئة -->
+          <div class="space-y-4">
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-black text-xl">✓</span>
+                <span class="text-lg font-extrabold text-emerald-900">الْعَدَدُ الإِجْمَالِيُّ لِلْإِجَابَاتِ الصَّحِيحَةِ</span>
+              </div>
+              <span id="total-correct" class="ltr-math text-3xl font-black text-emerald-700">0</span>
+            </div>
+
+            <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-red-500 text-white flex items-center justify-center font-black text-xl">✗</span>
+                <span class="text-lg font-extrabold text-red-900">الْعَدَدُ الإِجْمَالِيُّ لِلْإِجَابَاتِ الْخَاطِئَةِ</span>
+              </div>
+              <span id="total-wrong" class="ltr-math text-3xl font-black text-red-700">0</span>
+            </div>
+          </div>
+
+          <!-- الملاحظة التربوية وزر إعادة المحاولة -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 flex flex-col items-center text-center justify-between gap-4 h-full">
+            <div>
+              <span class="inline-block bg-indigo-100 text-indigo-800 font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+                الْمُلَاحَظَةُ التَّرْبَوِيَّةُ
+              </span>
+              <p id="final-remark" class="text-lg sm:text-xl font-black text-slate-800">
+                أَجِبْ عَنِ التَّمَارِينِ بِالتَّرْتِيبِ لِتَظْهَرَ نَتِيجَتُكَ النِّهَائِيَّةُ هُنَا! 🌟
+              </p>
+            </div>
+
+            <button type="button" onclick="resetAllExercises()"
+              class="w-full bg-gradient-to-l from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black py-3 px-5 rounded-2xl shadow-md transition cursor-pointer">
+              🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- زر العودة إلى الفهرس -->
+    <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+
+  </main>
+
+  <!-- ========================================
+       سكريبت الحماية — قفل الاشتراك الإجباري
+       ======================================== -->
+  <script>
+    const CHANNEL_ID = "-1004456852024";
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    async function verifySubscription() {
+      const statusMsg = document.getElementById('sub-status-msg');
+      statusMsg.style.color = "#0288d1";
+      statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+      let userId = null;
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        userId = tg.initDataUnsafe.user.id;
+      }
+
+      if (!userId) {
+        statusMsg.style.color = "#e65100";
+        statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+        return;
+      }
+
+      try {
+        const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.isSubscribed) {
+          statusMsg.style.color = "#2e7d32";
+          statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+          setTimeout(() => {
+            document.getElementById('sub-lock-screen').style.display = 'none';
+          }, 600);
+        } else {
+          statusMsg.style.color = "#c62828";
+          statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+        }
+      } catch (error) {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+      }
+    }
+
+    window.addEventListener('load', () => {
+      verifySubscription();
+    });
+  </script>
+
+  <!-- ========================================
+       سكريبت منطق الدرس والتصحيح التفاعلي
+       ======================================== -->
+  <script>
+    // إدارة الحالة العامة للدرس والنتائج
+    const state = {
+      stage1: { correct: 0, wrong: 0 },
+      stage2: { correct: 0, wrong: 0 },
+      done: {},
+      selectedTeam: null,
+      activeRocketColor: '#38bdf8',
+      activeRocketVal: 0,
+      rocketFills: {}, // zoneId -> { color, val }
+      slashedShirts: new Set(),
+      slashedButtons: new Set(),
+      selectedTreeCard: null,
+      activeMinMaxBrush: 'green', // 'green' (أكبر) | 'yellow' (أصغر)
+      minMaxColors: {}, // num -> 'green' | 'yellow'
+      selectedMoreGroup: null
+    };
+
+    // تسلسل التمارين لفتح التمرين الموالي بعد إتمام الحالي
+    const exerciseSequence = [
+      'ex-s1-1',
+      'ex-s1-2',
+      'ex-s2-1',
+      'ex-s2-2',
+      'ex-s2-3',
+      'ex-s2-4',
+      'ex-s2-5',
+      'ex-s2-6',
+      'ex-s2-7',
+      'ex-s2-8',
+      'ex-s2-9'
+    ];
+
+    function unlockNextExercise(currentId) {
+      const idx = exerciseSequence.indexOf(currentId);
+      if (idx !== -1 && idx + 1 < exerciseSequence.length) {
+        const nextEl = document.getElementById(exerciseSequence[idx + 1]);
+        if (nextEl) {
+          nextEl.classList.remove('exercise-locked');
+        }
+      }
+    }
+
+    function updateCounters() {
+      // تحديث عدادات المراحل
+      document.getElementById('stage1-correct').textContent = state.stage1.correct;
+      document.getElementById('stage1-wrong').textContent = state.stage1.wrong;
+      document.getElementById('stage2-correct').textContent = state.stage2.correct;
+      document.getElementById('stage2-wrong').textContent = state.stage2.wrong;
+
+      // تحديث الإجمالي والنسبة المئوية
+      const totalCorrect = state.stage1.correct + state.stage2.correct;
+      const totalWrong = state.stage1.wrong + state.stage2.wrong;
+      const totalAnswered = totalCorrect + totalWrong;
+
+      document.getElementById('total-correct').textContent = totalCorrect;
+      document.getElementById('total-wrong').textContent = totalWrong;
+
+      const percent = totalAnswered === 0 ? 0 : Math.round((totalCorrect / totalAnswered) * 100);
+      document.getElementById('final-percent').textContent = percent + '%';
+
+      // تحديث دائرة SVG
+      const circumference = 2 * Math.PI * 66; // 414.69
+      const offset = circumference - (percent / 100) * circumference;
+      const ring = document.getElementById('progress-ring');
+      ring.style.strokeDashoffset = offset;
+
+      if (percent >= 80) {
+        ring.style.stroke = '#22c55e';
+      } else if (percent >= 50) {
+        ring.style.stroke = '#f59e0b';
+      } else {
+        ring.style.stroke = totalAnswered === 0 ? '#94a3b8' : '#ef4444';
+      }
+
+      // تحديث الملاحظة التربوية المناسبة للنسبة
+      const remarkEl = document.getElementById('final-remark');
+      if (totalAnswered === 0) {
+        remarkEl.textContent = 'أَجِبْ عَنِ التَّمَارِينِ بِالتَّرْتِيبِ لِتَظْهَرَ نَتِيجَتُكَ النِّهَائِيَّةُ هُنَا! 🌟';
+      } else if (percent >= 90) {
+        remarkEl.textContent = 'مُمْتَازٌ يَا بَطَلُ! نَتِيجَةٌ رَائِعَةٌ وَتَحَكُّمٌ مُمْتَازٌ فِي مَعَارِفِكَ! 🏆🌟';
+      } else if (percent >= 75) {
+        remarkEl.textContent = 'جَيِّدٌ جِدًّا! أَحْسَنْتَ الْعَمَلَ، وَاصِلِ التَّفَوُّقَ! 👏✨';
+      } else if (percent >= 50) {
+        remarkEl.textContent = 'جَيِّدٌ! يُمْكِنُكَ تَحْسِينُ نَتِيجَتِكَ أَكْثَرَ بِمُرَاجَعَةِ الأَخْطَاءِ! 💪📘';
+      } else {
+        remarkEl.textContent = 'تَحْتَاجُ إِلَى مَزِيدٍ مِنَ التَّدَرُّبِ، أَعِدِ الْمُحَاوَلَةَ وَسَتَنْجَحُ بِإِذْنِ اللَّهِ! 🌱❤️';
+      }
+    }
+
+    // =========================================================================
+    // توليد الرسومات التوضيحية الديناميكية (SVG) للتمارين
+    // =========================================================================
+    function renderDynamicSVGs() {
+      // 1. رسم 8 يعاسيب في التمرين 1 (الحصيلة)
+      const dfGroup = document.getElementById('dragonflies-group');
+      dfGroup.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const x = 45 + col * 76;
+        const y = 42 + row * 65;
+        dfGroup.innerHTML += `
+          <g transform="translate(${x}, ${y})">
+            <ellipse cx="-12" cy="-5" rx="14" ry="5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" transform="rotate(-15 -12 -5)" />
+            <ellipse cx="12" cy="-5" rx="14" ry="5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" transform="rotate(15 12 -5)" />
+            <ellipse cx="-10" cy="4" rx="11" ry="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" transform="rotate(15 -10 4)" />
+            <ellipse cx="10" cy="4" rx="11" ry="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" transform="rotate(-15 10 4)" />
+            <rect x="-3" y="-12" width="6" height="30" rx="3" fill="#f97316" />
+            <circle cx="0" cy="-14" r="5" fill="#ea580c" />
+          </g>
+        `;
+      }
+
+      // 2. رسم 9 قطع حلوى/أقراص ملونة في التمرين 1 (الحصيلة)
+      const candyGroup = document.getElementById('candies-group');
+      candyGroup.innerHTML = '';
+      const candyColors = ['#f43f5e', '#8b5cf6', '#10b981', '#f59e0b', '#3b82f6'];
+      for (let i = 0; i < 9; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const x = (row === 0 ? 42 : 68) + col * 58;
+        const y = 44 + row * 62;
+        const color = candyColors[i % candyColors.length];
+        candyGroup.innerHTML += `
+          <g transform="translate(${x}, ${y})">
+            <polygon points="-24,-8 -14,0 -24,8" fill="${color}" opacity="0.8" />
+            <polygon points="24,-8 14,0 24,8" fill="${color}" opacity="0.8" />
+            <circle cx="0" cy="0" r="15" fill="${color}" stroke="#ffffff" stroke-width="2.5" />
+            <circle cx="-4" cy="-4" r="3.5" fill="#ffffff" opacity="0.6" />
+          </g>
+        `;
+      }
+
+      // 3. رسم 6 قمصان قابلة للشطب في التمرين 2أ (المطلوب 4)
+      const shirtsContainer = document.getElementById('shirts-container');
+      shirtsContainer.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        shirtsContainer.innerHTML += `
+          <button type="button" id="shirt-item-${i}" onclick="toggleSlash('shirt', ${i})"
+            class="slashable-item relative p-1.5 rounded-xl border-2 border-slate-200 bg-sky-50 flex items-center justify-center">
+            <svg viewBox="0 0 60 56" class="w-12 h-12">
+              <path d="M18,8 L6,18 L12,26 L18,22 L18,50 L42,50 L42,22 L48,26 L54,18 L42,8 Q30,15 18,8 Z"
+                fill="#38bdf8" stroke="#0369a1" stroke-width="2.5" stroke-linejoin="round" />
+            </svg>
+            <span id="shirt-slash-${i}" class="hidden absolute inset-0 flex items-center justify-center text-4xl font-black text-red-600 drop-shadow">✗</span>
+          </button>
+        `;
+      }
+
+      // 4. رسم 10 أزرار قابلة للشطب في التمرين 2ب (المطلوب 7)
+      const buttonsContainer = document.getElementById('buttons-container');
+      buttonsContainer.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        buttonsContainer.innerHTML += `
+          <button type="button" id="btn-item-${i}" onclick="toggleSlash('button', ${i})"
+            class="slashable-item relative p-1 rounded-xl border-2 border-slate-200 bg-rose-50 flex items-center justify-center">
+            <svg viewBox="0 0 44 44" class="w-9 h-9">
+              <circle cx="22" cy="22" r="17" fill="#fb7185" stroke="#be123c" stroke-width="2.5" />
+              <circle cx="22" cy="22" r="12" fill="none" stroke="#ffe4e6" stroke-width="1.5" />
+              <circle cx="18" cy="18" r="2" fill="#881337" />
+              <circle cx="26" cy="18" r="2" fill="#881337" />
+              <circle cx="18" cy="26" r="2" fill="#881337" />
+              <circle cx="26" cy="26" r="2" fill="#881337" />
+            </svg>
+            <span id="button-slash-${i}" class="hidden absolute inset-0 flex items-center justify-center text-3xl font-black text-red-600 drop-shadow">✗</span>
+          </button>
+        `;
+      }
+
+      // 5. رسم مجموعتي التمرين 6 (14 عنصرا مقابل 10 عناصر)
+      const g14 = document.getElementById('group-14-svg');
+      g14.innerHTML = '';
+      for (let i = 0; i < 14; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const cx = 32 + col * 44;
+        const cy = 26 + row * 38;
+        g14.innerHTML += `<circle cx="${cx}" cy="${cy}" r="14" fill="#f59e0b" stroke="#b45309" stroke-width="2.5" />`;
+      }
+
+      const g10 = document.getElementById('group-10-svg');
+      g10.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const cx = 32 + col * 44;
+        const cy = 42 + row * 44;
+        g10.innerHTML += `<circle cx="${cx}" cy="${cy}" r="14" fill="#10b981" stroke="#047857" stroke-width="2.5" />`;
+      }
+    }
+
+    // =========================================================================
+    // منطق التمارين: أُجَنِّدُ مَعَارِفِي -1-
+    // =========================================================================
+
+    // التمرين 1: اختيار الفريق الفائز
+    function selectTeam(team) {
+      if (state.done['ex-s1-1']) return;
+      state.selectedTeam = team;
+      document.querySelectorAll('.team-choice').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-50');
+        if (btn.dataset.team === team) {
+          btn.classList.add('ring-4', 'ring-sky-400', 'bg-sky-50');
+        }
+      });
+    }
+
+    function checkExS1_1() {
+      if (state.done['ex-s1-1']) return;
+      const fb = document.getElementById('feedback-s1-1');
+      if (!state.selectedTeam) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mb-3 bg-amber-100 text-amber-900';
+        fb.textContent = '⚠️ اخْتَرِ الْفَرِيقَ الْفَائِزَ أَوَّلاً قَبْلَ التَّحَقُّقِ!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      state.done['ex-s1-1'] = true;
+      document.getElementById('btn-s1-1').disabled = true;
+
+      const isCorrect = state.selectedTeam === 'green';
+      document.querySelectorAll('.team-choice').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-50');
+        if (btn.dataset.team === 'green') {
+          btn.classList.add('ans-correct');
+        } else if (btn.dataset.team === state.selectedTeam && !isCorrect) {
+          btn.classList.add('ans-wrong');
+        }
+      });
+
+      if (isCorrect) {
+        state.stage1.correct++;
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mb-3 ans-correct';
+        fb.innerHTML = '✓ أَحْسَنْتَ! الْفَرِيقُ الأَخْضَرُ هُوَ الْفَائِزُ لِأَنَّ <span class="ltr-math">12 &gt; 7</span>.';
+      } else {
+        state.stage1.wrong++;
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mb-3 ans-wrong';
+        fb.innerHTML = '✗ إِجَابَةٌ خَاطِئَةٌ. الصَّوَابُ هُوَ: الْفَرِيقُ الأَخْضَرُ لِأَنَّ <span class="ltr-math">12 &gt; 7</span>.';
+      }
+      fb.classList.remove('hidden');
+      updateCounters();
+      unlockNextExercise('ex-s1-1');
+    }
+
+    // التمرين 2: تلوين الصاروخ والفضاء حسب نتائج الطرح
+    function pickRocketColor(hex, val, btnEl) {
+      if (state.done['ex-s1-2']) return;
+      state.activeRocketColor = hex;
+      state.activeRocketVal = val;
+      document.querySelectorAll('.palette-btn').forEach(b => {
+        b.classList.remove('ring-4', 'ring-sky-400', 'scale-105');
+      });
+      btnEl.classList.add('ring-4', 'ring-sky-400', 'scale-105');
+    }
+
+    function paintZone(zoneId) {
+      if (state.done['ex-s1-2']) return;
+      const shape = document.getElementById('path-' + zoneId);
+      if (shape) {
+        shape.setAttribute('fill', state.activeRocketColor);
+        state.rocketFills[zoneId] = {
+          color: state.activeRocketColor,
+          val: state.activeRocketVal
+        };
+      }
+    }
+
+    function checkExS1_2() {
+      if (state.done['ex-s1-2']) return;
+      const zones = document.querySelectorAll('.rocket-zone');
+      const fb = document.getElementById('feedback-s1-2');
+
+      if (Object.keys(state.rocketFills).length < zones.length) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 bg-amber-100 text-amber-900';
+        fb.textContent = '⚠️ لَوِّنْ جَمِيعَ مَنَاطِقِ الصَّارُوخِ وَالنُّجُومِ وَالْكَوَاكِبِ (11 مَنْطِقَةً) قَبْلَ التَّحَقُّقِ!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      state.done['ex-s1-2'] = true;
+      document.getElementById('btn-s1-2').disabled = true;
+
+      let localCorrect = 0;
+      let localWrong = 0;
+
+      zones.forEach(z => {
+        const zoneId = z.dataset.zone;
+        const expected = parseInt(z.dataset.expected, 10);
+        const userEntry = state.rocketFills[zoneId];
+        const shape = document.getElementById('path-' + zoneId);
+
+        if (userEntry && userEntry.val === expected) {
+          localCorrect++;
+          shape.setAttribute('stroke', '#16a34a');
+          shape.setAttribute('stroke-width', '5');
+        } else {
+          localWrong++;
+          shape.setAttribute('stroke', '#dc2626');
+          shape.setAttribute('stroke-width', '5');
+        }
+      });
+
+      state.stage1.correct += localCorrect;
+      state.stage1.wrong += localWrong;
+
+      if (localWrong === 0) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-correct';
+        fb.innerHTML = '✓ رَائِعٌ جِدًّا! جَمِيعُ نَتَائِجِ الطَّرْحِ وَالأَلْوَانِ صَحِيحَةٌ (<span class="ltr-math">11 / 11</span>)!';
+      } else {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-wrong';
+        fb.innerHTML = `تَمَّ تَصْحِيحُ الْمَنَاطِقِ: <span class="ltr-math">${localCorrect}</span> صَحِيحَةٌ (إِطَارٌ أَخْضَرُ) وَ <span class="ltr-math">${localWrong}</span> خَاطِئَةٌ (إِطَارٌ أَحْمَرُ).`;
+      }
+      fb.classList.remove('hidden');
+      updateCounters();
+      unlockNextExercise('ex-s1-2');
+    }
+
+    // =========================================================================
+    // منطق التمارين: الحَصِيلَةُ -1-
+    // =========================================================================
+
+    // التمرين 1: اكتب العدد (8 و 9)
+    function checkExS2_1() {
+      if (state.done['ex-s2-1']) return;
+      const inpA = document.getElementById('inp-s2-1a');
+      const inpB = document.getElementById('inp-s2-1b');
+      const hintA = document.getElementById('hint-s2-1a');
+      const hintB = document.getElementById('hint-s2-1b');
+
+      if (inpA.value.trim() === '' || inpB.value.trim() === '') {
+        hintA.className = 'text-sm font-extrabold text-amber-700';
+        hintA.textContent = '⚠️ اكْتُبِ الْعَدَدَيْنِ أَوَّلاً!';
+        hintA.classList.remove('hidden');
+        return;
+      }
+
+      state.done['ex-s2-1'] = true;
+      document.getElementById('btn-s2-1').disabled = true;
+      inpA.disabled = true;
+      inpB.disabled = true;
+
+      // تصحيح المجموعة الأولى (8)
+      if (parseInt(inpA.value, 10) === 8) {
+        state.stage2.correct++;
+        inpA.classList.add('ans-correct');
+        hintA.className = 'text-sm font-extrabold text-emerald-700';
+        hintA.innerHTML = '✓ صَحِيحٌ (<span class="ltr-math">8</span>)';
+      } else {
+        state.stage2.wrong++;
+        inpA.classList.add('ans-wrong');
+        hintA.className = 'text-sm font-extrabold text-red-700';
+        hintA.innerHTML = '✗ خَطَأٌ! الصَّوَابُ: <span class="ltr-math">8</span>';
+      }
+      hintA.classList.remove('hidden');
+
+      // تصحيح المجموعة الثانية (9)
+      if (parseInt(inpB.value, 10) === 9) {
+        state.stage2.correct++;
+        inpB.classList.add('ans-correct');
+        hintB.className = 'text-sm font-extrabold text-emerald-700';
+        hintB.innerHTML = '✓ صَحِيحٌ (<span class="ltr-math">9</span>)';
+      } else {
+        state.stage2.wrong++;
+        inpB.classList.add('ans-wrong');
+        hintB.className = 'text-sm font-extrabold text-red-700';
+        hintB.innerHTML = '✗ خَطَأٌ! الصَّوَابُ: <span class="ltr-math">9</span>';
+      }
+      hintB.classList.remove('hidden');
+
+      updateCounters();
+      unlockNextExercise('ex-s2-1');
+    }
+
+    // التمرين 2: اشطب الأشياء الزائدة
+    function toggleSlash(type, idx) {
+      if (state.done['ex-s2-2']) return;
+      const set = type === 'shirt' ? state.slashedShirts : state.slashedButtons;
+      const slashEl = document.getElementById(`${type}-slash-${idx}`);
+      if (set.has(idx)) {
+        set.delete(idx);
+        slashEl.classList.add('hidden');
+      } else {
+        set.add(idx);
+        slashEl.classList.remove('hidden');
+      }
+    }
+
+    function checkExS2_2() {
+      if (state.done['ex-s2-2']) return;
+      state.done['ex-s2-2'] = true;
+      document.getElementById('btn-s2-2').disabled = true;
+
+      const cardA = document.getElementById('card-s2-2a');
+      const cardB = document.getElementById('card-s2-2b');
+      const fb = document.getElementById('feedback-s2-2');
+
+      // البطاقة أ: 6 قمصان والمطلوب 4 -> يجب شطب 2
+      const okA = (6 - state.slashedShirts.size) === 4;
+      if (okA) {
+        state.stage2.correct++;
+        cardA.classList.add('ans-correct');
+      } else {
+        state.stage2.wrong++;
+        cardA.classList.add('ans-wrong');
+      }
+
+      // البطاقة ب: 10 أزرار والمطلوب 7 -> يجب شطب 3
+      const okB = (10 - state.slashedButtons.size) === 7;
+      if (okB) {
+        state.stage2.correct++;
+        cardB.classList.add('ans-correct');
+      } else {
+        state.stage2.wrong++;
+        cardB.classList.add('ans-wrong');
+      }
+
+      if (okA && okB) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-correct';
+        fb.innerHTML = '✓ أَحْسَنْتَ! شَطَبْتَ <span class="ltr-math">2</span> قَمِيصَيْنِ لِيَبْقَى <span class="ltr-math">4</span>، وَشَطَبْتَ <span class="ltr-math">3</span> أَزْرَارٍ لِيَبْقَى <span class="ltr-math">7</span>.';
+      } else {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-wrong';
+        fb.innerHTML = '✗ الصَّوَابُ: نَشْطُبُ <span class="ltr-math">2</span> قَمِيصَيْنِ لِيَبْقَى <span class="ltr-math">4</span>، وَنَشْطُبُ <span class="ltr-math">3</span> أَزْرَارٍ لِيَبْقَى <span class="ltr-math">7</span>.';
+      }
+      fb.classList.remove('hidden');
+
+      updateCounters();
+      unlockNextExercise('ex-s2-2');
+    }
+
+    // التمرين 3: عدد الأطفال تحت الشجرة (4)
+    function selectTreeCard(val) {
+      if (state.done['ex-s2-3']) return;
+      state.selectedTreeCard = val;
+      document.querySelectorAll('.tree-card').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-100');
+        if (parseInt(btn.dataset.val, 10) === val) {
+          btn.classList.add('ring-4', 'ring-sky-400', 'bg-sky-100');
+        }
+      });
+    }
+
+    function checkExS2_3() {
+      if (state.done['ex-s2-3']) return;
+      const fb = document.getElementById('feedback-s2-3');
+      if (state.selectedTreeCard === null) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 bg-amber-100 text-amber-900';
+        fb.textContent = '⚠️ اخْتَرِ الْبِطَاقَةَ الْمُنَاسِبَةَ أَوَّلاً!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      state.done['ex-s2-3'] = true;
+      document.getElementById('btn-s2-3').disabled = true;
+
+      const isCorrect = state.selectedTreeCard === 4;
+      document.querySelectorAll('.tree-card').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-100');
+        const v = parseInt(btn.dataset.val, 10);
+        if (v === 4) {
+          btn.classList.add('ans-correct');
+        } else if (v === state.selectedTreeCard && !isCorrect) {
+          btn.classList.add('ans-wrong');
+        }
+      });
+
+      if (isCorrect) {
+        state.stage2.correct++;
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-correct';
+        fb.innerHTML = '✓ صَحِيحٌ! عَدَدُ الأَطْفَالِ الَّذِينَ يَلْعَبُونَ تَحْتَ الشَّجَرَةِ هُوَ <span class="ltr-math">4</span>.';
+      } else {
+        state.stage2.wrong++;
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-wrong';
+        fb.innerHTML = '✗ خَطَأٌ! الصَّوَابُ هُوَ الْبِطَاقَةُ <span class="ltr-math">4</span>.';
+      }
+      fb.classList.remove('hidden');
+
+      updateCounters();
+      unlockNextExercise('ex-s2-3');
+    }
+
+    // التمرين 4: تلوين أكبر عدد بالأخضر (10) وأصغر عدد بالأصفر (3)
+    function selectMinMaxBrush(color, btnEl) {
+      if (state.done['ex-s2-4']) return;
+      state.activeMinMaxBrush = color;
+      document.querySelectorAll('.minmax-brush').forEach(b => {
+        b.classList.remove('ring-4', 'ring-emerald-400', 'ring-yellow-400', 'scale-105');
+      });
+      btnEl.classList.add('ring-4', color === 'green' ? 'ring-emerald-400' : 'ring-yellow-400', 'scale-105');
+    }
+
+    function paintMinMax(num) {
+      if (state.done['ex-s2-4']) return;
+      // إذا كان اللون مستعملاً في دائرة أخرى، أزله منها ليظل اختيار واحد لكل لون
+      Object.keys(state.minMaxColors).forEach(k => {
+        if (state.minMaxColors[k] === state.activeMinMaxBrush) {
+          delete state.minMaxColors[k];
+        }
+      });
+      state.minMaxColors[num] = state.activeMinMaxBrush;
+
+      document.querySelectorAll('.minmax-circle').forEach(c => {
+        const n = parseInt(c.dataset.num, 10);
+        c.classList.remove('bg-emerald-300', 'border-emerald-600', 'bg-yellow-300', 'border-yellow-500');
+        if (state.minMaxColors[n] === 'green') {
+          c.classList.add('bg-emerald-300', 'border-emerald-600');
+        } else if (state.minMaxColors[n] === 'yellow') {
+          c.classList.add('bg-yellow-300', 'border-yellow-500');
+        }
+      });
+    }
+
+    function checkExS2_4() {
+      if (state.done['ex-s2-4']) return;
+      const fb = document.getElementById('feedback-s2-4');
+      const hasGreen = Object.values(state.minMaxColors).includes('green');
+      const hasYellow = Object.values(state.minMaxColors).includes('yellow');
+
+      if (!hasGreen || !hasYellow) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 bg-amber-100 text-amber-900';
+        fb.textContent = '⚠️ لَوِّنْ أَكْبَرَ عَدَدٍ بِالْأَخْضَرِ وَأَصْغَرَ عَدَدٍ بِالْأَصْفَرِ أَوَّلاً!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      state.done['ex-s2-4'] = true;
+      document.getElementById('btn-s2-4').disabled = true;
+
+      const greenOk = state.minMaxColors[10] === 'green';
+      const yellowOk = state.minMaxColors[3] === 'yellow';
+
+      if (greenOk) state.stage2.correct++; else state.stage2.wrong++;
+      if (yellowOk) state.stage2.correct++; else state.stage2.wrong++;
+
+      document.querySelectorAll('.minmax-circle').forEach(c => {
+        const n = parseInt(c.dataset.num, 10);
+        if (n === 10 || n === 3) {
+          if ((n === 10 && greenOk) || (n === 3 && yellowOk)) {
+            c.classList.add('ans-correct');
+          } else {
+            c.classList.add('ans-wrong');
+          }
+        }
+      });
+
+      if (greenOk && yellowOk) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-correct';
+        fb.innerHTML = '✓ رَائِعٌ! أَكْبَرُ عَدَدٍ هُوَ <span class="ltr-math">10</span> (بِالْأَخْضَرِ) وَأَصْغَرُ عَدَدٍ هُوَ <span class="ltr-math">3</span> (بِالْأَصْفَرِ).';
+      } else {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-wrong';
+        fb.innerHTML = '✗ الصَّوَابُ: أَكْبَرُ عَدَدٍ هُوَ <span class="ltr-math">10</span> (بِالْأَخْضَرِ) وَأَصْغَرُ عَدَدٍ هُوَ <span class="ltr-math">3</span> (بِالْأَصْفَرِ).';
+      }
+      fb.classList.remove('hidden');
+
+      updateCounters();
+      unlockNextExercise('ex-s2-4');
+    }
+
+    // التمرين 5: الأعداد من الأكبر إلى الأصغر (9 -> 8 -> 7 -> 6 -> 5)
+    function checkExS2_5() {
+      if (state.done['ex-s2-5']) return;
+      const inputs = [
+        { el: document.getElementById('inp-s2-5-1'), expected: 8 },
+        { el: document.getElementById('inp-s2-5-2'), expected: 7 },
+        { el: document.getElementById('inp-s2-5-3'), expected: 6 }
+      ];
+      const fb = document.getElementById('feedback-s2-5');
+
+      if (inputs.some(item => item.el.value.trim() === '')) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-3 bg-amber-100 text-amber-900';
+        fb.textContent = '⚠️ امْلَأْ جَمِيعَ الْخَانَاتِ الْفَارِغَةِ أَوَّلاً!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      state.done['ex-s2-5'] = true;
+      document.getElementById('btn-s2-5').disabled = true;
+
+      let allOk = true;
+      inputs.forEach(item => {
+        item.el.disabled = true;
+        if (parseInt(item.el.value, 10) === item.expected) {
+          state.stage2.correct++;
+          item.el.classList.add('ans-correct');
+        } else {
+          state.stage2.wrong++;
+          item.el.classList.add('ans-wrong');
+          allOk = false;
+        }
+      });
+
+      if (allOk) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-3 ans-correct';
+        fb.innerHTML = '✓ مُمْتَازٌ! التَّرْتِيبُ الصَّحِيحُ: <span class="ltr-math">9 → 8 → 7 → 6 → 5</span>.';
+      } else {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-3 ans-wrong';
+        fb.innerHTML = '✗ الصَّوَابُ هُوَ: <span class="ltr-math">9 → 8 → 7 → 6 → 5</span>.';
+      }
+      fb.classList.remove('hidden');
+
+      updateCounters();
+      unlockNextExercise('ex-s2-5');
+    }
+
+    // التمرين 6: حوط المجموعة الأكثر عددا (14 مقابل 10)
+    function selectMoreGroup(grp) {
+      if (state.done['ex-s2-6']) return;
+      state.selectedMoreGroup = grp;
+      document.querySelectorAll('.more-group-btn').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-sky-400', 'border-sky-500');
+        if (btn.dataset.grp === grp) {
+          btn.classList.add('ring-4', 'ring-sky-400', 'border-sky-500');
+        }
+      });
+    }
+
+    function checkExS2_6() {
+      if (state.done['ex-s2-6']) return;
+      const fb = document.getElementById('feedback-s2-6');
+      if (!state.selectedMoreGroup) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 bg-amber-100 text-amber-900';
+        fb.textContent = '⚠️ انْقُرْ عَلَى الْمَجْمُوعَةِ الأَكْثَرِ عَدَدًا لِتَحْوِيطِهَا أَوَّلاً!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      state.done['ex-s2-6'] = true;
+      document.getElementById('btn-s2-6').disabled = true;
+
+      const isCorrect = state.selectedMoreGroup === 'left14';
+      document.querySelectorAll('.more-group-btn').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-sky-400', 'border-sky-500');
+        if (btn.dataset.grp === 'left14') {
+          btn.classList.add('ans-correct');
+        } else if (btn.dataset.grp === state.selectedMoreGroup && !isCorrect) {
+          btn.classList.add('ans-wrong');
+        }
+      });
+
+      if (isCorrect) {
+        state.stage2.correct++;
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-correct';
+        fb.innerHTML = '✓ أَحْسَنْتَ! الْمَجْمُوعَةُ الأَكْثَرُ عَدَدًا بِهَا <span class="ltr-math">14</span> عُنْصُرًا (<span class="ltr-math">14 &gt; 10</span>).';
+      } else {
+        state.stage2.wrong++;
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-4 ans-wrong';
+        fb.innerHTML = '✗ خَطَأٌ! الْمَجْمُوعَةُ الأُخْرَى أَكْثَرُ عَدَدًا (<span class="ltr-math">14 &gt; 10</span>).';
+      }
+      fb.classList.remove('hidden');
+
+      updateCounters();
+      unlockNextExercise('ex-s2-6');
+    }
+
+    // التمرين 7: أمام ، وراء
+    function checkExS2_7() {
+      if (state.done['ex-s2-7']) return;
+      const selA = document.getElementById('sel-s2-7a');
+      const selB = document.getElementById('sel-s2-7b');
+      const hintA = document.getElementById('hint-s2-7a');
+      const hintB = document.getElementById('hint-s2-7b');
+
+      if (selA.value === '' || selB.value === '') {
+        hintA.className = 'text-sm font-extrabold text-amber-700';
+        hintA.textContent = '⚠️ اخْتَرِ الْكَلِمَةَ الْمُنَاسِبَةَ فِي الْجُمْلَتَيْنِ أَوَّلاً!';
+        hintA.classList.remove('hidden');
+        return;
+      }
+
+      state.done['ex-s2-7'] = true;
+      document.getElementById('btn-s2-7').disabled = true;
+      selA.disabled = true;
+      selB.disabled = true;
+
+      if (selA.value === 'أَمَامَ') {
+        state.stage2.correct++;
+        selA.classList.add('ans-correct');
+        hintA.className = 'text-sm font-extrabold text-emerald-700';
+        hintA.textContent = '✓ صَحِيحٌ: الْبِنْتُ أَمَامَ الْكُرْسِيِّ.';
+      } else {
+        state.stage2.wrong++;
+        selA.classList.add('ans-wrong');
+        hintA.className = 'text-sm font-extrabold text-red-700';
+        hintA.textContent = '✗ الصَّوَابُ: الْبِنْتُ أَمَامَ الْكُرْسِيِّ.';
+      }
+      hintA.classList.remove('hidden');
+
+      if (selB.value === 'وَرَاءَ') {
+        state.stage2.correct++;
+        selB.classList.add('ans-correct');
+        hintB.className = 'text-sm font-extrabold text-emerald-700';
+        hintB.textContent = '✓ صَحِيحٌ: الْوَلَدُ وَرَاءَ الْكُرْسِيِّ.';
+      } else {
+        state.stage2.wrong++;
+        selB.classList.add('ans-wrong');
+        hintB.className = 'text-sm font-extrabold text-red-700';
+        hintB.textContent = '✗ الصَّوَابُ: الْوَلَدُ وَرَاءَ الْكُرْسِيِّ.';
+      }
+      hintB.classList.remove('hidden');
+
+      updateCounters();
+      unlockNextExercise('ex-s2-7');
+    }
+
+    // التمرين 8: بين ، أمام ، وراء
+    function checkExS2_8() {
+      if (state.done['ex-s2-8']) return;
+      const sel = document.getElementById('sel-s2-8');
+      const hint = document.getElementById('hint-s2-8');
+
+      if (sel.value === '') {
+        hint.className = 'text-sm font-extrabold text-amber-700';
+        hint.textContent = '⚠️ اخْتَرِ الْكَلِمَةَ الْمُنَاسِبَةَ أَوَّلاً!';
+        hint.classList.remove('hidden');
+        return;
+      }
+
+      state.done['ex-s2-8'] = true;
+      document.getElementById('btn-s2-8').disabled = true;
+      sel.disabled = true;
+
+      if (sel.value === 'بَيْنَ') {
+        state.stage2.correct++;
+        sel.classList.add('ans-correct');
+        hint.className = 'text-sm font-extrabold text-emerald-700';
+        hint.textContent = '✓ صَحِيحٌ: الْجَرَادَةُ بَيْنَ الْفَرَاشَةِ وَالنَّحْلَةِ.';
+      } else {
+        state.stage2.wrong++;
+        sel.classList.add('ans-wrong');
+        hint.className = 'text-sm font-extrabold text-red-700';
+        hint.textContent = '✗ الصَّوَابُ: الْجَرَادَةُ بَيْنَ الْفَرَاشَةِ وَالنَّحْلَةِ.';
+      }
+      hint.classList.remove('hidden');
+
+      updateCounters();
+      unlockNextExercise('ex-s2-8');
+    }
+
+    // التمرين 9: سلسلة الأعداد من 1 إلى 10
+    function checkExS2_9() {
+      if (state.done['ex-s2-9']) return;
+      const missingNums = [2, 3, 5, 6, 7, 8, 9];
+      const fb = document.getElementById('feedback-s2-9');
+
+      for (const n of missingNums) {
+        if (document.getElementById('seq-' + n).value.trim() === '') {
+          fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-3 bg-amber-100 text-amber-900';
+          fb.textContent = '⚠️ أَكْمِلْ جَمِيعَ الأَعْدَادِ النَّاقِصَةِ فِي السِّلْسِلَةِ أَوَّلاً!';
+          fb.classList.remove('hidden');
+          return;
+        }
+      }
+
+      state.done['ex-s2-9'] = true;
+      document.getElementById('btn-s2-9').disabled = true;
+
+      let allOk = true;
+      for (const n of missingNums) {
+        const el = document.getElementById('seq-' + n);
+        el.disabled = true;
+        if (parseInt(el.value, 10) === n) {
+          state.stage2.correct++;
+          el.classList.add('ans-correct');
+        } else {
+          state.stage2.wrong++;
+          el.classList.add('ans-wrong');
+          allOk = false;
+        }
+      }
+
+      if (allOk) {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-3 ans-correct';
+        fb.innerHTML = '✓ رَائِعٌ جِدًّا! أَكْمَلْتَ السِّلْسِلَةَ بِنَجَاحٍ: <span class="ltr-math">1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10</span>.';
+      } else {
+        fb.className = 'text-center font-extrabold text-base p-3 rounded-xl mt-3 ans-wrong';
+        fb.innerHTML = '✗ السِّلْسِلَةُ الصَّحِيحَةُ هِيَ: <span class="ltr-math">1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10</span>.';
+      }
+      fb.classList.remove('hidden');
+
+      updateCounters();
+    }
+
+    // =========================================================================
+    // إعادة المحاولة من جديد
+    // =========================================================================
+    function resetAllExercises() {
+      state.stage1 = { correct: 0, wrong: 0 };
+      state.stage2 = { correct: 0, wrong: 0 };
+      state.done = {};
+      state.selectedTeam = null;
+      state.activeRocketColor = '#38bdf8';
+      state.activeRocketVal = 0;
+      state.rocketFills = {};
+      state.slashedShirts.clear();
+      state.slashedButtons.clear();
+      state.selectedTreeCard = null;
+      state.activeMinMaxBrush = 'green';
+      state.minMaxColors = {};
+      state.selectedMoreGroup = null;
+
+      // إعادة قفل التمارين ما عدا الأول
+      exerciseSequence.forEach((id, index) => {
+        const card = document.getElementById(id);
+        if (index === 0) {
+          card.classList.remove('exercise-locked');
+        } else {
+          card.classList.add('exercise-locked');
+        }
+      });
+
+      // تفعيل الأزرار وإزالة تنسيقات التلوين
+      document.querySelectorAll('.btn-check').forEach(b => b.disabled = false);
+      document.querySelectorAll('.ans-correct, .ans-wrong, .ring-4, .ring-sky-400, .bg-sky-50, .bg-sky-100, .bg-emerald-300, .border-emerald-600, .bg-yellow-300, .border-yellow-500')
+        .forEach(el => {
+          el.classList.remove('ans-correct', 'ans-wrong', 'ring-4', 'ring-sky-400', 'bg-sky-50', 'bg-sky-100', 'bg-emerald-300', 'border-emerald-600', 'bg-yellow-300', 'border-yellow-500');
+        });
+
+      // تصفير حقول الإدخال والقوائم
+      document.querySelectorAll('input[type="number"]').forEach(inp => {
+        inp.value = '';
+        inp.disabled = false;
+      });
+      document.querySelectorAll('select').forEach(sel => {
+        sel.value = '';
+        sel.disabled = false;
+      });
+
+      // إخفاء رسائل التغذية الراجعة
+      document.querySelectorAll('[id^="feedback-"], [id^="hint-"]').forEach(el => {
+        el.classList.add('hidden');
+      });
+
+      // إعادة تبييض الصاروخ
+      document.querySelectorAll('.rocket-zone').forEach(z => {
+        const shape = document.getElementById('path-' + z.dataset.zone);
+        if (shape) {
+          shape.setAttribute('fill', '#ffffff');
+          shape.setAttribute('stroke', '#0f172a');
+          shape.setAttribute('stroke-width', '3');
+        }
+      });
+
+      renderDynamicSVGs();
+      updateCounters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // تهيئة التطبيق عند التحميل
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDynamicSVGs();
+      updateCounters();
+    });
+  </script>
+</body>
+</html>
