@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الدَّرْسُ 26: الزَّاوِيَةُ الْقَائِمَةُ – السَّنَةُ الثَّالِثَةُ</title>
+  <!-- مكتبة Telegram WebApp (للحماية والاشتراك الإجباري) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap');
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0ea5e9;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f0f7ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 50%, #fef3c7 100%);
+      color: var(--text);
+      line-height: 1.75;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lesson-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-header h1 {
+      margin: 4px 0;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .lesson-header p {
+      margin: 4px 0 0;
+      opacity: 0.92;
+      font-size: 1rem;
+    }
+
+    /* Floating Set-Square Tool Controller */
+    .tool-dock {
+      position: sticky;
+      top: 10px;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid #93c5fd;
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tool-title {
+      font-weight: 800;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+    }
+
+    .tool-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tool-btn {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    /* Interactive Set Square Overlay */
+    #virtual-setsquare {
+      position: fixed;
+      top: 150px;
+      left: 50%;
+      width: 210px;
+      height: 210px;
+      z-index: 1000;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      display: none;
+      transform-origin: 20px 190px; /* Right angle vertex */
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.25));
+    }
+
+    #virtual-setsquare.visible {
+      display: block;
+    }
+
+    #virtual-setsquare:active {
+      cursor: grabbing;
+    }
+
+    /* Sections */
+    .stage-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid #e2e8f0;
+      transition: opacity 0.3s ease;
+    }
+
+    .stage-card.locked {
+      opacity: 0.55;
+      pointer-events: none;
+      position: relative;
+    }
+
+    .stage-card.locked::after {
+      content: "🔒 أَتْمِمِ الْمَرْحَلَةَ السَّابِقَةَ لِفَتْحِ هَذَا التَّمْرِينِ";
+      position: absolute;
+      inset: 0;
+      background: rgba(248, 250, 252, 0.72);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #334155;
+      border-radius: 20px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px dashed #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stage-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .stage-pill {
+      padding: 4px 14px;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .pill-discover { background: #e11d48; }
+    .pill-practice { background: #0284c7; }
+    .pill-learn { background: #16a34a; }
+    .pill-train { background: #7c3aed; }
+    .pill-search { background: #d97706; }
+
+    .instruction-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+      background: #f8fafc;
+      border-right: 5px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sub-exercise {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sub-exercise-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+    }
+
+    /* Paper Folding Steps */
+    .fold-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .fold-card {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .fold-card:hover {
+      transform: translateY(-2px);
+      border-color: #f59e0b;
+    }
+
+    .fold-card.active-step {
+      background: #fef3c7;
+      border-color: #d97706;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.15);
+    }
+
+    .fold-num {
+      display: inline-block;
+      background: #d97706;
+      color: #fff;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    /* Set squares grid (أكتشف) */
+    .kos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .kos-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kos-box h4 {
+      margin: 0 0 8px;
+      color: #334155;
+      font-size: 1rem;
+    }
+
+    /* SVG Interactive Elements */
+    svg.geo-canvas {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      touch-action: manipulation;
+    }
+
+    .angle-hotspot {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .angle-hotspot:hover .angle-target {
+      fill: rgba(37, 99, 235, 0.25);
+      stroke: #2563eb;
+      stroke-width: 2.5;
+    }
+
+    .angle-hotspot.selected .angle-target {
+      fill: rgba(245, 158, 11, 0.35);
+      stroke: #d97706;
+      stroke-width: 3;
+    }
+
+    .angle-hotspot.correct .angle-target {
+      fill: rgba(22, 163, 74, 0.3);
+      stroke: #16a34a;
+      stroke-width: 3;
+    }
+
+    .angle-hotspot.wrong .angle-target {
+      fill: rgba(220, 38, 38, 0.3);
+      stroke: #dc2626;
+      stroke-width: 3;
+    }
+
+    .angle-hotspot.disabled {
+      pointer-events: none;
+    }
+
+    /* Drawing Grid Canvas */
+    .draw-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .draw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* Choice buttons */
+    .choices-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .choice-btn {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 22px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      min-width: 72px;
+      transition: all 0.15s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+
+    .choice-btn.selected {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .choice-btn.correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #14532d !important;
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #7f1d1d !important;
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    /* Action Buttons & Feedback */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .check-btn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 24px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .check-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .check-btn:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .feedback-msg {
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .feedback-msg.show {
+      display: inline-block;
+    }
+
+    .feedback-msg.ok {
+      background: var(--success-bg);
+      color: #15803d;
+      border: 1.5px solid #86efac;
+    }
+
+    .feedback-msg.err {
+      background: var(--danger-bg);
+      color: #b91c1c;
+      border: 1.5px solid #fca5a5;
+    }
+
+    .stage-counter {
+      margin-top: 16px;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .c-ok { color: var(--success); }
+    .c-err { color: var(--danger); }
+
+    /* Learn Card */
+    .learn-box {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 2.5px solid #4ade80;
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #14532d;
+      text-align: center;
+      line-height: 1.9;
+    }
+
+    .right-angle-symbol {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-top: 3.5px solid #dc2626;
+      border-right: 3.5px solid #dc2626;
+      margin: 0 6px;
+      vertical-align: middle;
+    }
+
+    /* Final Summary Card */
+    .summary-card {
+      background: linear-gradient(135deg, #ffffff, #eff6ff);
+      border: 3px solid #3b82f6;
+      border-radius: 24px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-card h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+
+    .gauge-wrapper {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 16px auto;
+    }
+
+    .gauge-svg {
+      width: 180px;
+      height: 180px;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 16;
+    }
+
+    .gauge-fill {
+      fill: none;
+      stroke: #16a34a;
+      stroke-width: 16;
+      stroke-linecap: round;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transition: stroke-dashoffset 0.7s ease, stroke 0.4s ease;
+    }
+
+    .gauge-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 2rem;
+      color: #0f172a;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      max-width: 560px;
+      margin: 18px auto;
+    }
+
+    .stat-pill {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      max-width: 560px;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      margin: 12px auto 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.5s ease;
+    }
+
+    .restart-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+    }
+
+    .restart-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .ltr-num {
+      dir: ltr;
+      display: inline-block;
+      unicode-bidi: isolate;
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* زر العودة إلى الفهرس */
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 24px auto 10px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================
+       نافذة قفل الاشتراك الإجباري
+       ======================================== -->
+  <div id="sub-lock-screen">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+      <div class="lock-desc">
+        لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+      </div>
+      <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+        📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+      </a>
+      <button class="btn-check-sub" onclick="verifySubscription()">
+        ✅ تَأْكِيدُ الاِشْتِرَاكِ
+      </button>
+      <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+  </div>
+
+  <!-- Floating Interactive Set Square (الكوس الرقمي) -->
+  <div id="virtual-setsquare" title="اسحب الكوس بالماوس أو الإصبع، واستعمل أزرار التدوير">
+    <svg viewBox="0 0 220 220" width="210" height="210">
+      <!-- Translucent Set Square Body -->
+      <polygon points="20,20 20,200 200,200" fill="rgba(56, 189, 248, 0.32)" stroke="#0284c7" stroke-width="3" stroke-linejoin="round" />
+      <!-- Inner cutout triangle -->
+      <polygon points="48,85 48,172 135,172" fill="rgba(255, 255, 255, 0.45)" stroke="#0284c7" stroke-width="1.5" />
+      <!-- Right Angle Red Mark at (20,200) -->
+      <polyline points="20,174 46,174 46,200" fill="none" stroke="#dc2626" stroke-width="4" />
+      <circle cx="20" cy="200" r="5" fill="#dc2626" />
+      <!-- Ruler Ticks along bottom edge -->
+      <g stroke="#0369a1" stroke-width="1.5">
+        <line x1="40" y1="200" x2="40" y2="192" />
+        <line x1="60" y1="200" x2="60" y2="190" />
+        <line x1="80" y1="200" x2="80" y2="192" />
+        <line x1="100" y1="200" x2="100" y2="190" />
+        <line x1="120" y1="200" x2="120" y2="192" />
+        <line x1="140" y1="200" x2="140" y2="190" />
+        <line x1="160" y1="200" x2="160" y2="192" />
+        <line x1="180" y1="200" x2="180" y2="190" />
+      </g>
+      <text x="72" y="155" fill="#0c4a6e" font-size="13" font-weight="800" font-family="Cairo">كُوسٌ رَقْمِيٌّ</text>
+    </svg>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="lesson-badge">الرِّيَاضِيَّاتُ – السَّنَةُ الثَّالِثَةُ ابْتِدَائِيٌّ – الدَّرْسُ <span class="ltr-num">26</span></div>
+      <h1>الزَّاوِيَةُ الْقَائِمَةُ</h1>
+      <p>كِتَابُ التِّلْمِيذِ ص <span class="ltr-num">45</span> &nbsp;|&nbsp; كُرَّاسُ الْأَنْشِطَةِ ص <span class="ltr-num">29</span></p>
+    </header>
+
+    <!-- Sticky Set Square Tool Dock -->
+    <div class="tool-dock">
+      <div class="tool-title">
+        <span>📐 أَدَاةُ التَّحَقُّقِ (الْكُوسُ الرَّقْمِيُّ):</span>
+      </div>
+      <div class="tool-controls">
+        <button type="button" class="tool-btn" id="toggle-kos-btn" onclick="toggleSetSquare()">إِظْهَارُ الْكُوسِ</button>
+        <button type="button" class="tool-btn" onclick="rotateSetSquare(-15)">↺ <span class="ltr-num">15°</span></button>
+        <button type="button" class="tool-btn" onclick="rotateSetSquare(-1)">↺ <span class="ltr-num">1°</span></button>
+        <button type="button" class="tool-btn" onclick="rotateSetSquare(1)">↻ <span class="ltr-num">1°</span></button>
+        <button type="button" class="tool-btn" onclick="rotateSetSquare(15)">↻ <span class="ltr-num">15°</span></button>
+        <button type="button" class="tool-btn" onclick="resetSetSquare()">إِعَادَةُ الضَّبْطِ</button>
+      </div>
+    </div>
+
+    <!-- ==================== STAGE 1: أَكْتَشِفُ ==================== -->
+    <section class="stage-card" id="stage-discover">
+      <div class="stage-header">
+        <h2 class="stage-title"><span class="stage-pill pill-discover">أَكْتَشِفُ</span> التَّعَرُّفُ عَلَى الزَّاوِيَةِ الْقَائِمَةِ</h2>
+      </div>
+
+      <!-- Part 1: Paper Folding Template -->
+      <div class="sub-exercise">
+        <div class="sub-exercise-title">١) اِصْنَعْ قَالِبًا وَرَقِيًّا لِزَاوِيَةٍ قَائِمَةٍ بِطَيِّ وَرَقَةٍ كَمَا فِي الْمِثَالِ:</div>
+        <div class="fold-steps">
+          <div class="fold-card active-step" onclick="highlightFold(this)">
+            <div class="fold-num"><span class="ltr-num">(1)</span></div>
+            <svg viewBox="0 0 180 120" width="160" height="105">
+              <polygon points="30,65 85,20 155,55 100,100" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+              <polygon points="100,100 155,55 150,82" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+            </svg>
+            <div style="font-weight:700; font-size:0.95rem;">نَطْوِي الْوَرَقَةَ مَرَّةً أُولَى</div>
+          </div>
+
+          <div class="fold-card" onclick="highlightFold(this)">
+            <div class="fold-num"><span class="ltr-num">(2)</span></div>
+            <svg viewBox="0 0 180 120" width="160" height="105">
+              <polygon points="40,70 75,20 140,48 105,98" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+              <polyline points="40,70 105,105 145,58" fill="none" stroke="#0f172a" stroke-width="2"/>
+              <polyline points="40,70 105,112 148,68" fill="none" stroke="#0f172a" stroke-width="2"/>
+            </svg>
+            <div style="font-weight:700; font-size:0.95rem;">نَطْوِيهَا مَرَّةً ثَانِيَةً حَافَّةً عَلَى حَافَّةٍ</div>
+          </div>
+
+          <div class="fold-card" onclick="highlightFold(this)">
+            <div class="fold-num"><span class="ltr-num">(3)</span></div>
+            <svg viewBox="0 0 180 120" width="160" height="105">
+              <polygon points="40,75 82,20 145,62 103,115" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+              <polyline points="50,62 63,71 53,84" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+            </svg>
+            <div style="font-weight:700; font-size:0.95rem;">نَحْصُلُ عَلَى قَالِبِ الزَّاوِيَةِ الْقَائِمَةِ</div>
+          </div>
+        </div>
+        <div class="instruction-text" style="margin-bottom:0;">
+          لِلْإِشَارَةِ إِلَى أَنَّ زَاوِيَةً قَائِمَةٌ نَرْسُمُ الرَّمْزَ <span class="right-angle-symbol"></span> مِثْلَ الشَّكْلِ <span class="ltr-num">(3)</span>.
+        </div>
+      </div>
+
+      <!-- Part 2: Three Set Squares -->
+      <div class="sub-exercise" id="ex-discover-kos">
+        <div class="sub-exercise-title">٢) هَذِهِ ثَلَاثَةُ أَكْوَاسٍ. تَعَرَّفْ عَلَى الزَّاوِيَةِ الْقَائِمَةِ فِي كُلٍّ مِنْ هَذِهِ الْأَكْوَاسِ (اُنْقُرْ عَلَى الزَّاوِيَةِ الْقَائِمَةِ فِي كُلِّ كُوسٍ):</div>
+        <div class="kos-grid">
+          <!-- Kos 1 -->
+          <div class="kos-box">
+            <h4>الْكُوسُ الْأَوَّلُ</h4>
+            <svg class="geo-canvas" viewBox="0 0 240 200" id="svg-kos-1">
+              <polygon points="35,170 205,170 35,35" fill="#fef3c7" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="62,146 145,146 62,78" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <!-- Hotspots -->
+              <g class="angle-hotspot" data-group="kos1" data-correct="true" onclick="selectSingleHotspot(this)">
+                <polygon class="angle-target" points="35,170 68,170 68,137 35,137" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+              <g class="angle-hotspot" data-group="kos1" data-correct="false" onclick="selectSingleHotspot(this)">
+                <circle class="angle-target" cx="43" cy="58" r="16" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+              <g class="angle-hotspot" data-group="kos1" data-correct="false" onclick="selectSingleHotspot(this)">
+                <circle class="angle-target" cx="176" cy="160" r="16" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Kos 2 -->
+          <div class="kos-box">
+            <h4>الْكُوسُ الثَّانِي</h4>
+            <svg class="geo-canvas" viewBox="0 0 240 200" id="svg-kos-2">
+              <polygon points="110,35 30,135 210,115" fill="#e0f2fe" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="112,68 68,118 165,107" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <g class="angle-hotspot" data-group="kos2" data-correct="true" onclick="selectSingleHotspot(this)">
+                <polygon class="angle-target" points="110,35 91,59 115,78 134,54" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+              <g class="angle-hotspot" data-group="kos2" data-correct="false" onclick="selectSingleHotspot(this)">
+                <circle class="angle-target" cx="56" cy="122" r="16" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+              <g class="angle-hotspot" data-group="kos2" data-correct="false" onclick="selectSingleHotspot(this)">
+                <circle class="angle-target" cx="182" cy="108" r="16" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Kos 3 -->
+          <div class="kos-box">
+            <h4>الْكُوسُ الثَّالِثُ</h4>
+            <svg class="geo-canvas" viewBox="0 0 240 200" id="svg-kos-3">
+              <polygon points="185,165 185,35 45,165" fill="#fce7f3" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="160,142 160,82 95,142" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <g class="angle-hotspot" data-group="kos3" data-correct="true" onclick="selectSingleHotspot(this)">
+                <polygon class="angle-target" points="185,165 152,165 152,132 185,132" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+              <g class="angle-hotspot" data-group="kos3" data-correct="false" onclick="selectSingleHotspot(this)">
+                <circle class="angle-target" cx="175" cy="64" r="16" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+              <g class="angle-hotspot" data-group="kos3" data-correct="false" onclick="selectSingleHotspot(this)">
+                <circle class="angle-target" cx="75" cy="155" r="16" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="check-btn" id="btn-check-discover" onclick="checkDiscover()">تَحَقَّقْ مِنَ الْإِجَابَةِ</button>
+          <div class="feedback-msg" id="fb-discover"></div>
+        </div>
+      </div>
+
+      <div class="stage-counter" id="counter-discover">
+        <span>حَصِيلَةُ مَرْحَلَةِ (أَكْتَشِفُ):</span>
+        <span><span class="c-ok">✓ الصَّوَابُ: 0</span> &nbsp;|&nbsp; <span class="c-err">✗ الْخَطَأُ: 0</span></span>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: أُنْجِزُ ==================== -->
+    <section class="stage-card locked" id="stage-practice">
+      <div class="stage-header">
+        <h2 class="stage-title"><span class="stage-pill pill-practice">أُنْجِزُ</span> تَطْبِيقَاتٌ عَمَلِيَّةٌ (ص <span class="ltr-num">45</span>)</h2>
+      </div>
+
+      <div class="instruction-text">
+        اِسْتَعْمِلِ الْقَالِبَ الَّذِي صَنَعْتَهُ، أَوِ الْكُوسَ الرَّقْمِيَّ.
+      </div>
+
+      <!-- Exercise 1 in أُنْجِزُ -->
+      <div class="sub-exercise" id="ex-practice-1">
+        <div class="sub-exercise-title">١) اِبْحَثْ عَنِ الزَّوَايَا الْقَائِمَةِ فِي الشَّكْلِ وَعَلِّمْهَا (اُنْقُرْ عَلَى الزَّوَايَا الْقَائِمَةِ فَقَطْ مِنْ بَيْنِ الزَّوَايَا الْمُرَقَّمَةِ مِنَ <span class="ltr-num">1</span> إِلَى <span class="ltr-num">10</span>):</div>
+
+        <svg class="geo-canvas" viewBox="0 0 420 260" id="svg-anjiz-1">
+          <!-- Main Polygon & Internal Segments -->
+          <polygon points="75,41 291,95 329,215 75,215" fill="#f8fafc" stroke="#0f172a" stroke-width="3" stroke-linejoin="round" />
+          <line x1="155" y1="61" x2="116.5" y2="215" stroke="#0f172a" stroke-width="2.5" />
+          <line x1="116.5" y1="215" x2="310" y2="155" stroke="#0f172a" stroke-width="2.5" />
+
+          <!-- Angle 1 -->
+          <g class="angle-hotspot" data-id="1" data-correct="false" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="93" cy="60" r="15" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="93" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">1</text>
+          </g>
+
+          <!-- Angle 2 (90°) -->
+          <g class="angle-hotspot" data-id="2" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="137" cy="73" r="15" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="137" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">2</text>
+          </g>
+
+          <!-- Angle 8 (90°) -->
+          <g class="angle-hotspot" data-id="8" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="169" cy="81" r="15" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="169" y="86" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">8</text>
+          </g>
+
+          <!-- Angle 4 (90°) -->
+          <g class="angle-hotspot" data-id="4" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="93" cy="197" r="15" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="93" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">4</text>
+          </g>
+
+          <!-- Angle 3 -->
+          <g class="angle-hotspot" data-id="3" data-correct="false" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="105" cy="175" r="14" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="105" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">3</text>
+          </g>
+
+          <!-- Angle 5 -->
+          <g class="angle-hotspot" data-id="5" data-correct="false" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="137" cy="186" r="14" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="137" y="191" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">5</text>
+          </g>
+
+          <!-- Angle 6 -->
+          <g class="angle-hotspot" data-id="6" data-correct="false" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="172" cy="203" r="13" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="172" y="208" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">6</text>
+          </g>
+
+          <!-- Angle 7 -->
+          <g class="angle-hotspot" data-id="7" data-correct="false" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="305" cy="197" r="15" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="305" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">7</text>
+          </g>
+
+          <!-- Angle 9 (90°) -->
+          <g class="angle-hotspot" data-id="9" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="288" cy="143" r="15" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="288" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">9</text>
+          </g>
+
+          <!-- Angle 10 (90°) -->
+          <g class="angle-hotspot" data-id="10" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <circle class="angle-target" cx="297" cy="175" r="15" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+            <text x="297" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">10</text>
+          </g>
+        </svg>
+
+        <div class="action-row">
+          <button type="button" class="check-btn" id="btn-check-p1" onclick="checkPractice1()">تَحَقَّقْ مِنَ الزَّوَايَا</button>
+          <div class="feedback-msg" id="fb-p1"></div>
+        </div>
+      </div>
+
+      <!-- Exercise 2 in أُنْجِزُ -->
+      <div class="sub-exercise" id="ex-practice-2">
+        <div class="sub-exercise-title">٢) اُرْسُمْ مَثِيلًا لِهَذَا الضِّلْعِ ثُمَّ ارْسُمْ زَاوِيَةً قَائِمَةً هَذَا أَحَدُ أَضْلَاعِهَا (اُنْقُرْ عَلَى نُقْطَةِ الْبِدَايَةِ ثُمَّ نُقْطَةِ النِّهَايَةِ عَلَى الشَّبَكَةِ):</div>
+
+        <div class="draw-wrapper">
+          <svg class="geo-canvas" viewBox="0 0 360 220" id="svg-anjiz-2" style="max-width:380px;"></svg>
+          <div class="draw-toolbar">
+            <button type="button" class="tool-btn" id="clear-p2-btn" onclick="clearDrawCanvas('p2')">مَسْحُ الرَّسْمِ 🗑</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="check-btn" id="btn-check-p2" onclick="checkPractice2()">تَحَقَّقْ مِنَ الرَّسْمِ</button>
+          <div class="feedback-msg" id="fb-p2"></div>
+        </div>
+      </div>
+
+      <div class="stage-counter" id="counter-practice">
+        <span>حَصِيلَةُ مَرْحَلَةِ (أُنْجِزُ):</span>
+        <span><span class="c-ok">✓ الصَّوَابُ: 0</span> &nbsp;|&nbsp; <span class="c-err">✗ الْخَطَأُ: 0</span></span>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: تَعَلَّمْتُ ==================== -->
+    <section class="stage-card locked" id="stage-learn">
+      <div class="stage-header">
+        <h2 class="stage-title"><span class="stage-pill pill-learn">تَعَلَّمْتُ</span> الْقَاعِدَةُ الْأَسَاسِيَّةُ</h2>
+      </div>
+      <div class="learn-box">
+        نَسْتَعْمِلُ قَالِبًا كَالَّذِي صَنَعْنَاهُ ، أَوِ الْكُوسَ لِلتَّحَقُّقِ إِنْ كَانَتِ الزَّاوِيَةُ قَائِمَةً أَمْ لَا، وَكَذَا لِرَسْمِهَا .
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: أَتَمَرَّنُ ==================== -->
+    <section class="stage-card locked" id="stage-train">
+      <div class="stage-header">
+        <h2 class="stage-title"><span class="stage-pill pill-train">أَتَمَرَّنُ</span> كُرَّاسُ الْأَنْشِطَةِ (ص <span class="ltr-num">29</span>)</h2>
+      </div>
+
+      <!-- Train 1 -->
+      <div class="sub-exercise" id="ex-train-1">
+        <div class="sub-exercise-title">١) اِسْتَعْمِلِ الْقَالِبَ، أَوِ الْكُوسَ، وَابْحَثْ عَنِ الزَّوَايَا الْقَائِمَةِ فِي الشَّكْلِ الْمُقَابِلِ وَعَلِّمْهَا (اُنْقُرْ عَلَى كُلِّ زَاوِيَةٍ قَائِمَةٍ فِي الشَّكْلِ):</div>
+        <svg class="geo-canvas" viewBox="0 0 380 250" id="svg-train-1">
+          <line x1="45" y1="215" x2="355" y2="215" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="45" y1="25" x2="45" y2="215" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="125" y1="100" x2="125" y2="215" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="210" y1="55" x2="210" y2="215" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="295" y1="125" x2="295" y2="215" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+
+          <!-- 7 Right Angle Hotspots -->
+          <g class="angle-hotspot" data-id="t1" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <rect class="angle-target" x="45" y="185" width="30" height="30" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+          </g>
+          <g class="angle-hotspot" data-id="t2" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <rect class="angle-target" x="95" y="185" width="30" height="30" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+          </g>
+          <g class="angle-hotspot" data-id="t3" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <rect class="angle-target" x="125" y="185" width="30" height="30" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+          </g>
+          <g class="angle-hotspot" data-id="t4" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <rect class="angle-target" x="180" y="185" width="30" height="30" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+          </g>
+          <g class="angle-hotspot" data-id="t5" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <rect class="angle-target" x="210" y="185" width="30" height="30" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+          </g>
+          <g class="angle-hotspot" data-id="t6" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <rect class="angle-target" x="265" y="185" width="30" height="30" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+          </g>
+          <g class="angle-hotspot" data-id="t7" data-correct="true" onclick="toggleMultiHotspot(this)">
+            <rect class="angle-target" x="295" y="185" width="30" height="30" fill="rgba(148,163,184,0.22)" stroke="#64748b" stroke-width="1.5"/>
+          </g>
+        </svg>
+
+        <div class="action-row">
+          <button type="button" class="check-btn" id="btn-check-t1" onclick="checkTrain1()">تَحَقَّقْ مِنَ الْإِجَابَةِ</button>
+          <div class="feedback-msg" id="fb-t1"></div>
+        </div>
+      </div>
+
+      <!-- Train 2 -->
+      <div class="sub-exercise" id="ex-train-2">
+        <div class="sub-exercise-title">٢) فِي كُلٍّ مِنَ الْحَالَتَيْنِ، اُرْسُمْ زَاوِيَةً قَائِمَةً أَحَدُ ضِلْعَيْهَا الْقِطْعَةُ الْمُعْطَاةُ (اُنْقُرْ عَلَى رَأْسِ الزَّاوِيَةِ ثُمَّ نُقْطَةِ الضِّلْعِ الثَّانِي):</div>
+
+        <div class="kos-grid">
+          <!-- الحالة 1 -->
+          <div class="kos-box">
+            <h4>الْحَالَةُ <span class="ltr-num">1</span></h4>
+            <svg class="geo-canvas" viewBox="0 0 300 220" id="svg-train-2a"></svg>
+            <div class="draw-toolbar" style="margin-top:8px;">
+              <button type="button" class="tool-btn" id="clear-t2a-btn" onclick="clearDrawCanvas('t2a')">مَسْحُ الْحَالَةِ <span class="ltr-num">1</span> 🗑</button>
+            </div>
+          </div>
+
+          <!-- الحالة 2 -->
+          <div class="kos-box">
+            <h4>الْحَالَةُ <span class="ltr-num">2</span></h4>
+            <svg class="geo-canvas" viewBox="0 0 300 220" id="svg-train-2b"></svg>
+            <div class="draw-toolbar" style="margin-top:8px;">
+              <button type="button" class="tool-btn" id="clear-t2b-btn" onclick="clearDrawCanvas('t2b')">مَسْحُ الْحَالَةِ <span class="ltr-num">2</span> 🗑</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="check-btn" id="btn-check-t2" onclick="checkTrain2()">تَحَقَّقْ مِنَ الْحَالَتَيْنِ</button>
+          <div class="feedback-msg" id="fb-t2"></div>
+        </div>
+      </div>
+
+      <!-- Train 3 -->
+      <div class="sub-exercise" id="ex-train-3">
+        <div class="sub-exercise-title">٣) مَا عَدَدُ الزَّوَايَا الْقَائِمَةِ فِي الشَّكْلِ؟ اُنْقُلْهُ دَاخِلَ الْإِطَارِ:</div>
+        <svg class="geo-canvas" viewBox="0 0 360 220" style="max-width:360px;">
+          <polygon points="75,45 190,45 285,115 285,185 75,185" fill="#f3e8ff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+        </svg>
+
+        <div class="choices-row" id="choices-t3"></div>
+
+        <div class="action-row">
+          <button type="button" class="check-btn" id="btn-check-t3" onclick="checkTrain3()">تَحَقَّقْ مِنَ الْإِجَابَةِ</button>
+          <div class="feedback-msg" id="fb-t3"></div>
+        </div>
+      </div>
+
+      <div class="stage-counter" id="counter-train">
+        <span>حَصِيلَةُ مَرْحَلَةِ (أَتَمَرَّنُ):</span>
+        <span><span class="c-ok">✓ الصَّوَابُ: 0</span> &nbsp;|&nbsp; <span class="c-err">✗ الْخَطَأُ: 0</span></span>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: أَبْحَثُ ==================== -->
+    <section class="stage-card locked" id="stage-search">
+      <div class="stage-header">
+        <h2 class="stage-title"><span class="stage-pill pill-search">أَبْحَثُ</span> تَحَدِّي الذَّكَاءِ (ص <span class="ltr-num">29</span>)</h2>
+      </div>
+
+      <div class="sub-exercise" id="ex-search-1">
+        <div class="sub-exercise-title">مَا عَدَدُ الزَّوَايَا الْقَائِمَةِ فِي الشَّكْلِ؟</div>
+        <svg class="geo-canvas" viewBox="0 0 360 320" style="max-width:350px;">
+          <polygon points="180,25 315,160 180,295 45,160" fill="#fffbeb" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" />
+          <line x1="180" y1="25" x2="180" y2="295" stroke="#0f172a" stroke-width="2.8" />
+          <line x1="45" y1="160" x2="315" y2="160" stroke="#0f172a" stroke-width="2.8" />
+          <line x1="247.5" y1="92.5" x2="112.5" y2="227.5" stroke="#0f172a" stroke-width="2.8" />
+        </svg>
+
+        <div class="choices-row" id="choices-s1"></div>
+
+        <div class="action-row">
+          <button type="button" class="check-btn" id="btn-check-s1" onclick="checkSearch1()">تَحَقَّقْ مِنَ الْإِجَابَةِ</button>
+          <div class="feedback-msg" id="fb-s1"></div>
+        </div>
+      </div>
+
+      <div class="stage-counter" id="counter-search">
+        <span>حَصِيلَةُ مَرْحَلَةِ (أَبْحَثُ):</span>
+        <span><span class="c-ok">✓ الصَّوَابُ: 0</span> &nbsp;|&nbsp; <span class="c-err">✗ الْخَطَأُ: 0</span></span>
+      </div>
+    </section>
+
+    <!-- ==================== FINAL SUMMARY CARD ==================== -->
+    <section class="summary-card" id="summary-section">
+      <h2>📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+
+      <div class="gauge-wrapper">
+        <svg class="gauge-svg" viewBox="0 0 160 160">
+          <circle class="gauge-bg" cx="80" cy="80" r="70" />
+          <circle class="gauge-fill" id="gauge-circle" cx="80" cy="80" r="70" />
+        </svg>
+        <div class="gauge-text">
+          <span id="final-percent" class="ltr-num">0%</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-pill" style="color: var(--success);">✓ مَجْمُوعُ الصَّوَابِ: <span id="total-correct" class="ltr-num">0</span></div>
+        <div class="stat-pill" style="color: var(--danger);">✗ مَجْمُوعُ الْأَخْطَاءِ: <span id="total-wrong" class="ltr-num">0</span></div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="overall-progress"></div>
+      </div>
+
+      <button type="button" class="restart-btn" onclick="resetEntireLesson()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+    </section>
+
+    <!-- زر العودة إلى الفهرس -->
+    <a href="../../../index.html" class="btn-back-home">← الْعَوْدَةُ إِلَى الْفَهْرَسِ</a>
+  </div>
+
+  <!-- ========================================
+       سكريبت الحماية (التحقق من الاشتراك في القناة)
+       ======================================== -->
+  <script>
+    // إعدادات القناة - السنة الثالثة
+    const CHANNEL_ID = "-1003910412986";
+
+    // تهيئة Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    async function verifySubscription() {
+      const statusMsg = document.getElementById('sub-status-msg');
+      statusMsg.style.color = "#0288d1";
+      statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+      let userId = null;
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        userId = tg.initDataUnsafe.user.id;
+      }
+
+      if (!userId) {
+        statusMsg.style.color = "#e65100";
+        statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+        return;
+      }
+
+      try {
+        const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.isSubscribed) {
+          statusMsg.style.color = "#2e7d32";
+          statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+          setTimeout(() => {
+            document.getElementById('sub-lock-screen').style.display = 'none';
+          }, 600);
+        } else {
+          statusMsg.style.color = "#c62828";
+          statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+        }
+      } catch (error) {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+      }
+    }
+
+    window.addEventListener('load', () => {
+      verifySubscription();
+    });
+  </script>
+
+  <!-- ========================================
+       سكريبت الدرس التفاعلي
+       ======================================== -->
+  <script>
+    /* =========================================================
+       1. VIRTUAL SET SQUARE (الكوس الرقمي التفاعلي)
+       ========================================================= */
+    const kosEl = document.getElementById('virtual-setsquare');
+    const toggleKosBtn = document.getElementById('toggle-kos-btn');
+    let kosVisible = false;
+    let kosX = Math.max(20, window.innerWidth / 2 - 105);
+    let kosY = 160;
+    let kosAngle = 0;
+
+    function updateKosTransform() {
+      kosEl.style.left = kosX + 'px';
+      kosEl.style.top = kosY + 'px';
+      kosEl.style.transform = `rotate(${kosAngle}deg)`;
+    }
+
+    function toggleSetSquare() {
+      kosVisible = !kosVisible;
+      kosEl.classList.toggle('visible', kosVisible);
+      toggleKosBtn.classList.toggle('active', kosVisible);
+      toggleKosBtn.textContent = kosVisible ? 'إِخْفَاءُ الْكُوسِ' : 'إِظْهَارُ الْكُوسِ';
+      if (kosVisible) updateKosTransform();
+    }
+
+    function rotateSetSquare(deg) {
+      if (!kosVisible) toggleSetSquare();
+      kosAngle = (kosAngle + deg) % 360;
+      updateKosTransform();
+    }
+
+    function resetSetSquare() {
+      kosX = Math.max(20, window.innerWidth / 2 - 105);
+      kosY = 160;
+      kosAngle = 0;
+      if (!kosVisible) toggleSetSquare();
+      updateKosTransform();
+    }
+
+    // Dragging logic (Mouse & Touch)
+    let isDraggingKos = false;
+    let dragStartX = 0, dragStartY = 0;
+    let initialTouchAngle = null;
+    let initialKosAngle = 0;
+
+    kosEl.addEventListener('mousedown', (e) => {
+      isDraggingKos = true;
+      dragStartX = e.clientX - kosX;
+      dragStartY = e.clientY - kosY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDraggingKos) return;
+      kosX = e.clientX - dragStartX;
+      kosY = e.clientY - dragStartY;
+      updateKosTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDraggingKos = false;
+    });
+
+    kosEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        isDraggingKos = true;
+        dragStartX = e.touches[0].clientX - kosX;
+        dragStartY = e.touches[0].clientY - kosY;
+      } else if (e.touches.length === 2) {
+        isDraggingKos = false;
+        const dx = e.touches[1].clientX - e.touches[0].clientX;
+        const dy = e.touches[1].clientY - e.touches[0].clientY;
+        initialTouchAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+        initialKosAngle = kosAngle;
+      }
+    }, { passive: false });
+
+    kosEl.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (e.touches.length === 1 && isDraggingKos) {
+        kosX = e.touches[0].clientX - dragStartX;
+        kosY = e.touches[0].clientY - dragStartY;
+        updateKosTransform();
+      } else if (e.touches.length === 2 && initialTouchAngle !== null) {
+        const dx = e.touches[1].clientX - e.touches[0].clientX;
+        const dy = e.touches[1].clientY - e.touches[0].clientY;
+        const currentAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+        kosAngle = Math.round(initialKosAngle + (currentAngle - initialTouchAngle));
+        updateKosTransform();
+      }
+    }, { passive: false });
+
+    kosEl.addEventListener('touchend', () => {
+      isDraggingKos = false;
+      initialTouchAngle = null;
+    });
+
+    /* =========================================================
+       2. SCORING & PROGRESSION STATE
+       ========================================================= */
+    const TOTAL_POSSIBLE_ITEMS = 20;
+    const stageScores = {
+      discover: { ok: 0, err: 0 },
+      practice: { ok: 0, err: 0, done1: false, done2: false },
+      train:    { ok: 0, err: 0, done1: false, done2: false, done3: false },
+      search:   { ok: 0, err: 0 }
+    };
+
+    function updateCountersAndSummary() {
+      document.getElementById('counter-discover').innerHTML =
+        `<span>حَصِيلَةُ مَرْحَلَةِ (أَكْتَشِفُ):</span><span><span class="c-ok">✓ الصَّوَابُ: ${stageScores.discover.ok}</span> &nbsp;|&nbsp; <span class="c-err">✗ الْخَطَأُ: ${stageScores.discover.err}</span></span>`;
+      document.getElementById('counter-practice').innerHTML =
+        `<span>حَصِيلَةُ مَرْحَلَةِ (أُنْجِزُ):</span><span><span class="c-ok">✓ الصَّوَابُ: ${stageScores.practice.ok}</span> &nbsp;|&nbsp; <span class="c-err">✗ الْخَطَأُ: ${stageScores.practice.err}</span></span>`;
+      document.getElementById('counter-train').innerHTML =
+        `<span>حَصِيلَةُ مَرْحَلَةِ (أَتَمَرَّنُ):</span><span><span class="c-ok">✓ الصَّوَابُ: ${stageScores.train.ok}</span> &nbsp;|&nbsp; <span class="c-err">✗ الْخَطَأُ: ${stageScores.train.err}</span></span>`;
+      document.getElementById('counter-search').innerHTML =
+        `<span>حَصِيلَةُ مَرْحَلَةِ (أَبْحَثُ):</span><span><span class="c-ok">✓ الصَّوَابُ: ${stageScores.search.ok}</span> &nbsp;|&nbsp; <span class="c-err">✗ الْخَطَأُ: ${stageScores.search.err}</span></span>`;
+
+      const totalOk = stageScores.discover.ok + stageScores.practice.ok + stageScores.train.ok + stageScores.search.ok;
+      const totalErr = stageScores.discover.err + stageScores.practice.err + stageScores.train.err + stageScores.search.err;
+
+      document.getElementById('total-correct').textContent = totalOk;
+      document.getElementById('total-wrong').textContent = totalErr;
+
+      let rawPct = Math.round((totalOk / TOTAL_POSSIBLE_ITEMS) * 100);
+      if (rawPct > 100) rawPct = 100;
+      if (rawPct < 0) rawPct = 0;
+
+      document.getElementById('final-percent').textContent = rawPct + '%';
+      document.getElementById('overall-progress').style.width = rawPct + '%';
+
+      const circle = document.getElementById('gauge-circle');
+      const circumference = 2 * Math.PI * 70;
+      circle.style.strokeDasharray = circumference;
+      circle.style.strokeDashoffset = circumference - (rawPct / 100) * circumference;
+
+      if (rawPct >= 80) circle.style.stroke = '#16a34a';
+      else if (rawPct >= 50) circle.style.stroke = '#f59e0b';
+      else circle.style.stroke = '#dc2626';
+    }
+
+    function showFeedback(id, ok, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = 'feedback-msg show ' + (ok ? 'ok' : 'err');
+    }
+
+    /* =========================================================
+       3. STAGE 1: أَكْتَشِفُ
+       ========================================================= */
+    function highlightFold(card) {
+      document.querySelectorAll('.fold-card').forEach(c => c.classList.remove('active-step'));
+      card.classList.add('active-step');
+    }
+
+    function selectSingleHotspot(el) {
+      if (el.classList.contains('disabled')) return;
+      const group = el.dataset.group;
+      document.querySelectorAll(`.angle-hotspot[data-group="${group}"]`).forEach(item => {
+        item.classList.remove('selected');
+      });
+      el.classList.add('selected');
+    }
+
+    function checkDiscover() {
+      const groups = ['kos1', 'kos2', 'kos3'];
+      for (const g of groups) {
+        const sel = document.querySelector(`.angle-hotspot[data-group="${g}"].selected`);
+        if (!sel) {
+          showFeedback('fb-discover', false, '⚠️ اُنْقُرْ عَلَى الزَّاوِيَةِ الْقَائِمَةِ فِي كُلِّ كُوسٍ مِنَ الْأَكْوَاسِ الثَّلَاثَةِ أَوَّلًا.');
+          return;
+        }
+      }
+
+      let okCount = 0;
+      let errCount = 0;
+
+      groups.forEach(g => {
+        const allInGroup = document.querySelectorAll(`.angle-hotspot[data-group="${g}"]`);
+        const sel = document.querySelector(`.angle-hotspot[data-group="${g}"].selected`);
+        allInGroup.forEach(item => item.classList.add('disabled'));
+
+        if (sel.dataset.correct === 'true') {
+          sel.classList.remove('selected');
+          sel.classList.add('correct');
+          okCount++;
+        } else {
+          sel.classList.remove('selected');
+          sel.classList.add('wrong');
+          errCount++;
+          allInGroup.forEach(item => {
+            if (item.dataset.correct === 'true') item.classList.add('correct');
+          });
+        }
+      });
+
+      document.getElementById('btn-check-discover').disabled = true;
+      stageScores.discover.ok = okCount;
+      stageScores.discover.err = errCount;
+      updateCountersAndSummary();
+
+      if (errCount === 0) {
+        showFeedback('fb-discover', true, '👏 أَحْسَنْتَ! تَعَرَّفْتَ عَلَى الزَّاوِيَةِ الْقَائِمَةِ فِي جَمِيعِ الْأَكْوَاسِ.');
+      } else {
+        showFeedback('fb-discover', false, `تَمَّ التَّصْحِيحُ: أَصَبْتَ فِي ${okCount} مِنْ 3. الزَّاوِيَةُ الْقَائِمَةُ مُلَوَّنَةٌ بِالْأَخْضَرِ.`);
+      }
+
+      document.getElementById('stage-practice').classList.remove('locked');
+    }
+
+    /* =========================================================
+       4. STAGE 2: أُنْجِزُ
+       ========================================================= */
+    function toggleMultiHotspot(el) {
+      if (el.classList.contains('disabled')) return;
+      el.classList.toggle('selected');
+    }
+
+    function checkPractice1() {
+      const hotspots = document.querySelectorAll('#svg-anjiz-1 .angle-hotspot');
+      const selected = document.querySelectorAll('#svg-anjiz-1 .angle-hotspot.selected');
+      if (selected.length === 0) {
+        showFeedback('fb-p1', false, '⚠️ اُنْقُرْ عَلَى الزَّوَايَا الْقَائِمَةِ فِي الشَّكْلِ أَوَّلًا.');
+        return;
+      }
+
+      let okCount = 0;
+      let errCount = 0;
+
+      hotspots.forEach(h => {
+        h.classList.add('disabled');
+        const isCorrect = h.dataset.correct === 'true';
+        const isSelected = h.classList.contains('selected');
+        h.classList.remove('selected');
+
+        if (isCorrect && isSelected) {
+          h.classList.add('correct');
+          okCount++;
+        } else if (!isCorrect && isSelected) {
+          h.classList.add('wrong');
+          errCount++;
+        } else if (isCorrect && !isSelected) {
+          h.classList.add('correct');
+          errCount++;
+        }
+      });
+
+      document.getElementById('btn-check-p1').disabled = true;
+      stageScores.practice.ok += okCount;
+      stageScores.practice.err += errCount;
+      stageScores.practice.done1 = true;
+      updateCountersAndSummary();
+
+      if (errCount === 0 && okCount === 5) {
+        showFeedback('fb-p1', true, '🌟 مُمْتَازٌ! الزَّوَايَا الْقَائِمَةُ هِيَ: 2، 4، 8، 9، 10.');
+      } else {
+        showFeedback('fb-p1', false, 'الزَّوَايَا الْقَائِمَةُ الصَّحِيحَةُ هِيَ: 2، 4، 8، 9، 10 (مُوَضَّحَةٌ بِالْأَخْضَرِ).');
+      }
+
+      checkPracticeStageComplete();
+    }
+
+    /* =========================================================
+       5. INTERACTIVE SNAP-TO-GRID RIGHT-ANGLE DRAWING CANVAS
+       ========================================================= */
+    const drawConfigs = {
+      p2: {
+        svgId: 'svg-anjiz-2',
+        width: 360, height: 220, step: 30,
+        givenSeg: { x1: 2, y1: 5, x2: 4, y2: 2 },
+        mode: 'copy_and_right_angle',
+        points: [],
+        locked: false
+      },
+      t2a: {
+        svgId: 'svg-train-2a',
+        width: 300, height: 220, step: 30,
+        givenSeg: { x1: 2, y1: 5, x2: 5, y2: 3 },
+        mode: 'attach_right_angle',
+        points: [],
+        locked: false
+      },
+      t2b: {
+        svgId: 'svg-train-2b',
+        width: 300, height: 220, step: 30,
+        givenSeg: { x1: 3, y1: 1, x2: 5, y2: 5 },
+        mode: 'attach_right_angle',
+        points: [],
+        locked: false
+      }
+    };
+
+    function renderDrawGrid(key) {
+      const cfg = drawConfigs[key];
+      const svg = document.getElementById(cfg.svgId);
+      svg.innerHTML = '';
+
+      const cols = Math.floor(cfg.width / cfg.step);
+      const rows = Math.floor(cfg.height / cfg.step);
+
+      for (let c = 1; c < cols; c++) {
+        const x = c * cfg.step;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x); line.setAttribute('y1', cfg.step);
+        line.setAttribute('x2', x); line.setAttribute('y2', (rows - 1) * cfg.step);
+        line.setAttribute('stroke', '#e2e8f0'); line.setAttribute('stroke-width', '1.2');
+        svg.appendChild(line);
+      }
+      for (let r = 1; r < rows; r++) {
+        const y = r * cfg.step;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', cfg.step); line.setAttribute('y1', y);
+        line.setAttribute('x2', (cols - 1) * cfg.step); line.setAttribute('y2', y);
+        line.setAttribute('stroke', '#e2e8f0'); line.setAttribute('stroke-width', '1.2');
+        svg.appendChild(line);
+      }
+
+      const g = cfg.givenSeg;
+      const gLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      gLine.setAttribute('x1', g.x1 * cfg.step);
+      gLine.setAttribute('y1', g.y1 * cfg.step);
+      gLine.setAttribute('x2', g.x2 * cfg.step);
+      gLine.setAttribute('y2', g.y2 * cfg.step);
+      gLine.setAttribute('stroke', '#0f172a');
+      gLine.setAttribute('stroke-width', '4');
+      gLine.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(gLine);
+
+      [ [g.x1, g.y1], [g.x2, g.y2] ].forEach(([gx, gy]) => {
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', gx * cfg.step);
+        dot.setAttribute('cy', gy * cfg.step);
+        dot.setAttribute('r', '5');
+        dot.setAttribute('fill', '#0f172a');
+        svg.appendChild(dot);
+      });
+
+      if (cfg.points.length >= 2) {
+        for (let i = 0; i < cfg.points.length - 1; i++) {
+          const pA = cfg.points[i];
+          const pB = cfg.points[i + 1];
+          const sLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          sLine.setAttribute('x1', pA.x * cfg.step);
+          sLine.setAttribute('y1', pA.y * cfg.step);
+          sLine.setAttribute('x2', pB.x * cfg.step);
+          sLine.setAttribute('y2', pB.y * cfg.step);
+          sLine.setAttribute('stroke', '#2563eb');
+          sLine.setAttribute('stroke-width', '4');
+          sLine.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(sLine);
+        }
+      }
+
+      cfg.points.forEach((pt, idx) => {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', pt.x * cfg.step);
+        c.setAttribute('cy', pt.y * cfg.step);
+        c.setAttribute('r', '6');
+        c.setAttribute('fill', idx === 1 ? '#dc2626' : '#2563eb');
+        svg.appendChild(c);
+      });
+
+      if (!cfg.locked) {
+        for (let c = 1; c < cols; c++) {
+          for (let r = 1; r < rows; r++) {
+            const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            hit.setAttribute('cx', c * cfg.step);
+            hit.setAttribute('cy', r * cfg.step);
+            hit.setAttribute('r', '11');
+            hit.setAttribute('fill', 'transparent');
+            hit.style.cursor = 'pointer';
+            hit.addEventListener('click', () => handleGridNodeClick(key, c, r));
+            svg.appendChild(hit);
+          }
+        }
+      }
+    }
+
+    function handleGridNodeClick(key, x, y) {
+      const cfg = drawConfigs[key];
+      if (cfg.locked) return;
+
+      const maxPts = cfg.mode === 'copy_and_right_angle' ? 3 : 2;
+      if (cfg.points.length >= maxPts) {
+        cfg.points = [{ x, y }];
+      } else {
+        const last = cfg.points[cfg.points.length - 1];
+        if (!last || last.x !== x || last.y !== y) {
+          cfg.points.push({ x, y });
+        }
+      }
+      renderDrawGrid(key);
+    }
+
+    function clearDrawCanvas(key) {
+      const cfg = drawConfigs[key];
+      if (cfg.locked) return;
+      cfg.points = [];
+      renderDrawGrid(key);
+    }
+
+    function checkPractice2() {
+      const cfg = drawConfigs.p2;
+      if (cfg.points.length < 3) {
+        showFeedback('fb-p2', false, '⚠️ اُنْقُرْ عَلَى 3 نِقَاطٍ عَلَى الشَّبَكَةِ لِرَسْمِ ضِلْعَيْنِ يُشَكِّلَانِ زَاوِيَةً قَائِمَةً.');
+        return;
+      }
+
+      const [A, B, C] = cfg.points;
+      const v1x = A.x - B.x, v1y = A.y - B.y;
+      const v2x = C.x - B.x, v2y = C.y - B.y;
+      const dot = v1x * v2x + v1y * v2y;
+      const len1 = Math.hypot(v1x, v1y);
+      const len2 = Math.hypot(v2x, v2y);
+
+      cfg.locked = true;
+      document.getElementById('btn-check-p2').disabled = true;
+      document.getElementById('clear-p2-btn').disabled = true;
+      renderDrawGrid('p2');
+
+      const isRight = (dot === 0 && len1 > 0 && len2 > 0);
+      if (isRight) {
+        stageScores.practice.ok += 1;
+        showFeedback('fb-p2', true, '👏 رَائِعٌ! لَقَدْ رَسَمْتَ زَاوِيَةً قَائِمَةً صَحِيحَةً.');
+      } else {
+        stageScores.practice.err += 1;
+        showFeedback('fb-p2', false, '✗ الزَّاوِيَةُ الْمَرْسُومَةُ لَيْسَتْ قَائِمَةً. تَحَقَّقْ دَائِمًا بِالْكُوسِ.');
+        const svg = document.getElementById('svg-anjiz-2');
+        const exPoly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        exPoly.setAttribute('points', `${6*30},${5*30} ${8*30},${2*30} ${11*30},${4*30}`);
+        exPoly.setAttribute('fill', 'none');
+        exPoly.setAttribute('stroke', '#16a34a');
+        exPoly.setAttribute('stroke-width', '4');
+        svg.appendChild(exPoly);
+      }
+
+      stageScores.practice.done2 = true;
+      updateCountersAndSummary();
+      checkPracticeStageComplete();
+    }
+
+    function checkPracticeStageComplete() {
+      if (stageScores.practice.done1 && stageScores.practice.done2) {
+        document.getElementById('stage-learn').classList.remove('locked');
+        document.getElementById('stage-train').classList.remove('locked');
+      }
+    }
+
+    /* =========================================================
+       6. STAGE 4: أَتَمَرَّنُ
+       ========================================================= */
+    function checkTrain1() {
+      const hotspots = document.querySelectorAll('#svg-train-1 .angle-hotspot');
+      const selected = document.querySelectorAll('#svg-train-1 .angle-hotspot.selected');
+      if (selected.length === 0) {
+        showFeedback('fb-t1', false, '⚠️ اُنْقُرْ عَلَى الزَّوَايَا الْقَائِمَةِ فِي الشَّكْلِ أَوَّلًا.');
+        return;
+      }
+
+      let okCount = 0;
+      let errCount = 0;
+
+      hotspots.forEach(h => {
+        h.classList.add('disabled');
+        const isSelected = h.classList.contains('selected');
+        h.classList.remove('selected');
+        if (isSelected) {
+          h.classList.add('correct');
+          okCount++;
+        } else {
+          h.classList.add('correct');
+          errCount++;
+        }
+      });
+
+      document.getElementById('btn-check-t1').disabled = true;
+      stageScores.train.ok += okCount;
+      stageScores.train.err += errCount;
+      stageScores.train.done1 = true;
+      updateCountersAndSummary();
+
+      if (errCount === 0 && okCount === 7) {
+        showFeedback('fb-t1', true, '👏 مُمْتَازٌ! تُوجَدُ 7 زَوَايَا قَائِمَةٍ فِي الشَّكْلِ.');
+      } else {
+        showFeedback('fb-t1', false, `عَلَّمْتَ ${okCount} مِنْ أَصْلِ 7 زَوَايَا قَائِمَةٍ (جَمِيعُهَا مُوَضَّحَةٌ بِالْأَخْضَرِ).`);
+      }
+
+      checkTrainStageComplete();
+    }
+
+    function validateAttachedRightAngle(cfg) {
+      if (cfg.points.length < 2) return false;
+      const [V, P] = cfg.points;
+      const g = cfg.givenSeg;
+
+      let O = null;
+      if (V.x === g.x1 && V.y === g.y1) O = { x: g.x2, y: g.y2 };
+      else if (V.x === g.x2 && V.y === g.y2) O = { x: g.x1, y: g.y1 };
+      else return false;
+
+      const v1x = O.x - V.x, v1y = O.y - V.y;
+      const v2x = P.x - V.x, v2y = P.y - V.y;
+      const dot = v1x * v2x + v1y * v2y;
+      const len2 = Math.hypot(v2x, v2y);
+      return (dot === 0 && len2 > 0);
+    }
+
+    function checkTrain2() {
+      const cfgA = drawConfigs.t2a;
+      const cfgB = drawConfigs.t2b;
+      if (cfgA.points.length < 2 || cfgB.points.length < 2) {
+        showFeedback('fb-t2', false, '⚠️ اُرْسُمِ الزَّاوِيَةَ الْقَائِمَةَ فِي كِلْتَا الْحَالَتَيْنِ (1 وَ 2) أَوَّلًا.');
+        return;
+      }
+
+      const okA = validateAttachedRightAngle(cfgA);
+      const okB = validateAttachedRightAngle(cfgB);
+
+      cfgA.locked = true;
+      cfgB.locked = true;
+      document.getElementById('btn-check-t2').disabled = true;
+      document.getElementById('clear-t2a-btn').disabled = true;
+      document.getElementById('clear-t2b-btn').disabled = true;
+      renderDrawGrid('t2a');
+      renderDrawGrid('t2b');
+
+      let okCount = (okA ? 1 : 0) + (okB ? 1 : 0);
+      let errCount = 2 - okCount;
+
+      if (!okA) {
+        const svgA = document.getElementById('svg-train-2a');
+        const lineA = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        lineA.setAttribute('x1', 5 * 30); lineA.setAttribute('y1', 3 * 30);
+        lineA.setAttribute('x2', 7 * 30); lineA.setAttribute('y2', 6 * 30);
+        lineA.setAttribute('stroke', '#16a34a'); lineA.setAttribute('stroke-width', '4');
+        svgA.appendChild(lineA);
+      }
+
+      if (!okB) {
+        const svgB = document.getElementById('svg-train-2b');
+        const lineB = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        lineB.setAttribute('x1', 5 * 30); lineB.setAttribute('y1', 5 * 30);
+        lineB.setAttribute('x2', 9 * 30); lineB.setAttribute('y2', 3 * 30);
+        lineB.setAttribute('stroke', '#16a34a'); lineB.setAttribute('stroke-width', '4');
+        svgB.appendChild(lineB);
+      }
+
+      stageScores.train.ok += okCount;
+      stageScores.train.err += errCount;
+      stageScores.train.done2 = true;
+      updateCountersAndSummary();
+
+      if (errCount === 0) {
+        showFeedback('fb-t2', true, '🌟 أَحْسَنْتَ! رَسَمْتَ الزَّاوِيَةَ الْقَائِمَةَ بِدِقَّةٍ فِي الْحَالَتَيْنِ.');
+      } else {
+        showFeedback('fb-t2', false, `تَمَّ التَّصْحِيحُ: أَصَبْتَ فِي ${okCount} مِنْ 2. الضِّلْعُ الصَّحِيحُ مُوَضَّحٌ بِالْأَخْضَرِ.`);
+      }
+
+      checkTrainStageComplete();
+    }
+
+    let selectedT3 = null;
+    let selectedS1 = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderChoices() {
+      const t3Container = document.getElementById('choices-t3');
+      t3Container.innerHTML = '';
+      selectedT3 = null;
+      shuffleArray([2, 3, 4, 5]).forEach(val => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<span class="ltr-num">${val}</span>`;
+        btn.dataset.val = val;
+        btn.onclick = () => {
+          if (btn.disabled) return;
+          t3Container.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedT3 = val;
+        };
+        t3Container.appendChild(btn);
+      });
+
+      const s1Container = document.getElementById('choices-s1');
+      s1Container.innerHTML = '';
+      selectedS1 = null;
+      shuffleArray([8, 10, 12, 14]).forEach(val => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<span class="ltr-num">${val}</span>`;
+        btn.dataset.val = val;
+        btn.onclick = () => {
+          if (btn.disabled) return;
+          s1Container.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedS1 = val;
+        };
+        s1Container.appendChild(btn);
+      });
+    }
+
+    function checkTrain3() {
+      if (selectedT3 === null) {
+        showFeedback('fb-t3', false, '⚠️ اِخْتَرْ عَدَدَ الزَّوَايَا الْقَائِمَةِ أَوَّلًا.');
+        return;
+      }
+
+      const correctVal = 3;
+      const buttons = document.querySelectorAll('#choices-t3 .choice-btn');
+      buttons.forEach(b => {
+        b.disabled = true;
+        const v = Number(b.dataset.val);
+        if (v === correctVal) b.classList.add('correct');
+        else if (v === selectedT3) b.classList.add('wrong');
+      });
+
+      document.getElementById('btn-check-t3').disabled = true;
+      if (selectedT3 === correctVal) {
+        stageScores.train.ok += 1;
+        showFeedback('fb-t3', true, '👏 صَحِيحٌ! عَدَدُ الزَّوَايَا الْقَائِمَةِ فِي الشَّكْلِ هُوَ 3.');
+      } else {
+        stageScores.train.err += 1;
+        showFeedback('fb-t3', false, '✗ إِجَابَةٌ خَاطِئَةٌ. عَدَدُ الزَّوَايَا الْقَائِمَةِ فِي الشَّكْلِ هُوَ 3.');
+      }
+
+      stageScores.train.done3 = true;
+      updateCountersAndSummary();
+      checkTrainStageComplete();
+    }
+
+    function checkTrainStageComplete() {
+      if (stageScores.train.done1 && stageScores.train.done2 && stageScores.train.done3) {
+        document.getElementById('stage-search').classList.remove('locked');
+      }
+    }
+
+    /* =========================================================
+       7. STAGE 5: أَبْحَثُ
+       ========================================================= */
+    function checkSearch1() {
+      if (selectedS1 === null) {
+        showFeedback('fb-s1', false, '⚠️ اِخْتَرْ عَدَدَ الزَّوَايَا الْقَائِمَةِ أَوَّلًا.');
+        return;
+      }
+
+      const correctVal = 12;
+      const buttons = document.querySelectorAll('#choices-s1 .choice-btn');
+      buttons.forEach(b => {
+        b.disabled = true;
+        const v = Number(b.dataset.val);
+        if (v === correctVal) b.classList.add('correct');
+        else if (v === selectedS1) b.classList.add('wrong');
+      });
+
+      document.getElementById('btn-check-s1').disabled = true;
+      if (selectedS1 === correctVal) {
+        stageScores.search.ok = 1;
+        showFeedback('fb-s1', true, '🏆 عَبْقَرِيٌّ! عَدَدُ الزَّوَايَا الْقَائِمَةِ هُوَ 12 (4 فِي الزَّوَايَا الْخَارِجِيَّةِ، 4 فِي الْمَرْكَزِ، وَ4 عَلَى الضِّلْعَيْنِ).');
+      } else {
+        stageScores.search.err = 1;
+        showFeedback('fb-s1', false, '✗ الْعَدَدُ الصَّحِيحُ هُوَ 12 زَاوِيَةً قَائِمَةً (4 فِي الْأَرْكَانِ، 4 فِي الْمَرْكَزِ، وَ4 عَلَى الضِّلْعَيْنِ).');
+      }
+
+      updateCountersAndSummary();
+    }
+
+    /* =========================================================
+       8. FULL RESET
+       ========================================================= */
+    function resetEntireLesson() {
+      stageScores.discover = { ok: 0, err: 0 };
+      stageScores.practice = { ok: 0, err: 0, done1: false, done2: false };
+      stageScores.train    = { ok: 0, err: 0, done1: false, done2: false, done3: false };
+      stageScores.search   = { ok: 0, err: 0 };
+
+      document.querySelectorAll('.angle-hotspot').forEach(h => {
+        h.classList.remove('selected', 'correct', 'wrong', 'disabled');
+      });
+
+      Object.keys(drawConfigs).forEach(k => {
+        drawConfigs[k].points = [];
+        drawConfigs[k].locked = false;
+        renderDrawGrid(k);
+      });
+
+      ['btn-check-discover', 'btn-check-p1', 'btn-check-p2', 'btn-check-t1', 'btn-check-t2', 'btn-check-t3', 'btn-check-s1',
+       'clear-p2-btn', 'clear-t2a-btn', 'clear-t2b-btn'].forEach(id => {
+        document.getElementById(id).disabled = false;
+      });
+
+      ['fb-discover', 'fb-p1', 'fb-p2', 'fb-t1', 'fb-t2', 'fb-t3', 'fb-s1'].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = 'feedback-msg';
+        el.textContent = '';
+      });
+
+      document.getElementById('stage-practice').classList.add('locked');
+      document.getElementById('stage-learn').classList.add('locked');
+      document.getElementById('stage-train').classList.add('locked');
+      document.getElementById('stage-search').classList.add('locked');
+
+      renderChoices();
+      updateCountersAndSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDrawGrid('p2');
+      renderDrawGrid('t2a');
+      renderDrawGrid('t2b');
+      renderChoices();
+      updateCountersAndSummary();
+    });
+  </script>
+</body>
+</html>
