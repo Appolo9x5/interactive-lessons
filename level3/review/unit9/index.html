@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الْمُرَاجَعَةُ الشَّامِلَةُ لِدَرْسِ الْأَنْظِمَةِ الْغِذَائِيَّةِ - السَّنَةُ الثَّالِثَةُ ابْتِدَائِيٌّ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <!-- مكتبة Telegram WebApp للحماية -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #1976d2;
+      --primary-dark: #0d47a1;
+      --primary-light: #e3f2fd;
+      --success: #2e7d32;
+      --success-bg: #e8f5e9;
+      --error: #c62828;
+      --error-bg: #ffebee;
+      --accent: #ff9800;
+      --accent-dark: #ef6c00;
+      --bg: #f5f9fc;
+      --card-bg: #ffffff;
+      --text: #263238;
+      --text-muted: #546e7a;
+      --border: #e1e8ed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding-bottom: 60px;
+      direction: rtl;
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي الثابت */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 14px rgba(13, 71, 161, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-title h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .level-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-toggle-sound {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: white;
+      padding: 7px 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-toggle-sound:hover {
+      background: rgba(255, 255, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    /* بطاقة التذكير بالخلاصة (ما تعلمته) */
+    .rule-banner {
+      background: linear-gradient(to left, #fffdf7, #fff8e1);
+      border-right: 6px solid var(--accent);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .rule-icon {
+      font-size: 2.1rem;
+      line-height: 1.2;
+    }
+
+    .rule-content h2 {
+      font-size: 1.15rem;
+      color: var(--accent-dark);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .rule-content ul {
+      list-style: none;
+      font-size: 0.98rem;
+      color: #37474f;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .highlight {
+      color: var(--primary-dark);
+      font-weight: 800;
+      background: rgba(25, 118, 210, 0.09);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    /* بطاقة المستوى */
+    .level-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border-top: 6px solid var(--primary);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      padding: 24px;
+      margin-bottom: 28px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .level-card.hard-mode {
+      border-top-color: var(--accent);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #f0f4f8;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .level-card.hard-mode .card-title {
+      color: #e65100;
+    }
+
+    .stats-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .badge-progress {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .badge-correct {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* شريط التقدم البصري */
+    .progress-wrapper {
+      width: 100%;
+      height: 12px;
+      background: #e9eef5;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #42a5f5);
+      border-radius: 10px;
+      transition: width 0.35s ease;
+    }
+
+    .level-card.hard-mode .progress-fill {
+      background: linear-gradient(90deg, var(--accent-dark), #ffb74d);
+    }
+
+    /* تنبيه منع الغش في المستوى الثاني */
+    .anti-cheat-notice {
+      background: #fff3e0;
+      border: 1px dashed var(--accent-dark);
+      color: #bf360c;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* شبكة الأسئلة */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    /* بطاقة السؤال الفردي */
+    .q-box {
+      background: #fafcfe;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .q-box:hover {
+      border-color: #bbdefb;
+      box-shadow: 0 4px 12px rgba(25, 118, 210, 0.06);
+    }
+
+    .q-box.answered-correct {
+      border-color: var(--success);
+      background: #f6fbf7;
+    }
+
+    .q-box.answered-wrong {
+      border-color: var(--error);
+      background: #fff8f8;
+    }
+
+    .q-number {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .q-category-tag {
+      background: #edf2f7;
+      color: #4a5568;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+    }
+
+    .question-prompt-box {
+      background: white;
+      border: 1px solid #e3eaf2;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .question-text {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.6;
+    }
+
+    /* أزرار الخيارات في المستوى الأول */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: white;
+      border: 2px solid #cfd8dc;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.18s ease;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background-color: var(--success) !important;
+      border-color: var(--success) !important;
+      color: white !important;
+    }
+
+    .opt-btn.wrong {
+      background-color: var(--error) !important;
+      border-color: var(--error) !important;
+      color: white !important;
+    }
+
+    /* حقل الإدخال في المستوى الثاني */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .text-answer {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #b0bec5;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      transition: all 0.2s;
+      background: white;
+    }
+
+    .text-answer:focus {
+      outline: none;
+      border-color: var(--accent-dark);
+      box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.15);
+    }
+
+    .text-answer.correct {
+      background-color: var(--success) !important;
+      border-color: var(--success) !important;
+      color: white !important;
+    }
+
+    .text-answer.wrong {
+      background-color: var(--error) !important;
+      border-color: var(--error) !important;
+      color: white !important;
+    }
+
+    .btn-check {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-check:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-check:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .correction-hint {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: center;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .correction-hint.show-correct {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .correction-hint.show-wrong {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* زر الانتقال بين المستويات */
+    .level-footer {
+      margin-top: 28px;
+      text-align: center;
+      padding-top: 20px;
+      border-top: 2px dashed #e0e7ef;
+    }
+
+    .btn-next-level {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      border: none;
+      padding: 15px 34px;
+      border-radius: 30px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(239, 108, 0, 0.35);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      animation: pulseBtn 1.8s infinite;
+    }
+
+    .btn-next-level:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 22px rgba(239, 108, 0, 0.45);
+    }
+
+    .btn-finish {
+      background: linear-gradient(135deg, var(--success), #1b5e20);
+      box-shadow: 0 6px 18px rgba(46, 125, 50, 0.35);
+    }
+
+    /* التقييم النهائي والدائرة النسبية */
+    #finalReportSection {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 24px;
+      border-top: 8px solid var(--success);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 32px 24px;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .report-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .report-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+      font-weight: 600;
+    }
+
+    /* الدائرة النسبية SVG */
+    .circle-chart-container {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 24px;
+    }
+
+    .circle-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .circle-bg {
+      fill: none;
+      stroke: #ffebee;
+      stroke-width: 16;
+    }
+
+    .circle-progress {
+      fill: none;
+      stroke: var(--success);
+      stroke-width: 16;
+      stroke-linecap: round;
+      stroke-dasharray: 534;
+      stroke-dashoffset: 534;
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .circle-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .circle-pct {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .circle-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* بطاقات الإحصاءات النهائية */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #fafcfe;
+    }
+
+    .stat-card.green {
+      background: var(--success-bg);
+      border-color: #a5d6a7;
+      color: var(--success);
+    }
+
+    .stat-card.red {
+      background: var(--error-bg);
+      border-color: #ef9a9a;
+      color: var(--error);
+    }
+
+    .stat-card.blue {
+      background: var(--primary-light);
+      border-color: #90caf9;
+      color: var(--primary-dark);
+    }
+
+    .stat-val {
+      font-size: 1.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .stat-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .praise-banner {
+      background: #fff8e1;
+      border: 2px solid #ffe082;
+      color: #e65100;
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .btn-restart {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(25, 118, 210, 0.3);
+      transition: all 0.2s;
+    }
+
+    .btn-restart:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @media (max-width: 600px) {
+      .header-title h1 { font-size: 1.02rem; }
+      .card-title { font-size: 1.12rem; }
+      .questions-grid { grid-template-columns: 1fr; }
+      .question-text { font-size: 1rem; }
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* زر العودة إلى الفهرس */
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 28px auto 10px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================
+       نافذة قفل الاشتراك الإجباري
+       ======================================== -->
+  <div id="sub-lock-screen">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+      <div class="lock-desc">
+        لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+      </div>
+      <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+        📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+      </a>
+      <button class="btn-check-sub" onclick="verifySubscription()">
+        ✅ تَأْكِيدُ الاِشْتِرَاكِ
+      </button>
+      <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="header-title">
+      <h1>🦁 الْمُرَاجَعَةُ الشَّامِلَةُ: الْأَنْظِمَةُ الْغِذَائِيَّةُ</h1>
+      <span class="level-pill" id="headerStageBadge">الْمُسْتَوَى الْأَوَّلُ: السَّهْلُ</span>
+    </div>
+    <button class="btn-toggle-sound" id="soundToggleBtn" onclick="toggleSound()">🔊 الصَّوْتُ: مُفَعَّلٌ</button>
+  </header>
+
+  <div class="container">
+
+    <!-- بطاقة التذكير بالخلاصة (ما تعلمته من الكتاب المدرسي) -->
+    <div class="rule-banner" id="ruleBanner">
+      <div class="rule-icon">💡</div>
+      <div class="rule-content">
+        <h2>تَذَكَّرْ يَا بَطَلُ (مَا تَعَلَّمْتُهُ فِي دَرْسِ الْأَنْظِمَةِ الْغِذَائِيَّةِ):</h2>
+        <ul>
+          <li>🌿 <span class="highlight">الْعَاشِبَةُ:</span> تَتَغَذَّى عَلَى أَغْذِيَةٍ نَبَاتِيَّةٍ (آكِلَاتُ الْعُشْبِ، الثِّمَارِ، الْبُذُورِ، الْأَوْرَاقِ...).</li>
+          <li>🥩 <span class="highlight">اللَّاحِمَةُ:</span> تَتَغَذَّى عَلَى أَغْذِيَةٍ حَيَوَانِيَّةٍ (الْجَارِحَةُ، آكِلَاتُ اللُّحُومِ، الْأَسْمَاكِ، الْحَشَرَاتِ، الدِّيدَانِ...).</li>
+          <li>🍽️ <span class="highlight">آكِلَاتُ كُلِّ شَيْءٍ:</span> هِيَ الَّتِي تَتَغَذَّى عَلَى أَغْذِيَةٍ نَبَاتِيَّةٍ وَحَيَوَانِيَّةٍ مَعًا.</li>
+          <li>🎯 <span class="highlight">السُّلُوكُ الْغِذَائِيُّ:</span> هُوَ الْمَرَاحِلُ الْمُتَّبَعَةُ مِنْ طَرَفِ الْحَيَوَانِ لِلْحُصُولِ عَلَى غِذَائِهِ.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- المستوى الأول: المستوى السهل (اختيار من متعدد - 3 خيارات) -->
+    <section class="level-card" id="level1Section">
+      <div class="card-header">
+        <div class="card-title">🌟 الْمُسْتَوَى الْأَوَّلُ: الْمُسْتَوَى السَّهْلُ (اخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ)</div>
+        <div class="stats-badges">
+          <span class="badge badge-progress" id="l1ProgressText">0 / 45</span>
+          <span class="badge badge-correct" id="l1CorrectText">✅ 0</span>
+          <span class="badge badge-wrong" id="l1WrongText">❌ 0</span>
+        </div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-fill" id="l1ProgressBar"></div>
+      </div>
+
+      <div class="questions-grid" id="level1Grid"></div>
+
+      <div class="level-footer" id="level1Footer" style="display: none;">
+        <p style="font-weight: 800; color: var(--primary-dark); margin-bottom: 12px; font-size: 1.1rem;">
+          👏 أَحْسَنْتَ يَا بَطَلُ! أَتْمَمْتَ جَمِيعَ أَسْئِلَةِ الْمُسْتَوَى السَّهْلِ (45 سُؤَالًا). هَلْ أَنْتَ مُسْتَعِدٌّ لِلتَّحَدِّي؟
+        </p>
+        <button class="btn-next-level" onclick="startLevel2()">
+          الِانْتِقَالُ إِلَى الْمُسْتَوَى الثَّانِي (الْمُسْتَوَى الصَّعْبُ) 🚀
+        </button>
+      </div>
+    </section>
+
+    <!-- المستوى الثاني: المستوى الصعب (حقل نصي + إخفاء المستوى الأول) -->
+    <section class="level-card hard-mode" id="level2Section" style="display: none;">
+      <div class="card-header">
+        <div class="card-title">🔥 الْمُسْتَوَى الثَّانِي: الْمُسْتَوَى الصَّعْبُ (اُكْتُبِ الْإِجَابَةَ الصَّحِيحَةَ)</div>
+        <div class="stats-badges">
+          <span class="badge badge-progress" id="l2ProgressText">0 / 45</span>
+          <span class="badge badge-correct" id="l2CorrectText">✅ 0</span>
+          <span class="badge badge-wrong" id="l2WrongText">❌ 0</span>
+        </div>
+      </div>
+
+      <div class="anti-cheat-notice">
+        🔒 تَمَّ إِخْفَاءُ الْمُسْتَوَى الْأَوَّلِ وَبَعْثَرَةُ تَرْتِيبِ الْأَسْئِلَةِ لِتَخْتَبِرَ ذَاكِرَتَكَ وَفَهْمَكَ بِاعْتِمَادِكَ عَلَى نَفْسِكَ!
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-fill" id="l2ProgressBar"></div>
+      </div>
+
+      <div class="questions-grid" id="level2Grid"></div>
+
+      <div class="level-footer" id="level2Footer" style="display: none;">
+        <button class="btn-next-level btn-finish" onclick="showFinalReport()">
+          🏆 عَرْضُ التَّقْيِيمِ النِّهَائِيِّ وَالدَّائِرَةِ النِّسْبِيَّةِ
+        </button>
+      </div>
+    </section>
+
+    <!-- قسم التقييم النهائي والدائرة النسبية -->
+    <section id="finalReportSection">
+      <h2 class="report-title">🏆 التَّقْيِيمُ النِّهَائِيُّ لِلْمُرَاجَعَةِ الشَّامِلَةِ</h2>
+      <p class="report-subtitle">نَتِيجَةُ أَدَائِكَ فِي الْمُسْتَوَى السَّهْلِ وَالْمُسْتَوَى الصَّعْبِ مَعًا (90 سُؤَالًا)</p>
+
+      <!-- الدائرة النسبية الحقيقية -->
+      <div class="circle-chart-container">
+        <svg class="circle-svg" viewBox="0 0 200 200">
+          <circle class="circle-bg" cx="100" cy="100" r="85"></circle>
+          <circle class="circle-progress" id="progressCircle" cx="100" cy="100" r="85"></circle>
+        </svg>
+        <div class="circle-text">
+          <span class="circle-pct" id="finalPercentageText">0%</span>
+          <span class="circle-label">نِسْبَةُ النَّجَاحِ</span>
+        </div>
+      </div>
+
+      <div class="summary-cards">
+        <div class="stat-card green">
+          <span class="stat-val" id="totalCorrectVal">0</span>
+          <span class="stat-name">✅ إِجْمَالِيُّ الصَّحِيحَةِ</span>
+        </div>
+        <div class="stat-card red">
+          <span class="stat-val" id="totalWrongVal">0</span>
+          <span class="stat-name">❌ إِجْمَالِيُّ الْخَاطِئَةِ</span>
+        </div>
+        <div class="stat-card blue">
+          <span class="stat-val" id="l1SummaryVal">0 / 45</span>
+          <span class="stat-name">🌟 الْمُسْتَوَى السَّهْلُ</span>
+        </div>
+        <div class="stat-card blue">
+          <span class="stat-val" id="l2SummaryVal">0 / 45</span>
+          <span class="stat-name">🔥 الْمُسْتَوَى الصَّعْبُ</span>
+        </div>
+      </div>
+
+      <div class="praise-banner" id="finalPraiseBanner"></div>
+
+      <button class="btn-restart" onclick="restartAll()">🔄 إِعَادَةُ الْمُرَاجَعَةِ مِنْ جَدِيدٍ</button>
+    </section>
+
+    <!-- زر العودة إلى الفهرس -->
+    <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+
+  </div>
+
+  <!-- ========================================
+       سكريبت الحماية والاشتراك الإجباري
+       ======================================== -->
+  <script>
+    const CHANNEL_ID = "-1003910412986";
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    async function verifySubscription() {
+      const statusMsg = document.getElementById('sub-status-msg');
+      statusMsg.style.color = "#0288d1";
+      statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+      let userId = null;
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        userId = tg.initDataUnsafe.user.id;
+      }
+
+      if (!userId) {
+        statusMsg.style.color = "#e65100";
+        statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+        return;
+      }
+
+      try {
+        const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.isSubscribed) {
+          statusMsg.style.color = "#2e7d32";
+          statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+          setTimeout(() => {
+            document.getElementById('sub-lock-screen').style.display = 'none';
+          }, 600);
+        } else {
+          statusMsg.style.color = "#c62828";
+          statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+        }
+      } catch (error) {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+      }
+    }
+
+    window.addEventListener('load', () => {
+      verifySubscription();
+    });
+  </script>
+
+  <script>
+    // بنك الأسئلة الشامل (45 سؤالًا تغطي كل فقرات وصور وتمارين درس الأنظمة الغذائية ص 36 - 39)
+    const questionsBank = [
+      // --- 1. تصنيف الحيوانات حسب نظام غذائها (عاشب / لاحم / آكل كل شيء) ---
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "مَا هُوَ النِّظَامُ الْغِذَائِيُّ لِلْغَزَالَةِ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلْغَزَالَةِ (عَاشِبٌ / لَاحِمٌ / آكِلُ كُلِّ شَيْءٍ):",
+        answer: "عَاشِبٌ",
+        accepted: ["عاشب", "عاشبة", "حيوان عاشب", "العاشبة", "اكل العشب"],
+        distractors: ["لَاحِمٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "مَا هُوَ النِّظَامُ الْغِذَائِيُّ لِلْقِرْدِ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلْقِرْدِ (عَاشِبٌ / لَاحِمٌ / آكِلُ كُلِّ شَيْءٍ):",
+        answer: "آكِلُ كُلِّ شَيْءٍ",
+        accepted: ["اكل كل شيء", "آكل كل شيء", "اكل كل شي", "قارت", "آكلات كل شيء"],
+        distractors: ["عَاشِبٌ", "لَاحِمٌ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "مَا هُوَ النِّظَامُ الْغِذَائِيُّ لِلْقِطِّ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلْقِطِّ (عَاشِبٌ / لَاحِمٌ / آكِلُ كُلِّ شَيْءٍ):",
+        answer: "لَاحِمٌ",
+        accepted: ["لاحم", "لاحمة", "اكل اللحم", "آكل اللحم", "آكل اللحوم", "اكل اللحوم", "حيوان لاحم"],
+        distractors: ["عَاشِبٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "مَا هُوَ النِّظَامُ الْغِذَائِيُّ لِلْبَقَرَةِ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلْبَقَرَةِ:",
+        answer: "عَاشِبٌ",
+        accepted: ["عاشب", "عاشبة", "حيوان عاشب", "اكل العشب"],
+        distractors: ["لَاحِمٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "مَا هُوَ النِّظَامُ الْغِذَائِيُّ لِلْأَرْنَبِ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلْأَرْنَبِ:",
+        answer: "عَاشِبٌ",
+        accepted: ["عاشب", "عاشبة", "حيوان عاشب", "اكل العشب"],
+        distractors: ["لَاحِمٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "يَتَغَذَّى الثَّعْلَبُ عَلَى أَغْذِيَةٍ نَبَاتِيَّةٍ وَبُذُورٍ وَحَيَوَانَاتٍ صَغِيرَةٍ، فَمَا نِظَامُهُ الْغِذَائِيُّ؟",
+        qHard: "يَتَغَذَّى الثَّعْلَبُ عَلَى أَغْذِيَةٍ نَبَاتِيَّةٍ وَحَيَوَانِيَّةٍ، فَمَا نِظَامُهُ الْغِذَائِيُّ؟",
+        answer: "آكِلُ كُلِّ شَيْءٍ",
+        accepted: ["اكل كل شيء", "آكل كل شيء", "اكل كل شي", "آكلات كل شيء"],
+        distractors: ["عَاشِبٌ", "لَاحِمٌ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "مَا هُوَ النِّظَامُ الْغِذَائِيُّ لِسَمَكِ الْقِرْشِ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِسَمَكِ الْقِرْشِ:",
+        answer: "لَاحِمٌ",
+        accepted: ["لاحم", "لاحمة", "اكل اللحم", "آكل اللحم", "آكل اللحوم", "اكل اللحوم"],
+        distractors: ["عَاشِبٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "يَتَنَاوَلُ الدُّبُّ الْجُذُورَ وَالْفَوَاكِهَ وَالْفِطْرِيَّاتِ وَالْحَشَرَاتِ وَالْأَسْمَاكَ، فَمَا نِظَامُهُ الْغِذَائِيُّ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلدُّبِّ (التمرين 2 ص 39):",
+        answer: "آكِلُ كُلِّ شَيْءٍ",
+        accepted: ["اكل كل شيء", "آكل كل شيء", "اكل كل شي", "آكلات كل شيء"],
+        distractors: ["عَاشِبٌ", "لَاحِمٌ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "يَتَنَاوَلُ الْجَمَلُ التِّبْنَ وَالشَّعِيرَ وَالْحَلْفَاءَ وَالشِّيحَ، فَمَا نِظَامُهُ الْغِذَائِيُّ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلْجَمَلِ (التمرين 2 ص 39):",
+        answer: "عَاشِبٌ",
+        accepted: ["عاشب", "عاشبة", "حيوان عاشب"],
+        distractors: ["لَاحِمٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "يَتَنَاوَلُ الذِّئْبُ الْأَرَانِبَ وَالطُّيُورَ وَالْخِرْفَانَ وَالْخَنَازِيرَ وَالْفِئْرَانَ، فَمَا نِظَامُهُ الْغِذَائِيُّ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلذِّئْبِ (التمرين 2 ص 39):",
+        answer: "لَاحِمٌ",
+        accepted: ["لاحم", "لاحمة", "اكل اللحم", "آكل اللحم", "آكل اللحوم", "اكل اللحوم"],
+        distractors: ["عَاشِبٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "مَا هُوَ النِّظَامُ الْغِذَائِيُّ لِلْأَسَدِ وَالنَّمِرِ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلْأَسَدِ وَالنَّمِرِ:",
+        answer: "لَاحِمٌ",
+        accepted: ["لاحم", "لاحمة", "اكل اللحم", "آكل اللحم", "آكل اللحوم", "اكل اللحوم"],
+        distractors: ["عَاشِبٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "مَا هُوَ النِّظَامُ الْغِذَائِيُّ لِلْخَرُوفِ وَالْمَاعِزِ وَالْحِصَانِ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلْخَرُوفِ وَالْمَاعِزِ:",
+        answer: "عَاشِبٌ",
+        accepted: ["عاشب", "عاشبة", "حيوان عاشب"],
+        distractors: ["لَاحِمٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "تَصْنِيفُ الْحَيَوَانَاتِ",
+        qEasy: "مَا هُوَ النِّظَامُ الْغِذَائِيُّ لِلْقُنْفُذِ وَالْخِنْزِيرِ الْبَرِّيِّ؟",
+        qHard: "اُكْتُبِ النِّظَامَ الْغِذَائِيَّ لِلْقُنْفُذِ (يَأْكُلُ الدِّيدَانَ وَالثِّمَارَ):",
+        answer: "آكِلُ كُلِّ شَيْءٍ",
+        accepted: ["اكل كل شيء", "آكل كل شيء", "اكل كل شي"],
+        distractors: ["عَاشِبٌ", "لَاحِمٌ"]
+      },
+
+      // --- 2. وضعية الانطلاق: مروة والغزالة والقرد (صفحة 36) ---
+      {
+        category: "وَضْعِيَّةُ الِانْطِلَاقِ",
+        qEasy: "لِمَاذَا لَمْ تَأْكُلِ الْغَزَالَةُ قِطْعَةَ الشُّكُلَاطَةِ الَّتِي قَدَّمَتْهَا لَهَا مَرْوَةُ؟",
+        qHard: "لِمَاذَا رَفَضَتِ الْغَزَالَةُ أَكْلَ الشُّكُلَاطَةِ؟ لِأَنَّهَا حَيَوَانٌ:",
+        answer: "عَاشِبٌ",
+        accepted: ["عاشب", "عاشبة", "لانها عاشبة", "لأنها عاشبة", "لانها حيوان عاشب", "لأنها حيوان عاشب", "عاشب يتغذى على النبات"],
+        distractors: ["لَاحِمٌ", "مَرِيضٌ"]
+      },
+      {
+        category: "وَضْعِيَّةُ الِانْطِلَاقِ",
+        qEasy: "مَا هُوَ الْغِذَاءُ الْمُنَاسِبُ الَّذِي يَجِبُ أَنْ تُقَدِّمَهُ مَرْوَةُ لِلْغَزَالَةِ؟",
+        qHard: "اُكْتُبْ غِذَاءً مُنَاسِبًا يَجِبُ تَقْدِيمُهُ لِلْغَزَالَةِ:",
+        answer: "الْأَعْشَابُ وَالْأَوْرَاقُ النَّبَاتِيَّةُ",
+        accepted: ["العشب", "الاعشاب", "عشب", "اعشاب", "اوراق نباتية", "الأوراق النباتية", "النبات", "نبات", "الاوراق", "اوراق"],
+        distractors: ["قِطْعَةُ لَحْمٍ", "السَّمَكُ"]
+      },
+      {
+        category: "وَضْعِيَّةُ الِانْطِلَاقِ",
+        qEasy: "قَبِلَ الْقِرْدُ قِطْعَةَ الشُّكُلَاطَةِ مِنْ مَرْوَةَ لِأَنَّ نِظَامَهُ الْغِذَائِيَّ:",
+        qHard: "قَبِلَ الْقِرْدُ قِطْعَةَ الشُّكُلَاطَةِ لِأَنَّهُ حَيَوَانٌ:",
+        answer: "آكِلُ كُلِّ شَيْءٍ",
+        accepted: ["اكل كل شيء", "آكل كل شيء", "اكل كل شي"],
+        distractors: ["لَاحِمٌ فَقَطْ", "عَاشِبٌ فَقَطْ"]
+      },
+
+      // --- 3. بطاقات أغذية الحيوانات من صور الكتاب (صفحة 36 و 37) ---
+      {
+        category: "قَائِمَةُ الْأَغْذِيَةِ",
+        qEasy: "مِنْ خِلَالِ صُورَةِ الْقِطِّ فِي الْكِتَابِ، يَتَغَذَّى الْقِطُّ عَلَى:",
+        qHard: "اُذْكُرْ غِذَاءً وَاحِدًا يَتَنَاوَلُهُ الْقِطُّ مِنْ صُورَةِ الْكِتَابِ (الْأَسْمَاكُ / الْفِئْرَانُ / الطُّيُورُ / السَّحَالِي):",
+        answer: "الْأَسْمَاكِ وَالْفِئْرَانِ وَالطُّيُورِ وَالسَّحَالِي",
+        accepted: ["الاسماك", "اسماك", "السمك", "سمك", "الفئران", "فئران", "الطيور", "طيور", "السحالي", "سحالي", "اللحوم", "لحم"],
+        distractors: ["الْجَزَرِ وَالْأَعْشَابِ", "التُّوتِ وَالْعِنَبِ"]
+      },
+      {
+        category: "قَائِمَةُ الْأَغْذِيَةِ",
+        qEasy: "مِنْ خِلَالِ صُورَةِ الْأَرْنَبِ فِي الْكِتَابِ، يَتَغَذَّى الْأَرْنَبُ عَلَى:",
+        qHard: "اُذْكُرْ غِذَاءً يَتَنَاوَلُهُ الْأَرْنَبُ مِنْ صُورَةِ الْكِتَابِ (الْأَعْشَابُ / الْجُذُورُ / الثِّمَارُ / الْبُذُورُ):",
+        answer: "الْأَعْشَابِ وَالْجُذُورِ وَالثِّمَارِ",
+        accepted: ["الاعشاب", "اعشاب", "العشب", "عشب", "الجذور", "جذور", "الثمار", "ثمار", "البذور", "بذور", "الفواكه", "فواكه", "الجزر", "جزر"],
+        distractors: ["الدِّيدَانِ وَالْفِئْرَانِ", "الْأَسْمَاكِ وَالْحَشَرَاتِ"]
+      },
+      {
+        category: "قَائِمَةُ الْأَغْذِيَةِ",
+        qEasy: "مِنْ خِلَالِ صُورَةِ الثَّعْلَبِ فِي الْكِتَابِ (ص 36)، يَتَغَذَّى الثَّعْلَبُ عَلَى:",
+        qHard: "اُذْكُرْ أَحَدَ أَغْذِيَةِ الثَّعْلَبِ الْحَيَوَانِيَّةِ مِنْ صُورَةِ الْكِتَابِ (الْأَرَانِبُ / الطُّيُورُ / الدَّجَاجُ / الدِّيدَانُ):",
+        answer: "الْأَرَانِبِ وَالطُّيُورِ وَالدِّيدَانِ وَالْعِنَبِ وَالتُّوتِ",
+        accepted: ["الارانب", "ارانب", "ارنب", "الأرنب", "الطيور", "طيور", "الدجاج", "دجاج", "الديدان", "ديدان", "العنب", "التوت", "الفئران"],
+        distractors: ["التِّبْنِ وَالشَّعِيرِ فَقَطْ", "الْحَلْفَاءِ وَالشِّيحِ فَقَطْ"]
+      },
+      {
+        category: "قَائِمَةُ الْأَغْذِيَةِ",
+        qEasy: "تُعْرَفُ الْبَقَرَةُ بِأَنَّهَا حَيَوَانٌ عَاشِبٌ لِأَنَّهَا تَتَغَذَّى عَلَى:",
+        qHard: "لِمَاذَا تُعْرَفُ الْبَقَرَةُ بِأَنَّهَا حَيَوَانٌ عَاشِبٌ؟ لِأَنَّهَا تَتَغَذَّى عَلَى:",
+        answer: "أَغْذِيَةٍ نَبَاتِيَّةٍ (الْعُشْبِ وَالتِّبْنِ)",
+        accepted: ["النبات", "نبات", "اغذية نباتية", "أغذية نباتية", "العشب", "عشب", "الاعشاب", "اعشاب", "التبن"],
+        distractors: ["أَغْذِيَةٍ حَيَوَانِيَّةٍ (اللُّحُومِ)", "الْحَشَرَاتِ وَالدِّيدَانِ"]
+      },
+      {
+        category: "قَائِمَةُ الْأَغْذِيَةِ",
+        qEasy: "يُعْرَفُ الْقِطُّ بِأَنَّهُ حَيَوَانٌ آكِلُ اللَّحْمِ (لَاحِمٌ) لِأَنَّهُ يَتَغَذَّى عَلَى:",
+        qHard: "لِمَاذَا يُعْرَفُ الْقِطُّ بِأَنَّهُ حَيَوَانٌ لَاحِمٌ؟ لِأَنَّهُ يَتَغَذَّى عَلَى:",
+        answer: "أَغْذِيَةٍ حَيَوَانِيَّةٍ (اللُّحُومِ وَالْأَسْمَاكِ)",
+        accepted: ["اللحم", "لحم", "اللحوم", "لحوم", "اغذية حيوانية", "أغذية حيوانية", "الاسماك", "الفئران"],
+        distractors: ["أَغْذِيَةٍ نَبَاتِيَّةٍ (الْبُذُورِ)", "الْأَوْرَاقِ وَالثِّمَارِ"]
+      },
+
+      // --- 4. السلوك الغذائي والحواس المستعملة (النشاط الثاني ص 37 و 38) ---
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "مَا هُوَ تَعْرِيفُ «السُّلُوكِ الْغِذَائِيِّ»؟",
+        qHard: "اُكْتُبِ الْمُصْطَلَحَ الْمُنَاسِبَ: هُوَ الْمَرَاحِلُ الْمُتَّبَعَةُ مِنْ طَرَفِ الْحَيَوَانِ لِلْحُصُولِ عَلَى غِذَائِهِ:",
+        answer: "السُّلُوكُ الْغِذَائِيُّ",
+        accepted: ["السلوك الغذائي", "سلوك غذائي", "السلوك الغدائي", "سلوك غدائي"],
+        distractors: ["النِّظَامُ الْغِذَائِيُّ", "التَّنَفُّسُ الْهَوَائِيُّ"]
+      },
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "مَا هِيَ الْحَوَاسُّ الثَّلَاثُ الَّتِي يَسْتَعْمِلُهَا الثَّعْلَبُ لِلْحُصُولِ عَلَى فَرِيسَتِهِ؟",
+        qHard: "يَسْتَعْمِلُ الثَّعْلَبُ ثَلَاثَ حَوَاسٍّ لِلصَّيْدِ هِيَ: النَّظَرُ وَالسَّمْعُ وَحَاسَّةُ...",
+        answer: "النَّظَرُ وَالسَّمْعُ وَالشَّمُّ",
+        accepted: ["الشم", "شم", "حاسة الشم", "النظر والسمع والشم", "السمع والنظر والشم"],
+        distractors: ["اللَّمْسُ وَالتَّذَوُّقُ فَقَطْ", "التَّذَوُّقُ وَالنَّظَرُ فَقَطْ"]
+      },
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "يَسْتَطِيعُ الثَّعْلَبُ رُؤْيَةَ فَرِيسَتِهِ عَلَى مَسَافَةٍ بَعِيدَةٍ بِفَضْلِ:",
+        qHard: "يَرَى الثَّعْلَبُ فَرِيسَتَهُ مِنْ بَعِيدٍ بِفَضْلِ حَاسَّةِ:",
+        answer: "نَظَرِهِ الثَّاقِبِ (حَاسَّةِ الرُّؤْيَةِ)",
+        accepted: ["النظر", "نظر", "نظره الثاقب", "الرؤية", "البصر", "حاسة النظر", "حاسة البصر"],
+        distractors: ["حَاسَّةِ اللَّمْسِ", "حَاسَّةِ التَّذَوُّقِ"]
+      },
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "مَا هِيَ الْحَاسَّةُ الَّتِي تَسْمَحُ لِلثَّعْلَبِ بِتَتَبُّعِ أَثَرِ فَرَائِسِهِ عَلَى الْأَرْضِ؟",
+        qHard: "يَتَتَبَّعُ الثَّعْلَبُ أَثَرَ فَرَائِسِهِ عَلَى الْأَرْضِ بِفَضْلِ حَاسَّةِ:",
+        answer: "حَاسَّةِ الشَّمِّ",
+        accepted: ["الشم", "شم", "حاسة الشم"],
+        distractors: ["حَاسَّةِ السَّمْعِ", "حَاسَّةِ التَّذَوُّقِ"]
+      },
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "مَا هِيَ الْخُطْوَةُ الْأُولَى الَّتِي يَقُومُ بِهَا الثَّعْلَبُ بَعْدَ اسْتِعْمَالِ حَوَاسِّهِ لِاصْطِيَادِ فَرِيسَتِهِ؟",
+        qHard: "مَا هِيَ الْمَرْحَلَةُ الْأُولَى فِي السُّلُوكِ الْغِذَائِيِّ لِلثَّعْلَبِ (تَحْدِيدُ مَوْقِعِ الْفَرِيسَةِ / التَّرَبُّصُ / الْمُطَارَدَةُ)؟",
+        answer: "تَحْدِيدُ مَوْقِعِ الْفَرِيسَةِ",
+        accepted: ["تحديد موقع الفريسة", "تحديد مواقعها", "يحدد مواقعها", "تحديد الموقع"],
+        distractors: ["أَكْلُ الْفَرِيسَةِ مُبَاشَرَةً", "النَّوْمُ بِجَانِبِ الْفَرِيسَةِ"]
+      },
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "مَا هُوَ التَّرْتِيبُ الصَّحِيحُ لِخُطُوَاتِ السُّلُوكِ الْغِذَائِيِّ عِنْدَ الثَّعْلَبِ؟",
+        qHard: "أَكْمِلْ خُطُوَاتِ صَيْدِ الثَّعْلَبِ: تَحْدِيدُ الْمَوْقِعِ ← التَّرَبُّصُ ← الْمُطَارَدَةُ ← ...",
+        answer: "الْإِمْسَاكُ بِالْفَرِيسَةِ وَقَتْلُهَا",
+        accepted: ["الامساك بها وقتلها", "الإمساك بها وقتلها", "امساكها وقتلها", "الامساك بالفريسة", "الافتراس", "الانقضاض"],
+        distractors: ["الْهُرُوبُ مِنَ الْفَرِيسَةِ", "تَقْدِيمُ الْعُشْبِ لِلْفَرِيسَةِ"]
+      },
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "مَاذَا نُسَمِّي السُّلُوكَ الْغِذَائِيَّ الَّذِي يَقُومُ بِهِ الثَّعْلَبُ لِلْحُصُولِ عَلَى فَرِيسَتِهِ؟",
+        qHard: "يُسَمَّى السُّلُوكُ الْغِذَائِيُّ لِلثَّعْلَبِ (الصَّيْدُ أَوِ الِافْتِرَاسُ / الرَّعْيُ)؟",
+        answer: "الصَّيْدُ أَوِ الِافْتِرَاسُ",
+        accepted: ["الصيد", "صيد", "الافتراس", "افتراس", "الصيد والافتراس", "الصيد او الافتراس"],
+        distractors: ["الرَّعْيُ وَالِانْتِقَاءُ", "الْغَرْسُ وَالسَّقْيُ"]
+      },
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "كَيْفَ يَحْصُلُ الْأَرْنَبُ عَلَى غِذَائِهِ بَيْنَ الْأَعْشَابِ؟",
+        qHard: "يَتَنَقَّلُ الْأَرْنَبُ بَيْنَ الْأَعْشَابِ وَيَنْتَقِي مِنْهَا:",
+        answer: "الْأَعْشَابَ الطَّرِيَّةَ وَالْبُذُورَ وَالْفَوَاكِهَ",
+        accepted: ["الطرية", "الاعشاب الطرية", "الأعشاب الطرية", "اعشاب طرية", "البذور والفواكه"],
+        distractors: ["الْفِئْرَانَ الصَّغِيرَةَ", "الدِّيدَانَ وَالْحَشَرَاتِ"]
+      },
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "مَاذَا نُسَمِّي السُّلُوكَ الْغِذَائِيَّ عِنْدَ الْأَرْنَبِ وَالْحَيَوَانَاتِ الْعَاشِبَةِ؟",
+        qHard: "يُسَمَّى السُّلُوكُ الْغِذَائِيُّ لِلْأَرْنَبِ (الرَّعْيُ وَالِانْتِقَاءُ / الصَّيْدُ وَالِافْتِرَاسُ)؟",
+        answer: "الرَّعْيُ وَالِانْتِقَاءُ",
+        accepted: ["الرعي", "رعي", "الانتقاء", "انتقاء", "الرعي والانتقاء", "البحث والانتقاء"],
+        distractors: ["الصَّيْدُ وَالِافْتِرَاسُ", "التَّرَبُّصُ وَالْمُطَارَدَةُ"]
+      },
+      {
+        category: "السُّلُوكُ الْغِذَائِيُّ",
+        qEasy: "مَا هِيَ الْحَوَاسُّ الَّتِي يَسْتَعْمِلُهَا الْأَرْنَبُ لِانْتِقَاءِ الْأَعْشَابِ الطَّرِيَّةِ؟",
+        qHard: "يَنْتَقِي الْأَرْنَبُ الْأَعْشَابَ الطَّرِيَّةَ بِفَضْلِ حَاسَّتَيِ:",
+        answer: "الشَّمِّ وَالنَّظَرِ (وَاللَّمْسِ/التَّذَوُّقِ)",
+        accepted: ["الشم والنظر", "النظر والشم", "الشم", "النظر", "الشم والبصر"],
+        distractors: ["السَّمْعِ فَقَطْ", "لَا يَسْتَعْمِلُ أَيَّ حَاسَّةٍ"]
+      },
+
+      // --- 5. الخلاصة وتفريعات النظام الغذائي (ما تعلمته ص 38) ---
+      {
+        category: "خُلَاصَةُ الدَّرْسِ",
+        qEasy: "تُصَنَّفُ الْحَيَوَانَاتُ حَسْبَ نِظَامِ غِذَائِهَا إِلَى ثَلَاثِ مَجْمُوعَاتٍ رَئِيسِيَّةٍ هِيَ:",
+        qHard: "مَا هِيَ الْمَجْمُوعَةُ الثَّالِثَةُ لِلْأَنْظِمَةِ الْغِذَائِيَّةِ: الْعَاشِبَةُ، اللَّاحِمَةُ، وَ...",
+        answer: "آكِلَاتُ كُلِّ شَيْءٍ",
+        accepted: ["اكلات كل شيء", "آكلات كل شيء", "اكل كل شيء", "آكل كل شيء", "اكلات كل شي"],
+        distractors: ["الْبَرْمَائِيَّةُ", "الْمُفْتَرِسَةُ فَقَطْ"]
+      },
+      {
+        category: "خُلَاصَةُ الدَّرْسِ",
+        qEasy: "تَشْمَلُ الْحَيَوَانَاتُ «الْعَاشِبَةُ» كُلًّا مِنْ:",
+        qHard: "آكِلَاتُ الْبُذُورِ وَآكِلَاتُ الثِّمَارِ تَنْتَمِي إِلَى مَجْمُوعَةِ الْحَيَوَانَاتِ:",
+        answer: "آكِلَاتِ الْعُشْبِ وَالثِّمَارِ وَالْبُذُورِ وَالْأَغْذِيَةِ النَّبَاتِيَّةِ",
+        accepted: ["العاشبة", "عاشبة", "عاشب", "العاشبه"],
+        distractors: ["الْجَارِحَةِ وَآكِلَاتِ الدِّيدَانِ", "آكِلَاتِ الْأَسْمَاكِ وَاللُّحُومِ"]
+      },
+      {
+        category: "خُلَاصَةُ الدَّرْسِ",
+        qEasy: "تَشْمَلُ الْحَيَوَانَاتُ «اللَّاحِمَةُ» كُلًّا مِنْ:",
+        qHard: "الْجَارِحَةُ وَآكِلَاتُ الْحَشَرَاتِ وَآكِلَاتُ الدِّيدَانِ تَنْتَمِي إِلَى مَجْمُوعَةِ الْحَيَوَانَاتِ:",
+        answer: "الْجَارِحَةِ وَآكِلَاتِ الْأَسْمَاكِ وَاللُّحُومِ وَالْحَشَرَاتِ وَالدِّيدَانِ",
+        accepted: ["اللاحمة", "لاحمة", "لاحم", "اللاحمه"],
+        distractors: ["آكِلَاتِ الْعُشْبِ وَالْبُذُورِ", "آكِلَاتِ الثِّمَارِ وَالْأَوْرَاقِ"]
+      },
+      {
+        category: "خُلَاصَةُ الدَّرْسِ",
+        qEasy: "الْحَيَوَانَاتُ الَّتِي تَتَغَذَّى عَلَى أَغْذِيَةٍ نَبَاتِيَّةٍ وَحَيَوَانِيَّةٍ مَعًا تُسَمَّى:",
+        qHard: "اُكْتُبِ اسْمَ الْمَجْمُوعَةِ: هِيَ الَّتِي تَتَغَذَّى عَلَى أَغْذِيَةٍ نَبَاتِيَّةٍ وَحَيَوَانِيَّةٍ:",
+        answer: "آكِلَاتُ كُلِّ شَيْءٍ",
+        accepted: ["اكلات كل شيء", "آكلات كل شيء", "اكل كل شيء", "آكل كل شيء"],
+        distractors: ["الْحَيَوَانَاتُ الْعَاشِبَةُ", "الْحَيَوَانَاتُ اللَّاحِمَةُ"]
+      },
+      {
+        category: "خُلَاصَةُ الدَّرْسِ",
+        qEasy: "النَّسْرُ وَالصَّقْرُ وَالْبُومَةُ طُيُورٌ جَارِحَةٌ، إِذَنْ نِظَامُهَا الْغِذَائِيُّ هُوَ:",
+        qHard: "الطُّيُورُ الْجَارِحَةُ مِثْلُ الصَّقْرِ وَالنَّسْرِ نِظَامُهَا الْغِذَائِيُّ:",
+        answer: "لَاحِمٌ",
+        accepted: ["لاحم", "لاحمة", "اللاحمة"],
+        distractors: ["عَاشِبٌ", "آكِلُ كُلِّ شَيْءٍ"]
+      },
+      {
+        category: "خُلَاصَةُ الدَّرْسِ",
+        qEasy: "الضِّفْدَعُ يَتَغَذَّى عَلَى الْحَشَرَاتِ، إِذَنْ نِظَامُهُ الْغِذَائِيُّ هُوَ:",
+        qHard: "آكِلَاتُ الْحَشَرَاتِ مِثْلُ الضِّفْدَعِ تَنْتَمِي إِلَى الْحَيَوَانَاتِ:",
+        answer: "اللَّاحِمَةُ",
+        accepted: ["اللاحمة", "لاحم", "لاحمة"],
+        distractors: ["الْعَاشِبَةُ", "آكِلَاتُ الْبُذُورِ"]
+      },
+      {
+        category: "خُلَاصَةُ الدَّرْسِ",
+        qEasy: "الدَّجَاجَةُ تَتَغَذَّى عَلَى الْحُبُوبِ وَالْبُذُورِ وَالدِّيدَانِ، فَمَا نِظَامُهَا الْغِذَائِيُّ؟",
+        qHard: "تَأْكُلُ الدَّجَاجَةُ الْبُذُورَ وَالدِّيدَانَ مَعًا، إِذَنْ نِظَامُهَا الْغِذَائِيُّ:",
+        answer: "آكِلُ كُلِّ شَيْءٍ",
+        accepted: ["اكل كل شيء", "آكل كل شيء", "اكلات كل شيء", "آكلات كل شيء"],
+        distractors: ["عَاشِبٌ فَقَطْ", "لَاحِمٌ فَقَطْ"]
+      },
+
+      // --- 6. أسئلة التمرين الأول والثاني من «أتحقق من تعلماتي» (صفحة 39) ---
+      {
+        category: "أَتَحَقَّقُ مِنْ تَعَلُّمَاتِي",
+        qEasy: "فِي التَّمْرِينِ الْأَوَّلِ (ص 39)، مَا هُوَ الْغِذَاءُ الْمُنَاسِبُ لِسَمَكِ الْقِرْشِ مِنَ الْقَائِمَةِ؟",
+        qHard: "اُخْتَرْ غِذَاءً لِسَمَكِ الْقِرْشِ مِنَ الْقَائِمَةِ (السَّمَكُ وَالدُّلْفِينُ / الْأَوْرَاقُ النَّبَاتِيَّةُ):",
+        answer: "السَّمَكُ وَالدُّلْفِينُ",
+        accepted: ["السمك والدلفين", "السمك", "الدلفين", "سمك", "دلفين", "الاسماك"],
+        distractors: ["الْأَوْرَاقُ النَّبَاتِيَّةُ", "الْبُذُورُ وَالثِّمَارُ"]
+      },
+      {
+        category: "أَتَحَقَّقُ مِنْ تَعَلُّمَاتِي",
+        qEasy: "فِي التَّمْرِينِ الْأَوَّلِ (ص 39)، مَا هُوَ الْغِذَاءُ الْمُنَاسِبُ لِلْغَزَالِ مِنَ الْقَائِمَةِ؟",
+        qHard: "اُخْتَرْ غِذَاءً لِلْغَزَالِ مِنَ الْقَائِمَةِ (الْأَوْرَاقُ النَّبَاتِيَّةُ / السَّمَكُ):",
+        answer: "الْأَوْرَاقُ النَّبَاتِيَّةُ",
+        accepted: ["الاوراق النباتية", "الأوراق النباتية", "الاوراق", "اوراق نباتية", "العشب"],
+        distractors: ["الدُّلْفِينُ وَالسَّمَكُ", "الْأَرَانِبُ وَالْحَشَرَاتُ"]
+      },
+      {
+        category: "أَتَحَقَّقُ مِنْ تَعَلُّمَاتِي",
+        qEasy: "فِي التَّمْرِينِ الْأَوَّلِ (ص 39)، مَا هِيَ الْأَغْذِيَةُ الْمُنَاسِبَةُ لِلْقِرْدِ لِأَنَّهُ آكِلُ كُلِّ شَيْءٍ؟",
+        qHard: "يَأْكُلُ الْقِرْدُ أَغْذِيَةً نَبَاتِيَّةً مِثْلَ الثِّمَارِ وَالْفَوَاكِهِ وَأَغْذِيَةً حَيَوَانِيَّةً مِثْلَ:",
+        answer: "الثِّمَارُ وَالْفَوَاكِهُ وَالْحَشَرَاتُ",
+        accepted: ["الحشرات", "حشرات", "الثمار والفواكه والحشرات", "الفواكه والحشرات", "البيض والحشرات"],
+        distractors: ["الدُّلْفِينُ وَسَمَكُ الْقِرْشِ", "التِّبْنُ وَالشَّعِيرُ فَقَطْ"]
+      },
+      {
+        category: "أَتَحَقَّقُ مِنْ تَعَلُّمَاتِي",
+        qEasy: "مِنْ أَغْذِيَةِ الْجَمَلِ الْمَذْكُورَةِ فِي التَّمْرِينِ الثَّانِي (ص 39):",
+        qHard: "أَكْمِلْ أَغْذِيَةَ الْجَمَلِ: التِّبْنُ، الشَّعِيرُ، الْحَلْفَاءُ، وَ...",
+        answer: "الشِّيحُ",
+        accepted: ["الشيح", "شيح", "التبن", "الشعير", "الحلفاء"],
+        distractors: ["الْأَرَانِبُ وَالْفِئْرَانُ", "الْحَشَرَاتُ وَالْأَسْمَاكُ"]
+      },
+      {
+        category: "أَتَحَقَّقُ مِنْ تَعَلُّمَاتِي",
+        qEasy: "مِنْ أَغْذِيَةِ الذِّئْبِ الْمَذْكُورَةِ فِي التَّمْرِينِ الثَّانِي (ص 39):",
+        qHard: "أَكْمِلْ أَغْذِيَةَ الذِّئْبِ: الْأَرَانِبُ، الطُّيُورُ، الْخِرْفَانُ، الْخَنَازِيرُ، وَ...",
+        answer: "الْفِئْرَانُ",
+        accepted: ["الفئران", "فئران", "الارانب", "الطيور", "الخرفان", "الخنازير"],
+        distractors: ["الْفِطْرِيَّاتُ وَالْفَوَاكِهُ", "التِّبْنُ وَالشِّيحُ"]
+      },
+      {
+        category: "أَتَحَقَّقُ مِنْ تَعَلُّمَاتِي",
+        qEasy: "مِنْ أَغْذِيَةِ الدُّبِّ الْمَذْكُورَةِ فِي التَّمْرِينِ الثَّانِي (ص 39):",
+        qHard: "أَكْمِلْ أَغْذِيَةَ الدُّبِّ: الْجُذُورُ، الْفَوَاكِهُ، الْفِطْرِيَّاتُ، الْحَشَرَاتُ، وَ...",
+        answer: "الْأَسْمَاكُ",
+        accepted: ["الاسماك", "اسماك", "السمك", "سمك", "الجذور", "الفواكه", "الفطريات", "الحشرات"],
+        distractors: ["التِّبْنُ وَالْحَلْفَاءُ", "الْخِرْفَانُ وَالْخَنَازِيرُ"]
+      },
+      {
+        category: "أَتَحَقَّقُ مِنْ تَعَلُّمَاتِي",
+        qEasy: "لِمَاذَا صَنَّفْنَا الدُّبَّ ضِمْنَ «آكِلَاتِ كُلِّ شَيْءٍ» فِي التَّمْرِينِ الثَّانِي؟",
+        qHard: "صَنَّفْنَا الدُّبَّ ضِمْنَ آكِلَاتِ كُلِّ شَيْءٍ لِأَنَّهُ يَتَغَذَّى عَلَى أَغْذِيَةٍ نَبَاتِيَّةٍ وَ...",
+        answer: "حَيَوَانِيَّةٍ (الْحَشَرَاتِ وَالْأَسْمَاكِ)",
+        accepted: ["حيوانية", "اغذية حيوانية", "أغذية حيوانية", "الحشرات والاسماك"],
+        distractors: ["مَعْدِنِيَّةٍ فَقَطْ", "صِنَاعِيَّةٍ فَقَطْ"]
+      }
+    ];
+
+    // حالة التطبيق
+    const appState = {
+      soundEnabled: true,
+      l1: { correct: 0, wrong: 0, answered: 0, total: questionsBank.length },
+      l2: { correct: 0, wrong: 0, answered: 0, total: questionsBank.length }
+    };
+
+    // المؤثرات الصوتية عبر Web Audio API
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type, duration) {
+      if (!appState.soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSuccess() {
+      playTone(523.25, 'triangle', 0.14);
+      setTimeout(() => playTone(659.25, 'triangle', 0.24), 95);
+    }
+
+    function playError() {
+      playTone(210, 'sawtooth', 0.28);
+    }
+
+    function playTap() {
+      playTone(420, 'sine', 0.05);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = appState.soundEnabled ? '🔊 الصَّوْتُ: مُفَعَّلٌ' : '🔇 الصَّوْتُ: مَكْتُومٌ';
+      if (appState.soundEnabled) playTap();
+    }
+
+    // دالة خلط المصفوفات عشوائياً (Fisher-Yates Shuffle)
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // تطبيع النص العربي للمقارنة المرنة والعادلة دون ظلم التلميذ بسبب التشكيل أو الهمزات
+    function normalizeArabic(str) {
+      if (!str) return '';
+      return str
+        .trim()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // إزالة الحركات والتطويل
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/[.,،؛؟!()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // بناء المستوى الأول (السهل: خيارات متعددة مبعثرة - 3 خيارات)
+    function renderLevel1() {
+      const grid = document.getElementById('level1Grid');
+      grid.innerHTML = '';
+      const shuffledQuestions = shuffleArray(questionsBank);
+
+      shuffledQuestions.forEach((item, index) => {
+        const options = shuffleArray([
+          { text: item.answer, isCorrect: true },
+          { text: item.distractors[0], isCorrect: false },
+          { text: item.distractors[1], isCorrect: false }
+        ]);
+
+        const qCard = document.createElement('div');
+        qCard.className = 'q-box';
+        qCard.innerHTML = `
+          <div class="q-number">
+            <span>السُّؤَالُ ${index + 1}</span>
+            <span class="q-category-tag">${item.category}</span>
+          </div>
+          <div class="question-prompt-box">
+            <div class="question-text">${item.qEasy}</div>
+          </div>
+          <div class="options-list">
+            ${options.map(opt => `
+              <button type="button" class="opt-btn" data-correct="${opt.isCorrect}" onclick="handleLevel1Choice(this, ${opt.isCorrect})">
+                ${opt.text}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        grid.appendChild(qCard);
+      });
+    }
+
+    function handleLevel1Choice(btn, isCorrect) {
+      playTap();
+      const qBox = btn.closest('.q-box');
+      const allBtns = qBox.querySelectorAll('.opt-btn');
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.getAttribute('data-correct') === 'true') {
+          b.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        qBox.classList.add('answered-correct');
+        appState.l1.correct++;
+        playSuccess();
+      } else {
+        btn.classList.add('wrong');
+        qBox.classList.add('answered-wrong');
+        appState.l1.wrong++;
+        playError();
+      }
+
+      appState.l1.answered++;
+      updateLevel1Stats();
+    }
+
+    function updateLevel1Stats() {
+      const { correct, wrong, answered, total } = appState.l1;
+      document.getElementById('l1ProgressText').textContent = `${answered} / ${total}`;
+      document.getElementById('l1CorrectText').textContent = `✅ ${correct}`;
+      document.getElementById('l1WrongText').textContent = `❌ ${wrong}`;
+      document.getElementById('l1ProgressBar').style.width = `${Math.round((answered / total) * 100)}%`;
+
+      if (answered === total) {
+        const footer = document.getElementById('level1Footer');
+        footer.style.display = 'block';
+        footer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // الانتقال إلى المستوى الثاني وإخفاء المستوى الأول تماماً لمنع الغش
+    function startLevel2() {
+      playTap();
+      document.getElementById('level1Section').style.display = 'none';
+      document.getElementById('headerStageBadge').textContent = 'الْمُسْتَوَى الثَّانِي: الصَّعْبُ';
+
+      const l2Section = document.getElementById('level2Section');
+      l2Section.style.display = 'block';
+      renderLevel2();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // بناء المستوى الثاني (الصعب: حقل نصي بترتيب عشوائي مختلف تماماً)
+    function renderLevel2() {
+      const grid = document.getElementById('level2Grid');
+      grid.innerHTML = '';
+      const shuffledQuestions = shuffleArray(questionsBank);
+
+      shuffledQuestions.forEach((item, index) => {
+        const acceptedNormalized = [
+          normalizeArabic(item.answer),
+          ...item.accepted.map(a => normalizeArabic(a))
+        ];
+
+        const qCard = document.createElement('div');
+        qCard.className = 'q-box';
+        qCard.innerHTML = `
+          <div class="q-number">
+            <span>السُّؤَالُ ${index + 1}</span>
+            <span class="q-category-tag">${item.category}</span>
+          </div>
+          <div class="question-prompt-box">
+            <div class="question-text">${item.qHard}</div>
+          </div>
+          <div class="input-group">
+            <input type="text" class="text-answer" placeholder="اُكْتُبْ إِجَابَتَكَ هُنَا..." autocomplete="off">
+            <button type="button" class="btn-check">تَحَقَّقْ</button>
+          </div>
+          <div class="correction-hint"></div>
+        `;
+
+        const inputEl = qCard.querySelector('.text-answer');
+        const checkBtn = qCard.querySelector('.btn-check');
+        const hintEl = qCard.querySelector('.correction-hint');
+
+        const verifyAnswer = () => {
+          if (inputEl.disabled) return;
+          const userVal = normalizeArabic(inputEl.value);
+          if (!userVal) {
+            inputEl.focus();
+            playTap();
+            return;
+          }
+
+          inputEl.disabled = true;
+          checkBtn.disabled = true;
+
+          // التحقق من المطابقة التامة أو احتواء الإجابة الصحيحة الجوهرية
+          const isMatch = acceptedNormalized.some(acc =>
+            userVal === acc || (acc.length >= 4 && userVal.includes(acc))
+          );
+
+          if (isMatch) {
+            inputEl.classList.add('correct');
+            qCard.classList.add('answered-correct');
+            hintEl.textContent = `✅ أَحْسَنْتَ! (${item.answer})`;
+            hintEl.classList.add('show-correct');
+            appState.l2.correct++;
+            playSuccess();
+          } else {
+            inputEl.classList.add('wrong');
+            qCard.classList.add('answered-wrong');
+            hintEl.textContent = `❌ الصَّوَابُ: ${item.answer}`;
+            hintEl.classList.add('show-wrong');
+            appState.l2.wrong++;
+            playError();
+          }
+
+          appState.l2.answered++;
+          updateLevel2Stats();
+        };
+
+        checkBtn.addEventListener('click', verifyAnswer);
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            verifyAnswer();
+          }
+        });
+
+        grid.appendChild(qCard);
+      });
+    }
+
+    function updateLevel2Stats() {
+      const { correct, wrong, answered, total } = appState.l2;
+      document.getElementById('l2ProgressText').textContent = `${answered} / ${total}`;
+      document.getElementById('l2CorrectText').textContent = `✅ ${correct}`;
+      document.getElementById('l2WrongText').textContent = `❌ ${wrong}`;
+      document.getElementById('l2ProgressBar').style.width = `${Math.round((answered / total) * 100)}%`;
+
+      if (answered === total) {
+        const footer = document.getElementById('level2Footer');
+        footer.style.display = 'block';
+        footer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // حساب وعرض التقييم النهائي والدائرة النسبية (سقف 100% صارم)
+    function showFinalReport() {
+      playSuccess();
+      document.getElementById('headerStageBadge').textContent = 'التَّقْيِيمُ النِّهَائِيُّ 🏆';
+
+      const totalCorrect = appState.l1.correct + appState.l2.correct;
+      const totalWrong = appState.l1.wrong + appState.l2.wrong;
+      const totalQuestions = appState.l1.total + appState.l2.total;
+
+      // قيد رياضي صارم: لا تتجاوز النسبة 100% أبداً
+      const rawPct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+      const finalPct = Math.min(100, Math.max(0, rawPct));
+
+      document.getElementById('totalCorrectVal').textContent = totalCorrect;
+      document.getElementById('totalWrongVal').textContent = totalWrong;
+      document.getElementById('l1SummaryVal').textContent = `${appState.l1.correct} / ${appState.l1.total}`;
+      document.getElementById('l2SummaryVal').textContent = `${appState.l2.correct} / ${appState.l2.total}`;
+      document.getElementById('finalPercentageText').textContent = `${finalPct}%`;
+
+      // رسالة التشجيع حسب النسبة
+      const praiseBanner = document.getElementById('finalPraiseBanner');
+      const circleEl = document.getElementById('progressCircle');
+
+      if (finalPct === 100) {
+        praiseBanner.textContent = '👑 عَبْقَرِيُّ التَّرْبِيَةِ الْعِلْمِيَّةِ! أَجَبْتَ عَنْ جَمِيعِ الْأَسْئِلَةِ بِشَكْلٍ صَحِيحٍ 100%، أَنْتَ مُسْتَعِدٌّ تَمَامًا لِلِاخْتِبَارِ!';
+        circleEl.style.stroke = '#2e7d32';
+      } else if (finalPct >= 80) {
+        praiseBanner.textContent = '🌟 مُمْتَازٌ جِدًّا يَا بَطَلُ! نَتِيجَةٌ رَائِعَةٌ تَدُلُّ عَلَى فَهْمِكَ الْكَبِيرِ لِدَرْسِ الْأَنْظِمَةِ الْغِذَائِيَّةِ.';
+        circleEl.style.stroke = '#2e7d32';
+      } else if (finalPct >= 60) {
+        praiseBanner.textContent = '👍 جَيِّدٌ جِدًّا! أَحْسَنْتَ الْمُحَاوَلَةَ، رَاجِعِ الْأَسْئِلَةَ الَّتِي أَخْطَأْتَ فِيهَا لِتُحَقِّقَ الْعَلَامَةَ الْكَامِلَةَ.';
+        circleEl.style.stroke = '#ff9800';
+      } else {
+        praiseBanner.textContent = '💪 لَا تَسْتَسْلِمْ يَا بَطَلُ! أَعِدِ الْمُرَاجَعَةَ وَاقْرَأْ خُلَاصَةَ الدَّرْسِ جَيِّدًا وَسَتَتَفَوَّقُ بِإِذْنِ اللَّهِ.';
+        circleEl.style.stroke = '#c62828';
+      }
+
+      const reportSection = document.getElementById('finalReportSection');
+      reportSection.style.display = 'block';
+      reportSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // تحريك الدائرة النسبية SVG (محيط الدائرة = 2 * PI * 85 ≈ 534)
+      const circumference = 534;
+      const offset = circumference - (finalPct / 100) * circumference;
+      setTimeout(() => {
+        circleEl.style.strokeDashoffset = offset;
+      }, 150);
+    }
+
+    // إعادة المراجعة من البداية مع إعادة خلط الأسئلة
+    function restartAll() {
+      playTap();
+      appState.l1 = { correct: 0, wrong: 0, answered: 0, total: questionsBank.length };
+      appState.l2 = { correct: 0, wrong: 0, answered: 0, total: questionsBank.length };
+
+      document.getElementById('finalReportSection').style.display = 'none';
+      document.getElementById('level2Section').style.display = 'none';
+      document.getElementById('level2Footer').style.display = 'none';
+      document.getElementById('level1Footer').style.display = 'none';
+      document.getElementById('progressCircle').style.strokeDashoffset = 534;
+
+      updateLevel1Stats();
+      updateLevel2Stats();
+
+      document.getElementById('headerStageBadge').textContent = 'الْمُسْتَوَى الْأَوَّلُ: السَّهْلُ';
+      document.getElementById('level1Section').style.display = 'block';
+      renderLevel1();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // التهيئة عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLevel1();
+    });
+  </script>
+</body>
+</html>
