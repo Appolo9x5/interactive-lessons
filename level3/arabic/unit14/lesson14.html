@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دَرْسُ مَرَضٌ مُعْدٍ - اللُّغَةُ الْعَرَبِيَّةُ</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  
+  <style>
+    :root {
+      --primary: #1976d2;
+      --primary-dark: #0d47a1;
+      --success: #2e7d32;
+      --error: #c62828;
+      --bg: #f5f9fc;
+      --card-bg: #ffffff;
+      --text: #263238;
+      --text-muted: #546e7a;
+      --accent: #ff9800;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lesson-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      border-top: 6px solid var(--primary);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .lesson-card.locked {
+      opacity: 0.55;
+      pointer-events: none;
+      filter: grayscale(0.65);
+    }
+
+    .page-badge {
+      background: linear-gradient(135deg, #ff9800, #f57c00);
+      color: white;
+      font-weight: 700;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(255, 152, 0, 0.3);
+    }
+
+    .lesson-text-box {
+      background-color: #fdfbf7;
+      border-right: 6px solid var(--accent);
+      border-radius: 12px;
+      line-height: 2.2;
+    }
+
+    .choice-btn {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: right;
+      width: 100%;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background-color: #e0f2fe;
+    }
+
+    .choice-btn.correct {
+      background-color: #e8f5e9 !important;
+      border-color: var(--success) !important;
+      color: var(--success) !important;
+      font-weight: 700;
+    }
+
+    .choice-btn.wrong {
+      background-color: #ffebee !important;
+      border-color: var(--error) !important;
+      color: var(--error) !important;
+    }
+
+    .locked-element {
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .link-item {
+      cursor: pointer;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      background: #ffffff;
+      transition: all 0.2s;
+    }
+    .link-item.active {
+      border-color: var(--primary);
+      background: #e0f2fe;
+      border-style: solid;
+      transform: scale(1.02);
+    }
+    .link-item.paired-success {
+      background: #e8f5e9;
+      border-color: var(--success);
+      border-style: solid;
+      color: var(--success);
+      pointer-events: none;
+    }
+    .link-item.paired-wrong {
+      background: #ffebee;
+      border-color: var(--error);
+      border-style: solid;
+      color: var(--error);
+      pointer-events: none;
+    }
+
+    .feedback-box {
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 0.6rem;
+      display: none;
+    }
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 0.75rem 1.75rem;
+      box-shadow: 0 4px 10px rgba(25, 118, 210, 0.3);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .action-btn:hover:not(:disabled) {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .action-btn:disabled {
+      background: #cbd5e1;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .inline-select {
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #1e293b;
+      outline: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .inline-select:focus {
+      border-color: var(--primary);
+    }
+    .inline-select.correct-select {
+      border-color: var(--success) !important;
+      background-color: #e8f5e9 !important;
+      color: var(--success) !important;
+    }
+    .inline-select.wrong-select {
+      border-color: var(--error) !important;
+      background-color: #ffebee !important;
+      color: var(--error) !important;
+    }
+
+    .order-choice-btn {
+      background: #ffffff;
+      border: 2px solid #90caf9;
+      color: #0d47a1;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .order-choice-btn:hover:not(:disabled) {
+      background: #e3f2fd;
+      border-color: var(--primary);
+    }
+    .order-choice-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 16px auto 0 auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    }
+  </style>
+</head>
+
+<body class="p-3 sm:p-6 md:p-8 min-h-screen">
+  <div class="max-w-4xl mx-auto space-y-8">
+
+    <!-- ========================================
+         نافذة قفل الاشتراك الإجباري
+         ======================================== -->
+    <div id="sub-lock-screen">
+      <div class="lock-box">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+        <div class="lock-desc">
+          لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+        </div>
+        <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+          📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+        </a>
+        <button class="btn-check-sub" onclick="verifySubscription()">
+          ✅ تَأْكِيدُ الاِشْتِرَاكِ
+        </button>
+        <div id="sub-status-msg" class="sub-status-msg"></div>
+      </div>
+    </div>
+
+    <!-- شريط الرأس التفاعلي المتجاوب -->
+    <header class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-wrap items-center justify-between gap-4 sticky top-2 z-40">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-2xl shadow-inner">
+          🩺
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black text-blue-900">مَرَضٌ مُعْدٍ</h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">اللُّغَةُ الْعَرَبِيَّةُ – السَّنَةُ الثَّالِثَةُ ابْتِدَائِيٌّ (الدَّرْسُ 14)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="soundToggle" onclick="toggleMute()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold flex items-center gap-2 transition" title="تشغيل أو كتم الصوت">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline" id="soundLabel">الصوت مفعّل</span>
+        </button>
+        <div class="bg-blue-50 px-3.5 py-1.5 rounded-xl border border-blue-200 text-blue-800 text-sm font-bold flex items-center gap-1.5">
+          <span>النقاط:</span>
+          <span id="headerScore" class="text-base font-black text-blue-700">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- المحطة 1: فهم المنطوق "التلقيح" (كتاب التلميذ ص 81) -->
+    <!-- ========================================================= -->
+    <section id="station1" class="lesson-card p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-blue-600 animate-ping"></span>
+          <h2 class="text-lg sm:text-xl font-black text-blue-900">الْمَحَطَّةُ الْأُولَى: فَهْمُ الْمَنْطُوقِ (التَّلْقِيحُ)</h2>
+        </div>
+        <span class="page-badge px-3 py-1 text-xs">كِتَابُ التِّلْمِيذِ ص 81</span>
+      </div>
+
+      <!-- إشعار سمعي مع مشغل الصوت فقط بدون نص -->
+      <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 flex flex-col sm:flex-row items-center gap-4">
+        <div class="text-3xl">🎧</div>
+        <div class="flex-1 text-right">
+          <h3 class="font-bold text-blue-900 mb-1 text-sm sm:text-base">اسْتَمِعْ بِانْتِبَاهٍ إِلَى النَّصِّ الْمَنْطُوقِ «التَّلْقِيحُ» ثُمَّ أَجِبْ عَنِ الْأَسْئِلَةِ:</h3>
+          <p class="text-xs text-blue-700">اضْغَطْ عَلَى زِرِّ التَّشْغِيلِ فِي مُشَغِّلِ الصَّوْتِ لِلِاسْتِمَاعِ إِلَى النَّصِّ السَّمْعِيِّ.</p>
+        </div>
+        <audio controls class="w-full sm:w-64 outline-none" src="talqih_audio.mp3">
+          مُتَصَفِّحُكَ لَا يَدْعَمُ تَشْغِيلَ الْمَلَفِّ الصَّوْتِيِّ.
+        </audio>
+      </div>
+
+      <!-- أسئلة أستمع وأجيب -->
+      <div class="space-y-6" id="s1_questions">
+        
+        <!-- السؤال 1 -->
+        <div class="q-block" data-qid="s1_q1">
+          <p class="font-bold text-slate-800 mb-3 text-sm sm:text-base">• اخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ: يَتَحَدَّثُ النَّصُّ عَنْ:</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's1')">
+              <span>الْأَمْرَاضِ النَّادِرَةِ</span>
+              <span class="indicator text-lg"></span>
+            </button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's1')">
+              <span>أَدْوِيَةِ الْأَمْرَاضِ الْخَطِيرَةِ</span>
+              <span class="indicator text-lg"></span>
+            </button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's1')">
+              <span>أَمْرَاضِ الْأَطْفَالِ</span>
+              <span class="indicator text-lg"></span>
+            </button>
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's1')">
+              <span>التَّلْقِيحِ ضِدَّ الْأَمْرَاضِ الْخَطِيرَةِ</span>
+              <span class="indicator text-lg"></span>
+            </button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <h3 class="font-black text-blue-900 text-base pt-2 border-t border-slate-100">• قُلْ (صَحِيحٌ) أَوْ (خَطَأٌ) كُلَّمَا سَمِعْتَ جُمْلَةً:</h3>
+
+        <!-- 1 -->
+        <div class="q-block p-3.5 rounded-xl border border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-qid="s1_tf1">
+          <span class="font-semibold text-slate-800 text-sm sm:text-base">– تَأْخُذُ الْأُمُّ الصَّغِيرَ فَادِي عِنْدَ الطَّبِيبِ لِيَفْحَصَهُ.</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="false" onclick="handleChoiceClick(this, 's1')">صَحِيحٌ</button>
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="true" onclick="handleChoiceClick(this, 's1')">خَطَأٌ</button>
+          </div>
+          <div class="feedback-box w-full"></div>
+        </div>
+
+        <!-- 2 -->
+        <div class="q-block p-3.5 rounded-xl border border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-qid="s1_tf2">
+          <span class="font-semibold text-slate-800 text-sm sm:text-base">– تَذَكَّرَ نَزِيمٌ أَوَّلَ تَلْقِيحٍ لَهُ.</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="false" onclick="handleChoiceClick(this, 's1')">صَحِيحٌ</button>
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="true" onclick="handleChoiceClick(this, 's1')">خَطَأٌ</button>
+          </div>
+          <div class="feedback-box w-full"></div>
+        </div>
+
+        <!-- 3 -->
+        <div class="q-block p-3.5 rounded-xl border border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-qid="s1_tf3">
+          <span class="font-semibold text-slate-800 text-sm sm:text-base">– التَّلْقِيحُ مُؤْلِمٌ وَمُفِيدٌ.</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="false" onclick="handleChoiceClick(this, 's1')">صَحِيحٌ</button>
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="true" onclick="handleChoiceClick(this, 's1')">خَطَأٌ</button>
+          </div>
+          <div class="feedback-box w-full"></div>
+        </div>
+
+        <!-- 4 -->
+        <div class="q-block p-3.5 rounded-xl border border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-qid="s1_tf4">
+          <span class="font-semibold text-slate-800 text-sm sm:text-base">– التَّلْقِيحُ يُحَارِبُ مَرَضَ الْحَصْبَةِ وَالسُّلِّ.</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="true" onclick="handleChoiceClick(this, 's1')">صَحِيحٌ</button>
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="false" onclick="handleChoiceClick(this, 's1')">خَطَأٌ</button>
+          </div>
+          <div class="feedback-box w-full"></div>
+        </div>
+
+        <!-- 5 -->
+        <div class="q-block p-3.5 rounded-xl border border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-qid="s1_tf5">
+          <span class="font-semibold text-slate-800 text-sm sm:text-base">– الطِّفْلُ الْمُلَقَّحُ يَمْرَضُ كَثِيرًا وَلَا يُعَانِي مِنْ مَرَضِ الْحَصْبَةِ.</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="false" onclick="handleChoiceClick(this, 's1')">صَحِيحٌ</button>
+            <button class="choice-btn py-1.5 px-4 text-xs font-bold" data-correct="true" onclick="handleChoiceClick(this, 's1')">خَطَأٌ</button>
+          </div>
+          <div class="feedback-box w-full"></div>
+        </div>
+
+        <!-- 6 -->
+        <div class="q-block" data-qid="s1_tf6">
+          <p class="font-bold text-slate-800 mb-3 text-sm sm:text-base">– تَعَرَّفْ عَلَى الشَّخْصِيَّاتِ مِنَ الصُّورَةِ وَصِفْ نَزِيمًا — مَاذَا تَفْعَلُ الْأُمُّ؟</p>
+          <div class="shuffle-container grid grid-cols-1 gap-2.5">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's1')">
+              <span>الشَّخْصِيَّاتُ: الْأُمُّ وَنَزِيمٌ وَفَادِي، وَالْأُمُّ تَغْسِلُ لِفَادِي وَتُلْبِسُهُ مَلَابِسَ جَدِيدَةً لِتَأْخُذَهُ إِلَى الْمُسْتَوْصَفِ</span>
+              <span class="indicator text-lg"></span>
+            </button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's1')">
+              <span>الشَّخْصِيَّاتُ: الْأَبُ وَالطَّبِيبُ، وَهُمَا يَلْعَبَانِ فِي الْحَدِيقَةِ</span>
+              <span class="indicator text-lg"></span>
+            </button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm font-bold text-slate-600">
+          إِنْجَازُ الْمَحَطَّةِ: <span id="s1_progress" class="text-blue-700 font-extrabold">0 / 7</span>
+        </div>
+        <button id="btn_next_s1" disabled onclick="unlockStation(2)" class="action-btn text-sm">
+          تَأْكِيدُ الْمَحَطَّةِ وَالانْتِقَالُ لِلْمَحَطَّةِ الثَّانِيَةِ ⬅
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- المحطة 2: أستعمل الصيغ وأنتج شفهيا (كتاب التلميذ ص 81) -->
+    <!-- ========================================================= -->
+    <section id="station2" class="lesson-card p-5 sm:p-7 locked">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+          <h2 class="text-lg sm:text-xl font-black text-blue-900">الْمَحَطَّةُ الثَّانِيَةُ: أَسْتَعْمِلُ الصِّيَغَ وَأُنْتِجُ شَفَهِيًّا</h2>
+        </div>
+        <span class="page-badge px-3 py-1 text-xs">كِتَابُ التِّلْمِيذِ ص 81</span>
+      </div>
+
+      <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-6">
+        <h3 class="font-bold text-amber-950 mb-2 text-sm sm:text-base flex items-center gap-2">
+          <span>✨</span> أَسْتَعْمِلُ الصِّيَغَ: (فِعْلٌ مَاضٍ + حَتَّى + فِعْلًا مَاضِيًا)
+        </h3>
+        <ul class="space-y-1.5 text-sm sm:text-base text-slate-800 pr-4 list-disc font-medium">
+          <li>• تَأَمَّلَ نَزِيمٌ أُمَّهُ مَلِيًّا <span class="font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">حَتَّى</span> سَأَلَتْهُ: «مَا بِكَ يَا نَزِيمُ؟»</li>
+          <li>• عَبِّرْ حَسْبَ النَّمُوذَجِ: انْتَظَرَ الْمَرِيضُ طَوِيلًا <span class="font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">حَتَّى</span> جَاءَ الطَّبِيبُ.</li>
+        </ul>
+      </div>
+
+      <!-- أكمل حسب النموذج -->
+      <div class="space-y-4 mb-8">
+        <div class="q-block p-4 rounded-xl border border-slate-100 bg-slate-50" data-qid="s2_q1">
+          <div class="font-bold text-slate-800 text-sm sm:text-base">
+            • 
+            <select class="inline-select" onchange="handleInlineSelect(this, 's2', 'أَعَدَّتِ الْأُمُّ الطَّعَامَ', 'أَعَدَّتِ الْأُمُّ الطَّعَامَ حَتَّى تَجَمَّعَتِ الْعَائِلَةُ حَوْلَ مَائِدَةِ الْغَدَاءِ.')">
+              <option value="">-- اخْتَرِ الْبِدَايَةَ --</option>
+              <option value="أَعَدَّتِ الْأُمُّ الطَّعَامَ">أَعَدَّتِ الْأُمُّ الطَّعَامَ</option>
+              <option value="تَنَاوَلَ الْمَرِيضُ الدَّوَاءَ">تَنَاوَلَ الْمَرِيضُ الدَّوَاءَ</option>
+            </select>
+            حَتَّى تَجَمَّعَتِ الْعَائِلَةُ حَوْلَ مَائِدَةِ الْغَدَاءِ.
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block p-4 rounded-xl border border-slate-100 bg-slate-50" data-qid="s2_q2">
+          <div class="font-bold text-slate-800 text-sm sm:text-base">
+            • 
+            <select class="inline-select" onchange="handleInlineSelect(this, 's2', 'تَنَاوَلَ الْمَرِيضُ الدَّوَاءَ', 'تَنَاوَلَ الْمَرِيضُ الدَّوَاءَ حَتَّى شُفِيَ مِنْ مَرَضِهِ.')">
+              <option value="">-- اخْتَرِ الْبِدَايَةَ --</option>
+              <option value="خَرَجَ التَّلَامِيذُ مِنَ الْقِسْمِ">خَرَجَ التَّلَامِيذُ مِنَ الْقِسْمِ</option>
+              <option value="تَنَاوَلَ الْمَرِيضُ الدَّوَاءَ">تَنَاوَلَ الْمَرِيضُ الدَّوَاءَ</option>
+            </select>
+            حَتَّى شُفِيَ مِنْ مَرَضِهِ.
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+      </div>
+
+      <!-- عبر عن الصور باستعمال حتى -->
+      <h3 class="text-base sm:text-lg font-black text-slate-800 mb-4 pb-2 border-b border-slate-100">
+        عَبِّرْ عَنِ الصُّوَرِ بِاسْتِعْمَالِ (حَتَّى):
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="q-block p-3 rounded-xl border border-slate-200 bg-white text-center" data-qid="s2_q3">
+          <img src="01.jpeg" alt="طفل يشرب العصير" class="w-full h-44 object-contain rounded-lg bg-slate-50 mb-2 border border-slate-100">
+          <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's2', 'شَرِبَ الطِّفْلُ الْعَصِيرَ حَتَّى ارْتَوَى.', 'شَرِبَ الطِّفْلُ الْعَصِيرَ حَتَّى ارْتَوَى.')">
+            <option value="">-- اخْتَرِ الْجُمْلَةَ --</option>
+            <option value="شَرِبَ الطِّفْلُ الْعَصِيرَ حَتَّى ارْتَوَى.">شَرِبَ الطِّفْلُ الْعَصِيرَ حَتَّى ارْتَوَى.</option>
+            <option value="نَامَ الطِّفْلُ حَتَّى أَشْرَقَتِ الشَّمْسُ.">نَامَ الطِّفْلُ حَتَّى أَشْرَقَتِ الشَّمْسُ.</option>
+          </select>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block p-3 rounded-xl border border-slate-200 bg-white text-center" data-qid="s2_q4">
+          <img src="02.jpeg" alt="أم ترضع طفلها" class="w-full h-44 object-contain rounded-lg bg-slate-50 mb-2 border border-slate-100">
+          <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's2', 'أَرْضَعَتِ الْأُمُّ طِفْلَهَا حَتَّى شَبِعَ.', 'أَرْضَعَتِ الْأُمُّ طِفْلَهَا حَتَّى شَبِعَ.')">
+            <option value="">-- اخْتَرِ الْجُمْلَةَ --</option>
+            <option value="أَرْضَعَتِ الْأُمُّ طِفْلَهَا حَتَّى شَبِعَ.">أَرْضَعَتِ الْأُمُّ طِفْلَهَا حَتَّى شَبِعَ.</option>
+            <option value="رَكَضَ الْوَلَدُ حَتَّى تَعِبَ.">رَكَضَ الْوَلَدُ حَتَّى تَعِبَ.</option>
+          </select>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block p-3 rounded-xl border border-slate-200 bg-white text-center" data-qid="s2_q5">
+          <img src="03.jpeg" alt="طفل يراجع دروسه" class="w-full h-44 object-contain rounded-lg bg-slate-50 mb-2 border border-slate-100">
+          <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's2', 'رَاجَعَ التِّلْمِيذُ دُرُوسَهُ حَتَّى تَعِبَ.', 'رَاجَعَ التِّلْمِيذُ دُرُوسَهُ حَتَّى تَعِبَ.')">
+            <option value="">-- اخْتَرِ الْجُمْلَةَ --</option>
+            <option value="لَعِبَ الطِّفْلُ حَتَّى فَرِحَ.">لَعِبَ الطِّفْلُ حَتَّى فَرِحَ.</option>
+            <option value="رَاجَعَ التِّلْمِيذُ دُرُوسَهُ حَتَّى تَعِبَ.">رَاجَعَ التِّلْمِيذُ دُرُوسَهُ حَتَّى تَعِبَ.</option>
+          </select>
+          <div class="feedback-box"></div>
+        </div>
+      </div>
+
+      <!-- أنتج شفهيا: ترتيب العبارات -->
+      <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 q-block" id="s2_oral_block" data-qid="s2_oral">
+        <h3 class="text-base sm:text-lg font-black text-blue-900 mb-2">
+          🗣️ أُنْتِجُ شَفَهِيًّا:
+        </h3>
+        <p class="font-bold text-slate-800 text-sm sm:text-base mb-3 leading-relaxed">
+          طَلَبَتْ مِنْكُمُ الْمُعَلِّمَةُ أَنْ تُحْضِرُوا الدَّفْتَرَ الصِّحِّيَّ لِأَنَّ لِجَانَ الْكَشْفِ الصِّحِّيِّ الْمَدْرَسِيِّ سَتَقُومُ بِحَمْلَةِ تَلْقِيحٍ وَطَنِيَّةٍ ضِدَّ الْحَصْبَةِ الْأَلْمَانِيَّةِ. خَافَ صَدِيقُكَ فَأَرَادَتِ الْمُعَلِّمَةُ تَهْدِئَتَهُ وَإِعْلَامَهُ بِفَوَائِدِ التَّلْقِيحِ، فَمَاذَا قَالَتْ لَهُ؟
+        </p>
+        <p class="text-xs text-blue-700 font-bold mb-3">رَتِّبِ الْعِبَارَاتِ الْآتِيَةَ تَرْتِيبًا صَحِيحًا بِالنَّقْرِ عَلَيْهَا وَاحِدَةً تِلْوَ الْأُخْرَى:</p>
+
+        <div class="space-y-2 mb-4" id="oral_pool">
+          <button class="order-choice-btn" data-order="3" onclick="selectOralPhrase(this)">فَهُوَ يَقِي جِسْمَكَ مِنَ الْأَمْرَاضِ الْخَطِيرَةِ مِثْلَ الْحَصْبَةِ الْأَلْمَانِيَّةِ.</button>
+          <button class="order-choice-btn" data-order="1" onclick="selectOralPhrase(this)">لَا تَخَفْ يَا بُنَيَّ، فَالْحُقْنَةُ لَا تُسَبِّبُ سِوَى وَخْزَةٍ بَسِيطَةٍ جِدًّا.</button>
+          <button class="order-choice-btn" data-order="4" onclick="selectOralPhrase(this)">لِذَلِكَ كُنْ شُجَاعًا وَأَحْضِرْ دَفْتَرَكَ الصِّحِّيَّ غَدًا لِتَحْمِيَ نَفْسَكَ.</button>
+          <button class="order-choice-btn" data-order="2" onclick="selectOralPhrase(this)">إِنَّ التَّلْقِيحَ ضَرُورِيٌّ وَمُفِيدٌ لِصِحَّتِكَ وَيُقَوِّي مَنَاعَتَكَ.</button>
+        </div>
+
+        <div id="oral_selected_list" class="bg-white border-2 border-dashed border-slate-300 rounded-xl p-3 min-h-[70px] space-y-2 mb-3">
+          <span class="text-xs text-slate-400 font-semibold">الْعِبَارَاتُ الْمُرَتَّبَةُ سَتَظْهَرُ هُنَا...</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btn_verify_oral" onclick="verifyOralPhrases()" class="action-btn text-xs py-2 px-5">✔️ تَحَقَّقْ مِنَ التَّرْتِيبِ</button>
+          <button id="btn_reset_oral" onclick="resetOralPhrases()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">🔄 إِعَادَةُ التَّرْتِيبِ</button>
+        </div>
+        <div id="oral_feedback" class="feedback-box"></div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm font-bold text-slate-600">
+          إِنْجَازُ الْمَحَطَّةِ: <span id="s2_progress" class="text-blue-700 font-extrabold">0 / 6</span>
+        </div>
+        <button id="btn_next_s2" disabled onclick="unlockStation(3)" class="action-btn text-sm">
+          تَأْكِيدُ الْمَحَطَّةِ وَالانْتِقَالُ لِنَصِّ الْقِرَاءَةِ ⬅
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- المحطة 3: القراءة والفهم "مرض معد" (كتاب التلميذ ص 82 - 83) -->
+    <!-- ========================================================= -->
+    <section id="station3" class="lesson-card p-5 sm:p-7 locked">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+          <h2 class="text-lg sm:text-xl font-black text-blue-900">الْمَحَطَّةُ الثَّالِثَةُ: نَصُّ الْقِرَاءَةِ (مَرَضٌ مُعْدٍ) وَالْفَهْمُ</h2>
+        </div>
+        <span class="page-badge px-3 py-1 text-xs">ص 82 - 83</span>
+      </div>
+
+      <div class="lesson-text-box p-5 sm:p-6 mb-7 shadow-sm">
+        <div class="flex flex-col md:flex-row items-center gap-5 mb-4 pb-4 border-b border-amber-200/60">
+          <img src="06.jpeg" alt="نزيم مصاب بجدري الماء" class="w-full md:w-52 h-48 object-cover rounded-xl bg-white border border-amber-200">
+          <div>
+            <h3 class="text-2xl font-black text-amber-900 mb-2">مَرَضٌ مُعْدٍ</h3>
+            <span class="inline-block bg-amber-100 text-amber-900 text-xs px-2.5 py-1 rounded-full font-bold">عَنْ قِصَّةِ لِينَا الدُّسُوقِي - بِتَصَرُّفٍ – مَجَلَّةُ الْعَرَبِيِّ الصَّغِيرِ</span>
+          </div>
+        </div>
+
+        <div class="text-base sm:text-lg text-slate-800 leading-loose text-justify font-normal space-y-4">
+          <p>ظَهَرَتْ حُبَيْبَاتٌ صَغِيرَةٌ فَجْأَةً عَلَى وَجْهِ نَزِيمٍ وَظَهْرِهِ وَصَدْرِهِ، تَعَجَّبَ مِنْ ذَلِكَ كَثِيرًا، نَظَرَ إِلَى نَفْسِهِ فِي الْمِرْآةِ لَقَدْ أَصْبَحَ مَنْظَرُهُ مُضْحِكًا، أَسْرَعَ إِلَى أُخْتِهِ وَسَأَلَهَا: - انْظُرِي، مَا هَذَا؟</p>
+          <p>قَالَتْ أُخْتُهُ مُمَازِحَةً: لَا شَكَّ أَنَّهَا لَدْغَةُ حَشَرَةٍ صَغِيرَةٍ، فَأَنْتَ تَلْعَبُ دَوْمًا فِي الْحَدِيقَةِ.</p>
+          <p>أَسْرَعَ نَزِيمٌ إِلَى أُمِّهِ، أَخَذَتِ الْأُمُّ تَنْظُرُ مَلِيًّا إِلَى كُلِّ أَنْحَاءِ جِسْمِهِ وَسَأَلَتْهُ بِقَلَقٍ: - هَلْ تَنَاوَلْتَ شَيْئًا خَارِجَ الْمَنْزِلِ؟ أَجَابَ: لَا لَمْ آكُلْ شَيْئًا.</p>
+          <p>فَرَدَّتِ الْأُمُّ: - لَا تَخَفْ لَعَلَّهَا حَسَاسِيَّةٌ يَا بُنَيَّ؟</p>
+          <p>فِي الْمَسَاءِ بَاتَ الْوَلَدُ مُنْزَعِجًا لِأَنَّهُ شَعَرَ بِحَكَّةٍ شَدِيدَةٍ فِي جِسْمِهِ، ثُمَّ ارْتَفَعَتْ حَرَارَتُهُ. فِي الْيَوْمِ التَّالِي، اجْتَاحَتْ حُبَيْبَاتٌ حَمْرَاءُ جِسْمَهُ، فَأَخَذَتِ الْأُمُّ نَزِيمًا إِلَى الطَّبِيبِ، فَفَحَصَهُ وَقَالَ مُطَمْئِنًا الْأُمَّ: لَا تَقْلَقِي إِنَّهُ جُدَرِيُّ الْمَاءِ؛ هُوَ مَرَضٌ فَيْرُوسِيٌّ يَظْهَرُ فِي شَكْلِ حَبَّاتٍ وَحَكَّةٍ شَدِيدَةٍ، أَلَيْسَ كَذَلِكَ يَا نَزِيمُ؟ أَجَابَهُ نَزِيمٌ وَهُوَ لَا يَكُفُّ عَنِ الْحَكِّ: فِعْلًا هُوَ كَذَلِكَ.</p>
+          <p>فَحَذَّرَهُ الطَّبِيبُ: عَلَيْكَ أَنْ تَنْتَبِهَ. يَجِبُ أَنْ تَمْتَنِعَ عَنِ الْحَكِّ حَتَّى لَا تَتَقَرَّحَ الْحُبَيْبَاتُ وَحَتَّى لَا تَتْرُكَ نَدَبَاتٍ دَائِمَةً فِي جِسْمِكَ. كَمَا عَلَيْكَ عَدَمُ الذَّهَابِ إِلَى الْمَدْرَسَةِ لِمُدَّةِ أُسْبُوعَيْنِ فَهَذَا الْمَرَضُ مُعْدٍ. سَأَصِفُ لَكَ دَوَاءً مُهَدِّئًا لِلْحَكَّةِ وَمُطَهِّرًا وَمَرْهَمًا تَدْهَنُ بِهِ الْجِلْدَ.</p>
+          <p class="font-bold text-amber-950">مَرَّتِ الْأَيَّامُ عَلَى نَزِيمٍ وَكَأَنَّهَا شُهُورٌ، بَعْدَ مُدَّةٍ تَمَاثَلَ لِلشِّفَاءِ، وَرَجَعَ فَرِحًا إِلَى الْمَدْرَسَةِ وَهُوَ يَقُولُ: الْحَمْدُ لِلَّهِ تَخَلَّصْتُ أَخِيرًا مِنَ الْمَرَضِ!</p>
+        </div>
+      </div>
+
+      <!-- كلماتي الجديدة -->
+      <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 mb-8">
+        <h3 class="font-bold text-blue-900 mb-2 text-sm sm:text-base flex items-center gap-2">
+          <span>📖</span> كَلِمَاتِي الْجَدِيدَةُ:
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-white p-2.5 rounded-lg border border-blue-100"><span class="font-bold text-blue-800">لَدْغَةٌ:</span> لَسْعَةٌ مُؤْذِيَةٌ تُسَبِّبُهَا الْحَشَرَاتُ.</div>
+          <div class="bg-white p-2.5 rounded-lg border border-blue-100"><span class="font-bold text-blue-800">حَسَاسِيَّةٌ:</span> شِدَّةُ تَأَثُّرِ الْجِسْمِ بِمَوَادَّ مُعَيَّنَةٍ.</div>
+          <div class="bg-white p-2.5 rounded-lg border border-blue-100"><span class="font-bold text-blue-800">اجْتَاحَتْ:</span> انْتَشَرَتْ.</div>
+          <div class="bg-white p-2.5 rounded-lg border border-blue-100"><span class="font-bold text-blue-800">مَرَضٌ فَيْرُوسِيٌّ:</span> مَرَضٌ مُعْدٍ.</div>
+          <div class="bg-white p-2.5 rounded-lg border border-blue-100"><span class="font-bold text-blue-800">نَدَبَاتٌ:</span> آثَارٌ لِعَلَامَاتٍ عَلَى الْجِلْدِ.</div>
+        </div>
+      </div>
+
+      <!-- أبحث في النص عن الأضداد -->
+      <h3 class="text-base sm:text-lg font-black text-slate-800 mb-4 pb-2 border-b border-slate-100">
+        أَبْحَثُ فِي النَّصِّ عَنِ الْأَضْدَادِ:
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="q-block p-4 rounded-xl border border-slate-200 bg-white" data-qid="s3_ant1">
+          <p class="font-bold text-slate-800 mb-2 text-sm">ضِدُّ كَلِمَةِ «حَزِينًا»:</p>
+          <div class="shuffle-container grid grid-cols-1 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>فَرِحًا</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>مُنْزَعِجًا</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block p-4 rounded-xl border border-slate-200 bg-white" data-qid="s3_ant2">
+          <p class="font-bold text-slate-800 mb-2 text-sm">ضِدُّ كَلِمَةِ «عَادِيَةٌ»:</p>
+          <div class="shuffle-container grid grid-cols-1 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>مُعْدٍ / شَدِيدَةٌ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>صَغِيرَةٌ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block p-4 rounded-xl border border-slate-200 bg-white" data-qid="s3_ant3">
+          <p class="font-bold text-slate-800 mb-2 text-sm">ضِدُّ «أَقْعَدَهُ الْمَرَضُ»:</p>
+          <div class="shuffle-container grid grid-cols-1 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>تَمَاثَلَ لِلشِّفَاءِ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>ارْتَفَعَتْ حَرَارَتُهُ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+      </div>
+
+      <!-- أقرأ وأفهم (12 سؤالاً) -->
+      <h3 class="text-base sm:text-lg font-black text-slate-800 mb-4 pb-2 border-b border-slate-100">
+        أَقْرَأُ وَأَفْهَمُ:
+      </h3>
+
+      <div class="space-y-5">
+        <div class="q-block" data-qid="s3_q1">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">1. عَمَّنْ تَحْكِي الْقِصَّةُ؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>عَنْ طِفْلٍ اسْمُهُ نَزِيمٌ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>عَنْ طِفْلٍ اسْمُهُ سَامِي</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q2">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">2. عَنْ أَيِّ مَرَضٍ تَتَحَدَّثُ هَذِهِ الْقِصَّةُ؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>مَرَضُ جُدَرِيِّ الْمَاءِ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>مَرَضُ الزُّكَامِ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q3">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">3. مَا الَّذِي ظَهَرَ عَلَى جِسْمِ نَزِيمٍ؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>حُبَيْبَاتٌ صَغِيرَةٌ عَلَى وَجْهِهِ وَظَهْرِهِ وَصَدْرِهِ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>جُرُوحٌ فِي يَدِهِ فَقَطْ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q4">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">4. كَيْفَ فَسَّرَتِ الْأُخْتُ لِنَزِيمٍ مَا أَصَابَهُ؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>قَالَتْ إِنَّهَا لَدْغَةُ حَشَرَةٍ صَغِيرَةٍ لِأَنَّهُ يَلْعَبُ فِي الْحَدِيقَةِ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>قَالَتْ إِنَّهُ جُدَرِيُّ الْمَاءِ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q5">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">5. مَاذَا قَالَتْ لَهُ أُمُّهُ؟ وَلِمَاذَا؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>سَأَلَتْهُ هَلْ تَنَاوَلَ شَيْئًا خَارِجَ الْمَنْزِلِ وَقَالَتْ لَعَلَّهَا حَسَاسِيَّةٌ لِتُطَمْئِنَهُ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>قَالَتْ لَهُ اذْهَبْ إِلَى الْمَدْرَسَةِ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q6">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">6. بِمَ شَعَرَ نَزِيمٌ فِي الْمَسَاءِ؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>شَعَرَ بِحَكَّةٍ شَدِيدَةٍ فِي جِسْمِهِ وَارْتَفَعَتْ حَرَارَتُهُ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>شَعَرَ بِالْجُوعِ الشَّدِيدِ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q7">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">7. كَيْفَ طَمْأَنَ الطَّبِيبُ نَزِيمًا وَأُمَّهُ؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>قَالَ: لَا تَقْلَقِي إِنَّهُ جُدَرِيُّ الْمَاءِ وَوَصَفَ لَهُ الدَّوَاءَ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>طَلَبَ إِدْخَالَهُ الْمُسْتَشْفَى فَوْرًا</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q8">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">8. مَا هِيَ أَعْرَاضُ مَرَضِ جُدَرِيِّ الْمَاءِ؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>حُبَيْبَاتٌ حَمْرَاءُ، حَكَّةٌ شَدِيدَةٌ، وَارْتِفَاعُ الْحَرَارَةِ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>أَلَمٌ فِي الْأَسْنَانِ فَقَطْ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q9">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">9. قَدَّمَ الطَّبِيبُ نَصَائِحَ لِنَزِيمٍ، مَا هِيَ؟</p>
+          <div class="shuffle-container grid grid-cols-1 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>الِامْتِنَاعُ عَنِ الْحَكِّ حَتَّى لَا تَتْرُكَ نَدَبَاتٍ، وَعَدَمُ الذَّهَابِ إِلَى الْمَدْرَسَةِ لِمُدَّةِ أُسْبُوعَيْنِ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>مُمَارَسَةُ الرِّيَاضَةِ وَاللَّعِبُ مَعَ الْأَصْدِقَاءِ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q10">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">10. هَلْ شُفِيَ نَزِيمٌ؟ وَاسْتَخْرِجِ الْعِبَارَةَ الدَّالَّةَ عَلَى فَرْحَتِهِ بِالتَّخَلُّصِ مِنَ الْمَرَضِ:</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>نَعَمْ، وَقَالَ: «الْحَمْدُ لِلَّهِ تَخَلَّصْتُ أَخِيرًا مِنَ الْمَرَضِ!»</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>لَا، بَقِيَ مَرِيضًا</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q11">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">11. لِمَاذَا يُمْنَعُ التِّلْمِيذُ الْمُصَابُ بِهَذَا الْمَرَضِ مِنَ الِالْتِحَاقِ بِالْمَدْرَسَةِ؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>لِأَنَّهُ مَرَضٌ مُعْدٍ حَتَّى لَا يَنْقُلَ الْعَدْوَى لِزُمَلَائِهِ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>لِأَنَّ الْمَدْرَسَةَ مُغْلَقَةٌ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+
+        <div class="q-block" data-qid="s3_q12">
+          <p class="font-bold text-slate-800 mb-2 text-sm sm:text-base">12. هَلْ سَبَقَ لَكَ أَنْ أُصِبْتَ بِجُدَرِيِّ الْمَاءِ؟ كَيْفَ تَمَّ عِلَاجُكَ مِنْهُ؟</p>
+          <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's3')"><span>بِزِيَارَةِ الطَّبِيبِ وَاسْتِعْمَالِ الدَّوَاءِ وَالْمَرْهَمِ وَالرَّاحَةِ فِي الْمَنْزِلِ</span><span class="indicator"></span></button>
+            <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's3')"><span>بِالْخُرُوجِ وَاللَّعِبِ تَحْتَ الشَّمْسِ دُونَ دَوَاءٍ</span><span class="indicator"></span></button>
+          </div>
+          <div class="feedback-box"></div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm font-bold text-slate-600">
+          إِنْجَازُ الْمَحَطَّةِ: <span id="s3_progress" class="text-blue-700 font-extrabold">0 / 15</span>
+        </div>
+        <button id="btn_next_s3" disabled onclick="unlockStation(4)" class="action-btn text-sm">
+          تَأْكِيدُ الْمَحَطَّةِ وَالاِنْتِقَالُ لِلظَّوَاهِرِ اللُّغَوِيَّةِ ⬅
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- المحطة 4: ألاحظ وأميز + الضمائر + أثري لغتي (كتاب التلميذ ص 84) -->
+    <!-- ========================================================= -->
+    <section id="station4" class="lesson-card p-5 sm:p-7 locked">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+          <h2 class="text-lg sm:text-xl font-black text-blue-900">الْمَحَطَّةُ الرَّابِعَةُ: كَانَ وَأَخَوَاتُهَا + الضَّمَائِرُ + أُثْرِي لُغَتِي</h2>
+        </div>
+        <span class="page-badge px-3 py-1 text-xs">كِتَابُ التِّلْمِيذِ ص 84</span>
+      </div>
+
+      <!-- 1. كان وأخواتها -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-2 text-base">1. أَتَعَرَّفُ عَلَى: كَانَ وَأَخَوَاتِهَا (أُلَاحِظُ وَأُمَيِّزُ):</h3>
+        <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 text-sm sm:text-base leading-loose mb-3">
+          «نَظَرَ نَزِيمٌ إِلَى الْمِرْآةِ، <span class="font-extrabold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">كَانَ</span> نَزِيمٌ <span class="font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">مُسْتَغْرِبًا</span>، فَلَقَدْ <span class="font-extrabold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">أَصْبَحَ</span> وَجْهُهُ <span class="font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">مُضْحِكًا</span>، وَفِي الْيَوْمِ التَّالِي، <span class="font-extrabold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">صَارَ</span> جِسْمُ نَزِيمٍ <span class="font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">مُجْتَاحًا</span> بِالْحُبَيْبَاتِ الْحَمْرَاءِ.»
+          <div class="mt-2 font-bold">
+            • الطِّفْلُ مُسْتَغْرِبٌ ⬅️ كَانَ الطِّفْلُ مُسْتَغْرِبًا. &nbsp;|&nbsp; الْوَجْهُ مُضْحِكٌ ⬅️ أَصْبَحَ الْوَجْهُ مُضْحِكًا.
+          </div>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg text-xs sm:text-sm text-blue-900 font-bold border border-blue-100">
+          💡 مِنْ أَخَوَاتِ كَانَ: * أَصْبَحَ * صَارَ * أَمْسَى * ظَلَّ * بَاتَ * لَيْسَ.
+        </div>
+      </div>
+
+      <!-- 2. ضمائر الغائب -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-2 text-base">2. أَكْتَشِفُ وَأَسْتَعْمِلُ الضَّمَائِرَ (ضَمَائِرُ الْغَائِبِ):</h3>
+        <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 text-sm sm:text-base leading-loose mb-3 space-y-1">
+          <p>• مَرِضَ نَزِيمٌ بِجُدَرِيِّ الْمَاءِ ⬅️ <span class="text-rose-700 font-extrabold">هُوَ</span> مَرِضَ بِجُدَرِيِّ الْمَاءِ.</p>
+          <p>• خَافَتِ الْأُمُّ عَلَيْهِ ⬅️ <span class="text-rose-700 font-extrabold">هِيَ</span> خَافَتْ عَلَيْهِ.</p>
+          <p>• الْأُمُّ وَابْنَتُهَا أَخَذَتَا نَزِيمًا إِلَى الْمُسْتَشْفَى ⬅️ <span class="text-rose-700 font-extrabold">هُمَا</span> أَخَذَتَا نَزِيمًا إِلَى الْمُسْتَشْفَى.</p>
+          <p>• الْأَصْدِقَاءُ فَرِحُوا بِعَوْدَةِ نَزِيمٍ إِلَى الْمَدْرَسَةِ ⬅️ <span class="text-rose-700 font-extrabold">هُمْ</span> فَرِحُوا بِعَوْدَةِ نَزِيمٍ إِلَى الْمَدْرَسَةِ.</p>
+        </div>
+        <div class="bg-emerald-50 p-3 rounded-lg text-xs sm:text-sm text-emerald-900 font-bold border border-emerald-100">
+          💡 ضَمَائِرُ الْغَائِبِ مِثْلُ: هُوَ طِفْلٌ مَرِيضٌ * هُمَا طِفْلَانِ مَرِيضَانِ * هُمْ أَطْفَالٌ مَرْضَى | هِيَ طِفْلَةٌ مَرِيضَةٌ * هُمَا طِفْلَتَانِ مَرِيضَتَانِ * هُنَّ بَنَاتٌ مَرِيضَاتٌ.
+        </div>
+      </div>
+
+      <!-- 3. أثري لغتي -->
+      <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-2 text-base">3. أُثْرِي لُغَتِي: جِدْ لِكُلِّ وَسِيلَةٍ الِاسْتِعْمَالَ الْمُنَاسِبَ: (مُضَادَّاتٌ حَيَوِيَّةٌ - قِنَاعُ الْأُوكْسِجِينِ - تَصْوِيرٌ إِشْعَاعِيٌّ)</h3>
+
+        <div class="space-y-4 mt-4">
+          <div class="q-block p-3.5 rounded-xl border border-slate-100 bg-slate-50" data-qid="s4_q1">
+            <div class="font-bold text-slate-800 text-sm sm:text-base">
+              • يُوضَعُ عَلَى فَمِ وَأَنْفِ الْمَرِيضِ لِمُسَاعَدَتِهِ عَلَى التَّنَفُّسِ:
+              <select class="inline-select" onchange="handleInlineSelect(this, 's4', 'قِنَاعُ الْأُوكْسِجِينِ', 'قِنَاعُ الْأُوكْسِجِينِ.')">
+                <option value="">-- اخْتَرِ الْوَسِيلَةَ --</option>
+                <option value="مُضَادَّاتٌ حَيَوِيَّةٌ">مُضَادَّاتٌ حَيَوِيَّةٌ</option>
+                <option value="قِنَاعُ الْأُوكْسِجِينِ">قِنَاعُ الْأُوكْسِجِينِ</option>
+                <option value="تَصْوِيرٌ إِشْعَاعِيٌّ">تَصْوِيرٌ إِشْعَاعِيٌّ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3.5 rounded-xl border border-slate-100 bg-slate-50" data-qid="s4_q2">
+            <div class="font-bold text-slate-800 text-sm sm:text-base">
+              • يُسَاعِدُ الْمَرِيضَ عَلَى مُقَاوَمَةِ الْمَرَضِ:
+              <select class="inline-select" onchange="handleInlineSelect(this, 's4', 'مُضَادَّاتٌ حَيَوِيَّةٌ', 'مُضَادَّاتٌ حَيَوِيَّةٌ.')">
+                <option value="">-- اخْتَرِ الْوَسِيلَةَ --</option>
+                <option value="مُضَادَّاتٌ حَيَوِيَّةٌ">مُضَادَّاتٌ حَيَوِيَّةٌ</option>
+                <option value="قِنَاعُ الْأُوكْسِجِينِ">قِنَاعُ الْأُوكْسِجِينِ</option>
+                <option value="تَصْوِيرٌ إِشْعَاعِيٌّ">تَصْوِيرٌ إِشْعَاعِيٌّ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3.5 rounded-xl border border-slate-100 bg-slate-50" data-qid="s4_q3">
+            <div class="font-bold text-slate-800 text-sm sm:text-base">
+              • إِذَا عَجَزَ الطَّبِيبُ عَنْ تَشْخِيصِ الْمَرَضِ يَطْلُبُ مِنَ الْمَرِيضِ إِجْرَاءَهُ:
+              <select class="inline-select" onchange="handleInlineSelect(this, 's4', 'تَصْوِيرٌ إِشْعَاعِيٌّ', 'تَصْوِيرٌ إِشْعَاعِيٌّ.')">
+                <option value="">-- اخْتَرِ الْوَسِيلَةَ --</option>
+                <option value="مُضَادَّاتٌ حَيَوِيَّةٌ">مُضَادَّاتٌ حَيَوِيَّةٌ</option>
+                <option value="قِنَاعُ الْأُوكْسِجِينِ">قِنَاعُ الْأُوكْسِجِينِ</option>
+                <option value="تَصْوِيرٌ إِشْعَاعِيٌّ">تَصْوِيرٌ إِشْعَاعِيٌّ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm font-bold text-slate-600">
+          إِنْجَازُ الْمَحَطَّةِ: <span id="s4_progress" class="text-blue-700 font-extrabold">0 / 3</span>
+        </div>
+        <button id="btn_next_s4" disabled onclick="unlockStation(5)" class="action-btn text-sm">
+          تَأْكِيدُ الْمَحَطَّةِ وَالاِنْتِقَالُ لِكُرَّاسِ الْأَنْشِطَةِ ⬅
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- المحطة 5: كراس الأنشطة (الصفحتان 56 و 57) -->
+    <!-- ========================================================= -->
+    <section id="station5" class="lesson-card p-5 sm:p-7 locked">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+          <h2 class="text-lg sm:text-xl font-black text-blue-900">الْمَحَطَّةُ الْخَامِسَةُ: كُرَّاسُ الْأَنْشِطَةِ (ص 56 - 57)</h2>
+        </div>
+        <span class="page-badge px-3 py-1 text-xs">كُرَّاسُ الْأَنْشِطَةِ ص 56 - 57</span>
+      </div>
+
+      <!-- ص 56: ضع تحت كل صورة اسم المرض -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-3 text-base">1. ضَعْ تَحْتَ كُلِّ صُورَةٍ اسْمَ الْمَرَضِ الَّذِي يُلَقَّحُ الْأَطْفَالُ ضِدَّهُ: (جُدَرِيُّ الْمَاءِ / السُّعَالُ الدِّيكِيُّ / شَلَلُ الْأَطْفَالِ)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s5_img1">
+            <img src="04.jpeg" alt="شلل الأطفال" class="w-full h-40 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <select class="inline-select w-full text-sm" onchange="handleInlineSelect(this, 's5', 'شَلَلُ الْأَطْفَالِ', 'شَلَلُ الْأَطْفَالِ.')">
+              <option value="">-- اخْتَرِ الْمَرَضَ --</option>
+              <option value="جُدَرِيُّ الْمَاءِ">جُدَرِيُّ الْمَاءِ</option>
+              <option value="السُّعَالُ الدِّيكِيُّ">السُّعَالُ الدِّيكِيُّ</option>
+              <option value="شَلَلُ الْأَطْفَالِ">شَلَلُ الْأَطْفَالِ</option>
+            </select>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s5_img2">
+            <img src="05.jpeg" alt="السعال الديكي" class="w-full h-40 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <select class="inline-select w-full text-sm" onchange="handleInlineSelect(this, 's5', 'السُّعَالُ الدِّيكِيُّ', 'السُّعَالُ الدِّيكِيُّ.')">
+              <option value="">-- اخْتَرِ الْمَرَضَ --</option>
+              <option value="جُدَرِيُّ الْمَاءِ">جُدَرِيُّ الْمَاءِ</option>
+              <option value="السُّعَالُ الدِّيكِيُّ">السُّعَالُ الدِّيكِيُّ</option>
+              <option value="شَلَلُ الْأَطْفَالِ">شَلَلُ الْأَطْفَالِ</option>
+            </select>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s5_img3">
+            <img src="06.jpeg" alt="جدري الماء" class="w-full h-40 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <select class="inline-select w-full text-sm" onchange="handleInlineSelect(this, 's5', 'جُدَرِيُّ الْمَاءِ', 'جُدَرِيُّ الْمَاءِ.')">
+              <option value="">-- اخْتَرِ الْمَرَضَ --</option>
+              <option value="جُدَرِيُّ الْمَاءِ">جُدَرِيُّ الْمَاءِ</option>
+              <option value="السُّعَالُ الدِّيكِيُّ">السُّعَالُ الدِّيكِيُّ</option>
+              <option value="شَلَلُ الْأَطْفَالِ">شَلَلُ الْأَطْفَالِ</option>
+            </select>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ص 56: أكمل الجملة بما يناسب -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm q-block" id="s5_fill_block" data-qid="s5_fill">
+        <h3 class="font-black text-blue-900 mb-3 text-base">2. أَكْمِلِ الْجُمْلَةَ بِمَا يُنَاسِبُ: (تَتَعَافَى ، مُلَقَّحٌ ، الْحَصْبَةِ ، يَهْزِمَهُ)</h3>
+        <div class="text-sm sm:text-base leading-loose font-semibold text-slate-800 mb-3">
+          • عِنْدَمَا مَرِضْتَ بِـ
+          <select id="wb56_f1" class="inline-select">
+            <option value="">...</option>
+            <option value="تَتَعَافَى">تَتَعَافَى</option>
+            <option value="مُلَقَّحٌ">مُلَقَّحٌ</option>
+            <option value="الْحَصْبَةِ">الْحَصْبَةِ</option>
+            <option value="يَهْزِمَهُ">يَهْزِمَهُ</option>
+          </select>
+          لَمْ تَكُنْ حَالَتُكَ خَطِيرَةً وَاسْتَطَعْتَ أَنْ
+          <select id="wb56_f2" class="inline-select">
+            <option value="">...</option>
+            <option value="تَتَعَافَى">تَتَعَافَى</option>
+            <option value="مُلَقَّحٌ">مُلَقَّحٌ</option>
+            <option value="الْحَصْبَةِ">الْحَصْبَةِ</option>
+            <option value="يَهْزِمَهُ">يَهْزِمَهُ</option>
+          </select>
+          بِسُرْعَةٍ لِأَنَّكَ
+          <select id="wb56_f3" class="inline-select">
+            <option value="">...</option>
+            <option value="تَتَعَافَى">تَتَعَافَى</option>
+            <option value="مُلَقَّحٌ">مُلَقَّحٌ</option>
+            <option value="الْحَصْبَةِ">الْحَصْبَةِ</option>
+            <option value="يَهْزِمَهُ">يَهْزِمَهُ</option>
+          </select>
+          وَمُطَعَّمٌ ضِدَّهَا وَاسْتَطَاعَ جِسْمُكَ أَنْ يُقَاوِمَ الْمَرَضَ وَ
+          <select id="wb56_f4" class="inline-select">
+            <option value="">...</option>
+            <option value="تَتَعَافَى">تَتَعَافَى</option>
+            <option value="مُلَقَّحٌ">مُلَقَّحٌ</option>
+            <option value="الْحَصْبَةِ">الْحَصْبَةِ</option>
+            <option value="يَهْزِمَهُ">يَهْزِمَهُ</option>
+          </select>
+          فِي مُدَّةٍ قَصِيرَةٍ.
+        </div>
+        <button id="btn_check_wb56_fill" onclick="verifyWb56Fill()" class="action-btn text-xs py-2 px-5">✔️ تَحَقَّقْ مِنَ الْإِجَابَةِ</button>
+        <div id="fb_wb56_fill" class="feedback-box"></div>
+      </div>
+
+      <!-- ص 56: أستعمل الصيغة -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-2 text-base">3. أَسْتَعْمِلُ الصِّيغَةَ: كَوِّنْ ثَلَاثَ جُمَلٍ حَسْبَ الْمِثَالِ الْآتِي:</h3>
+        <p class="text-sm font-bold text-emerald-800 mb-3">1/ وَاصَلَ الطَّبِيبُ أَبْحَاثَهُ حَتَّى وَجَدَ دَوَاءً لِلْمَرَضِ.</p>
+        <div class="space-y-3">
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s5_s2">
+            <div class="font-bold text-sm sm:text-base">
+              2/ اجْتَهَدَ التِّلْمِيذُ فِي دُرُوسِهِ
+              <select class="inline-select" onchange="handleInlineSelect(this, 's5', 'حَتَّى نَجَحَ بِتَفَوُّقٍ', 'حَتَّى نَجَحَ بِتَفَوُّقٍ.')">
+                <option value="">-- أَكْمِلْ --</option>
+                <option value="حَتَّى نَجَحَ بِتَفَوُّقٍ">حَتَّى نَجَحَ بِتَفَوُّقٍ</option>
+                <option value="حَتَّى أَشْرَقَتِ الشَّمْسُ">حَتَّى أَشْرَقَتِ الشَّمْسُ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s5_s3">
+            <div class="font-bold text-sm sm:text-base">
+              3/ رَكَضَ الْعَدَّاءُ بِسُرْعَةٍ
+              <select class="inline-select" onchange="handleInlineSelect(this, 's5', 'حَتَّى وَصَلَ إِلَى خَطِّ النِّهَايَةِ', 'حَتَّى وَصَلَ إِلَى خَطِّ النِّهَايَةِ.')">
+                <option value="">-- أَكْمِلْ --</option>
+                <option value="حَتَّى وَصَلَ إِلَى خَطِّ النِّهَايَةِ">حَتَّى وَصَلَ إِلَى خَطِّ النِّهَايَةِ</option>
+                <option value="حَتَّى نَضِجَ الطَّعَامُ">حَتَّى نَضِجَ الطَّعَامُ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s5_s4">
+            <div class="font-bold text-sm sm:text-base">
+              4/ سَقَى الْفَلَّاحُ الْأَشْجَارَ
+              <select class="inline-select" onchange="handleInlineSelect(this, 's5', 'حَتَّى أَثْمَرَتْ وَكَبُرَتْ', 'حَتَّى أَثْمَرَتْ وَكَبُرَتْ.')">
+                <option value="">-- أَكْمِلْ --</option>
+                <option value="حَتَّى أَثْمَرَتْ وَكَبُرَتْ">حَتَّى أَثْمَرَتْ وَكَبُرَتْ</option>
+                <option value="حَتَّى شُفِيَ الْمَرِيضُ">حَتَّى شُفِيَ الْمَرِيضُ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ص 57: أفهم النص (ص) أو (خ) -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-3 text-base">4. أَفْهَمُ النَّصَّ (ص 57): ضَعْ (ص) أَوْ (خ) أَمَامَ كُلِّ عِبَارَةٍ:</h3>
+        <div class="space-y-3">
+          <div class="q-block p-3 rounded-lg border border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-qid="s5_tf1">
+            <span class="font-semibold text-sm sm:text-base">• صَارَ مَنْظَرُ نَزِيمٍ مُضْحِكًا.</span>
+            <div class="flex gap-2">
+              <button class="choice-btn py-1.5 px-5 text-xs font-bold" data-correct="true" onclick="handleChoiceClick(this, 's5')">ص</button>
+              <button class="choice-btn py-1.5 px-5 text-xs font-bold" data-correct="false" onclick="handleChoiceClick(this, 's5')">خ</button>
+            </div>
+            <div class="feedback-box w-full"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-lg border border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-qid="s5_tf2">
+            <span class="font-semibold text-sm sm:text-base">• ظَنَّتِ الْأُمُّ أَنَّ ابْنَهَا مُصَابٌ بِالْحَسَاسِيَّةِ.</span>
+            <div class="flex gap-2">
+              <button class="choice-btn py-1.5 px-5 text-xs font-bold" data-correct="true" onclick="handleChoiceClick(this, 's5')">ص</button>
+              <button class="choice-btn py-1.5 px-5 text-xs font-bold" data-correct="false" onclick="handleChoiceClick(this, 's5')">خ</button>
+            </div>
+            <div class="feedback-box w-full"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-lg border border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-qid="s5_tf3">
+            <span class="font-semibold text-sm sm:text-base">• مِنْ أَعْرَاضِ مَرَضِ الْجُدَرِيِّ: حَكَّةٌ شَدِيدَةٌ، حَرَارَةٌ مُرْتَفِعَةٌ، ظُهُورُ حُبَيْبَاتٍ.</span>
+            <div class="flex gap-2">
+              <button class="choice-btn py-1.5 px-5 text-xs font-bold" data-correct="true" onclick="handleChoiceClick(this, 's5')">ص</button>
+              <button class="choice-btn py-1.5 px-5 text-xs font-bold" data-correct="false" onclick="handleChoiceClick(this, 's5')">خ</button>
+            </div>
+            <div class="feedback-box w-full"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-lg border border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-qid="s5_tf4">
+            <span class="font-semibold text-sm sm:text-base">• الْمُصَابُ بِالْجُدَرِيِّ، يُمْنَعُ مِنَ الذَّهَابِ إِلَى الْمَدْرَسَةِ مُدَّةَ شَهْرٍ.</span>
+            <div class="flex gap-2">
+              <button class="choice-btn py-1.5 px-5 text-xs font-bold" data-correct="false" onclick="handleChoiceClick(this, 's5')">ص</button>
+              <button class="choice-btn py-1.5 px-5 text-xs font-bold" data-correct="true" onclick="handleChoiceClick(this, 's5')">خ</button>
+            </div>
+            <div class="feedback-box w-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ص 57: أوظف كان وأخواتها -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-3 text-base">5. أُوَظِّفُ كَانَ وَأَخَوَاتِهَا (ص 57): أَدْخِلْ كَانَ أَوْ إِحْدَى أَخَوَاتِهَا عَلَى الْجُمَلِ الِاسْمِيَّةِ الْآتِيَةِ:</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s5_k1">
+            <div class="font-bold text-sm">• الْفَوْزُ قَرِيبٌ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's5', 'أَصْبَحَ الْفَوْزُ قَرِيبًا', 'أَصْبَحَ الْفَوْزُ قَرِيبًا.')">
+                <option value="">-- اخْتَرْ --</option>
+                <option value="أَصْبَحَ الْفَوْزُ قَرِيبًا">أَصْبَحَ الْفَوْزُ قَرِيبًا</option>
+                <option value="أَصْبَحَ الْفَوْزُ قَرِيبٌ">أَصْبَحَ الْفَوْزُ قَرِيبٌ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s5_k2">
+            <div class="font-bold text-sm">• الظَّلَامُ دَامِسٌ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's5', 'أَمْسَى الظَّلَامُ دَامِسًا', 'أَمْسَى الظَّلَامُ دَامِسًا.')">
+                <option value="">-- اخْتَرْ --</option>
+                <option value="أَمْسَى الظَّلَامُ دَامِسٌ">أَمْسَى الظَّلَامُ دَامِسٌ</option>
+                <option value="أَمْسَى الظَّلَامُ دَامِسًا">أَمْسَى الظَّلَامُ دَامِسًا</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s5_k3">
+            <div class="font-bold text-sm">• الْجُمْهُورُ مُبْتَهِجٌ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's5', 'ظَلَّ الْجُمْهُورُ مُبْتَهِجًا', 'ظَلَّ الْجُمْهُورُ مُبْتَهِجًا.')">
+                <option value="">-- اخْتَرْ --</option>
+                <option value="ظَلَّ الْجُمْهُورُ مُبْتَهِجًا">ظَلَّ الْجُمْهُورُ مُبْتَهِجًا</option>
+                <option value="ظَلَّ الْجُمْهُورُ مُبْتَهِجٌ">ظَلَّ الْجُمْهُورُ مُبْتَهِجٌ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s5_k4">
+            <div class="font-bold text-sm">• التَّعَادُلُ أَكِيدٌ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's5', 'كَانَ التَّعَادُلُ أَكِيدًا', 'كَانَ التَّعَادُلُ أَكِيدًا.')">
+                <option value="">-- اخْتَرْ --</option>
+                <option value="كَانَ التَّعَادُلُ أَكِيدٌ">كَانَ التَّعَادُلُ أَكِيدٌ</option>
+                <option value="كَانَ التَّعَادُلُ أَكِيدًا">كَانَ التَّعَادُلُ أَكِيدًا</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s5_k5">
+            <div class="font-bold text-sm">• الْفَرِيقُ مُنْهَزِمٌ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's5', 'لَيْسَ الْفَرِيقُ مُنْهَزِمًا', 'لَيْسَ الْفَرِيقُ مُنْهَزِمًا.')">
+                <option value="">-- اخْتَرْ --</option>
+                <option value="لَيْسَ الْفَرِيقُ مُنْهَزِمًا">لَيْسَ الْفَرِيقُ مُنْهَزِمًا</option>
+                <option value="لَيْسَ الْفَرِيقُ مُنْهَزِمٌ">لَيْسَ الْفَرِيقُ مُنْهَزِمٌ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s5_k6">
+            <div class="font-bold text-sm">• الْأُمُّ مُنْهَمِكَةٌ فِي الْقِرَاءَةِ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's5', 'بَاتَتِ الْأُمُّ مُنْهَمِكَةً فِي الْقِرَاءَةِ', 'بَاتَتِ الْأُمُّ مُنْهَمِكَةً فِي الْقِرَاءَةِ.')">
+                <option value="">-- اخْتَرْ --</option>
+                <option value="بَاتَتِ الْأُمُّ مُنْهَمِكَةٌ فِي الْقِرَاءَةِ">بَاتَتِ الْأُمُّ مُنْهَمِكَةٌ فِي الْقِرَاءَةِ</option>
+                <option value="بَاتَتِ الْأُمُّ مُنْهَمِكَةً فِي الْقِرَاءَةِ">بَاتَتِ الْأُمُّ مُنْهَمِكَةً فِي الْقِرَاءَةِ</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ص 57: أوظف ضمائر الغائب (لعبة الربط) -->
+      <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-1 text-base">6. أُوَظِّفُ ضَمَائِرَ الْغَائِبِ (ص 57): ارْبِطْ كُلَّ ضَمِيرٍ بِالْجُمْلَةِ الْمُنَاسِبَةِ:</h3>
+        <p class="text-xs text-slate-500 mb-4">اضغط أولاً على الضمير ثم اضغط على الجملة المناسبة له.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="pronoun_matching_game">
+          <div class="space-y-2.5" id="pronouns_col">
+            <div class="link-item text-center font-bold text-slate-800 text-sm sm:text-base" data-key="huwa">هُوَ</div>
+            <div class="link-item text-center font-bold text-slate-800 text-sm sm:text-base" data-key="hiya">هِيَ</div>
+            <div class="link-item text-center font-bold text-slate-800 text-sm sm:text-base" data-key="huma_m">هُمَا (لِلْمُذَكَّرِ)</div>
+            <div class="link-item text-center font-bold text-slate-800 text-sm sm:text-base" data-key="hum">هُمْ</div>
+            <div class="link-item text-center font-bold text-slate-800 text-sm sm:text-base" data-key="hunna">هُنَّ</div>
+            <div class="link-item text-center font-bold text-slate-800 text-sm sm:text-base" data-key="huma_f">هُمَا (لِلْمُؤَنَّثِ)</div>
+          </div>
+          <div class="space-y-2.5 shuffle-container" id="sentences_col">
+            <div class="link-item text-center font-bold text-slate-700 text-sm sm:text-base" data-key="hunna">يَخِطْنَ الثَّوْبَ.</div>
+            <div class="link-item text-center font-bold text-slate-700 text-sm sm:text-base" data-key="hiya">تَسْقِي الْوُرُودَ.</div>
+            <div class="link-item text-center font-bold text-slate-700 text-sm sm:text-base" data-key="huwa">يَلْعَبُ بِالْكُرَةِ.</div>
+            <div class="link-item text-center font-bold text-slate-700 text-sm sm:text-base" data-key="hum">يَشْرَبُونَ الْعَصِيرَ.</div>
+            <div class="link-item text-center font-bold text-slate-700 text-sm sm:text-base" data-key="huma_m">يُنْشِدَانِ النَّشِيدَ الْوَطَنِيَّ.</div>
+            <div class="link-item text-center font-bold text-slate-700 text-sm sm:text-base" data-key="huma_f">تَسْتَعِدَّانِ لِلِامْتِحَانِ.</div>
+          </div>
+        </div>
+        <div id="pronoun_match_feedback" class="feedback-box mt-3"></div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm font-bold text-slate-600">
+          إِنْجَازُ الْمَحَطَّةِ: <span id="s5_progress" class="text-blue-700 font-extrabold">0 / 18</span>
+        </div>
+        <button id="btn_next_s5" disabled onclick="unlockStation(6)" class="action-btn text-sm">
+          تَأْكِيدُ الْمَحَطَّةِ وَالاِنْتِقَالُ لِأُقَيِّمُ تَعَلُّمَاتِي ⬅
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- المحطة 6: أقيم تعلماتي (كراس الأنشطة ص 58) -->
+    <!-- ========================================================= -->
+    <section id="station6" class="lesson-card p-5 sm:p-7 locked">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+          <h2 class="text-lg sm:text-xl font-black text-blue-900">الْمَحَطَّةُ السَّادِسَةُ: أُقَيِّمُ تَعَلُّمَاتِي (ص 58)</h2>
+        </div>
+        <span class="page-badge px-3 py-1 text-xs">كُرَّاسُ الْأَنْشِطَةِ ص 58</span>
+      </div>
+
+      <!-- 1. أجب عن الأسئلة -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-3 text-base">1. أَجِبْ عَنِ الْأَسْئِلَةِ:</h3>
+        <div class="space-y-4">
+          <div class="q-block" data-qid="s6_q1">
+            <p class="font-bold text-slate-800 mb-2 text-sm">• لِمَاذَا ظَنَّ نَزِيمٌ أَنَّ الْحُبَيْبَاتِ كَانَتْ لَدْغَةَ حَشَرَةٍ؟</p>
+            <div class="shuffle-container grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's6')"><span>لِأَنَّهُ يَلْعَبُ دَوْمًا فِي الْحَدِيقَةِ</span><span class="indicator"></span></button>
+              <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's6')"><span>لِأَنَّهُ أَكَلَ حَلْوَى كَثِيرَةً</span><span class="indicator"></span></button>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block" data-qid="s6_q2">
+            <p class="font-bold text-slate-800 mb-2 text-sm">• اذْكُرِ النَّصَائِحَ الَّتِي قَدَّمَهَا الطَّبِيبُ لِنَزِيمٍ؟</p>
+            <div class="shuffle-container grid grid-cols-1 gap-2">
+              <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's6')"><span>الِامْتِنَاعُ عَنِ الْحَكِّ وَعَدَمُ الذَّهَابِ إِلَى الْمَدْرَسَةِ لِمُدَّةِ أُسْبُوعَيْنِ</span><span class="indicator"></span></button>
+              <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's6')"><span>الذَّهَابُ إِلَى الْمَدْرَسَةِ يَوْمِيًّا</span><span class="indicator"></span></button>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block" data-qid="s6_q3">
+            <p class="font-bold text-slate-800 mb-2 text-sm">• كَيْفَ شُفِيَ نَزِيمٌ مِنَ الْمَرَضِ؟</p>
+            <div class="shuffle-container grid grid-cols-1 gap-2">
+              <button class="choice-btn" data-correct="true" onclick="handleChoiceClick(this, 's6')"><span>بِاتِّبَاعِ نَصَائِحِ الطَّبِيبِ وَاسْتِعْمَالِ الدَّوَاءِ وَالْمَرْهَمِ</span><span class="indicator"></span></button>
+              <button class="choice-btn" data-correct="false" onclick="handleChoiceClick(this, 's6')"><span>شُفِيَ دُونَ اسْتِعْمَالِ أَيِّ دَوَاءٍ</span><span class="indicator"></span></button>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. لاحظ كل مشهد واكتب الجملة حسب المنوال -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-3 text-base">2. لَاحِظْ كُلَّ مَشْهَدٍ وَاكْتُبِ الْجُمْلَةَ الَّتِي تُعَبِّرُ عَنْهُ حَسْبَ الْمِنْوَالِ الْمُقْتَرَحِ:</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s6_sc1">
+            <img src="07.jpeg" alt="اللعب بالمفرقعات" class="w-full h-40 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <p class="font-bold text-sm mb-2">• لَعِبَ الطِّفْلُ بِالْمُفَرْقَعَاتِ حَتَّى
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's6', 'احْتَرَقَتْ يَدُهُ', 'احْتَرَقَتْ يَدُهُ.')">
+                <option value="">...</option>
+                <option value="احْتَرَقَتْ يَدُهُ">احْتَرَقَتْ يَدُهُ</option>
+                <option value="شَبِعَ كَثِيرًا">شَبِعَ كَثِيرًا</option>
+              </select>
+            </p>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s6_sc2">
+            <img src="08.jpeg" alt="ممارسة الرياضة" class="w-full h-40 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <p class="font-bold text-sm mb-2">
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's6', 'مَارَسَ الطِّفْلُ الرِّيَاضَةَ', 'مَارَسَ الطِّفْلُ الرِّيَاضَةَ حَتَّى صَارَ جِسْمُهُ رَشِيقًا.')">
+                <option value="">...</option>
+                <option value="مَارَسَ الطِّفْلُ الرِّيَاضَةَ">مَارَسَ الطِّفْلُ الرِّيَاضَةَ</option>
+                <option value="تَنَاوَلَ الطِّفْلُ الْحَلْوَى">تَنَاوَلَ الطِّفْلُ الْحَلْوَى</option>
+              </select>
+              حَتَّى صَارَ جِسْمُهُ رَشِيقًا.
+            </p>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. كون من الكلمات جملا مستعملا كان وأخواتها -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-3 text-base">3. كَوِّنْ مِنَ الْكَلِمَاتِ (الطَّبِيبُ - الْأُمُّ - الْأَلَمُ - الْمَرِيضُ) جُمَلًا مُسْتَعْمِلًا كَانَ وَأَخَوَاتِهَا:</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s6_k1">
+            <div class="font-bold text-sm">• (الطَّبِيبُ):
+              <select class="inline-select text-xs sm:text-sm" onchange="handleInlineSelect(this, 's6', 'ظَلَّ الطَّبِيبُ سَاهِرًا عَلَى رَاحَةِ الْمَرْضَى.', 'ظَلَّ الطَّبِيبُ سَاهِرًا عَلَى رَاحَةِ الْمَرْضَى.')">
+                <option value="">-- اخْتَرِ الْجُمْلَةَ --</option>
+                <option value="ظَلَّ الطَّبِيبُ سَاهِرًا عَلَى رَاحَةِ الْمَرْضَى.">ظَلَّ الطَّبِيبُ سَاهِرًا عَلَى رَاحَةِ الْمَرْضَى.</option>
+                <option value="ظَلَّ الطَّبِيبُ سَاهِرٌ عَلَى رَاحَةِ الْمَرْضَى.">ظَلَّ الطَّبِيبُ سَاهِرٌ عَلَى رَاحَةِ الْمَرْضَى.</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s6_k2">
+            <div class="font-bold text-sm">• (الْأُمُّ):
+              <select class="inline-select text-xs sm:text-sm" onchange="handleInlineSelect(this, 's6', 'بَاتَتِ الْأُمُّ قَلِقَةً عَلَى ابْنِهَا.', 'بَاتَتِ الْأُمُّ قَلِقَةً عَلَى ابْنِهَا.')">
+                <option value="">-- اخْتَرِ الْجُمْلَةَ --</option>
+                <option value="بَاتَتِ الْأُمُّ قَلِقَةٌ عَلَى ابْنِهَا.">بَاتَتِ الْأُمُّ قَلِقَةٌ عَلَى ابْنِهَا.</option>
+                <option value="بَاتَتِ الْأُمُّ قَلِقَةً عَلَى ابْنِهَا.">بَاتَتِ الْأُمُّ قَلِقَةً عَلَى ابْنِهَا.</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s6_k3">
+            <div class="font-bold text-sm">• (الْأَلَمُ):
+              <select class="inline-select text-xs sm:text-sm" onchange="handleInlineSelect(this, 's6', 'كَانَ الْأَلَمُ شَدِيدًا فِي الْبِدَايَةِ.', 'كَانَ الْأَلَمُ شَدِيدًا فِي الْبِدَايَةِ.')">
+                <option value="">-- اخْتَرِ الْجُمْلَةَ --</option>
+                <option value="كَانَ الْأَلَمُ شَدِيدًا فِي الْبِدَايَةِ.">كَانَ الْأَلَمُ شَدِيدًا فِي الْبِدَايَةِ.</option>
+                <option value="كَانَ الْأَلَمُ شَدِيدٌ فِي الْبِدَايَةِ.">كَانَ الْأَلَمُ شَدِيدٌ فِي الْبِدَايَةِ.</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s6_k4">
+            <div class="font-bold text-sm">• (الْمَرِيضُ):
+              <select class="inline-select text-xs sm:text-sm" onchange="handleInlineSelect(this, 's6', 'أَصْبَحَ الْمَرِيضُ مُتَعَافِيًا بَعْدَ الْعِلَاجِ.', 'أَصْبَحَ الْمَرِيضُ مُتَعَافِيًا بَعْدَ الْعِلَاجِ.')">
+                <option value="">-- اخْتَرِ الْجُمْلَةَ --</option>
+                <option value="أَصْبَحَ الْمَرِيضُ مُتَعَافِيًا بَعْدَ الْعِلَاجِ.">أَصْبَحَ الْمَرِيضُ مُتَعَافِيًا بَعْدَ الْعِلَاجِ.</option>
+                <option value="أَصْبَحَ الْمَرِيضُ مُتَعَافٍ بَعْدَ الْعِلَاجِ.">أَصْبَحَ الْمَرِيضُ مُتَعَافٍ بَعْدَ الْعِلَاجِ.</option>
+              </select>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. استبدل الكلمة الملونة بالضمير المناسب -->
+      <div class="mb-8 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-3 text-base">4. اسْتَبْدِلِ الْكَلِمَةَ الْمُلَوَّنَةَ بِالضَّمِيرِ الْمُنَاسِبِ:</h3>
+        <div class="space-y-3">
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s6_p1">
+            <div class="font-bold text-sm sm:text-base">• رَأَى <span class="text-rose-700 font-extrabold">الثَّعْلَبُ</span> غُرَابًا عَلَى غُصْنِ الشَّجَرَةِ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's6', 'هُوَ', 'هُوَ.')">
+                <option value="">...</option>
+                <option value="هُوَ">هُوَ</option>
+                <option value="هِيَ">هِيَ</option>
+                <option value="هُمَا">هُمَا</option>
+              </select> رَأَى غُرَابًا عَلَى غُصْنِ الشَّجَرَةِ.
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s6_p2">
+            <div class="font-bold text-sm sm:text-base">• تُحِبُّ <span class="text-rose-700 font-extrabold">دَلِيلَةُ</span> مُمَارَسَةَ الرِّيَاضَةِ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's6', 'هِيَ', 'هِيَ.')">
+                <option value="">...</option>
+                <option value="هُوَ">هُوَ</option>
+                <option value="هِيَ">هِيَ</option>
+                <option value="هُنَّ">هُنَّ</option>
+              </select> تُحِبُّ مُمَارَسَةَ الرِّيَاضَةِ.
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s6_p3">
+            <div class="font-bold text-sm sm:text-base">• اهْتَمَّتِ <span class="text-rose-700 font-extrabold">الْأُمَّهَاتُ</span> بِتَحْضِيرِ أَكْلٍ صِحِّيٍّ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's6', 'هُنَّ', 'هُنَّ.')">
+                <option value="">...</option>
+                <option value="هُمْ">هُمْ</option>
+                <option value="هُنَّ">هُنَّ</option>
+                <option value="هُمَا">هُمَا</option>
+              </select> اهْتَمَمْنَ بِتَحْضِيرِ أَكْلٍ صِحِّيٍّ.
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50" data-qid="s6_p4">
+            <div class="font-bold text-sm sm:text-base">• يَذْهَبُ <span class="text-rose-700 font-extrabold">الْمَرِيضَانِ</span> إِلَى الْمُسْتَوْصَفِ لِلْعِلَاجِ ⬅️
+              <select class="inline-select text-sm" onchange="handleInlineSelect(this, 's6', 'هُمَا', 'هُمَا.')">
+                <option value="">...</option>
+                <option value="هُمْ">هُمْ</option>
+                <option value="هُمَا">هُمَا</option>
+                <option value="هُوَ">هُوَ</option>
+              </select> يَذْهَبَانِ إِلَى الْمُسْتَوْصَفِ لِلْعِلَاجِ.
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. ضع الاسم المناسب تحت الصورة -->
+      <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="font-black text-blue-900 mb-3 text-base">5. ضَعِ الِاسْمَ الْمُنَاسِبَ تَحْتَ الصُّورَةِ: (سَرِيرٌ طِبِّيٌّ - جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ - جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ - جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ - مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s6_m1">
+            <img src="09.jpeg" alt="جهاز قياس الضغط الدموي" class="w-full h-36 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <select class="inline-select w-full text-xs" onchange="handleInlineSelect(this, 's6', 'جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ', 'جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ.')">
+              <option value="">-- اخْتَرِ الِاسْمَ --</option>
+              <option value="سَرِيرٌ طِبِّيٌّ">سَرِيرٌ طِبِّيٌّ</option>
+              <option value="جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ</option>
+              <option value="جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ">جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ</option>
+              <option value="جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ</option>
+              <option value="مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ">مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ</option>
+            </select>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s6_m2">
+            <img src="10.jpeg" alt="سرير طبي" class="w-full h-36 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <select class="inline-select w-full text-xs" onchange="handleInlineSelect(this, 's6', 'سَرِيرٌ طِبِّيٌّ', 'سَرِيرٌ طِبِّيٌّ.')">
+              <option value="">-- اخْتَرِ الِاسْمَ --</option>
+              <option value="سَرِيرٌ طِبِّيٌّ">سَرِيرٌ طِبِّيٌّ</option>
+              <option value="جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ</option>
+              <option value="جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ">جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ</option>
+              <option value="جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ</option>
+              <option value="مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ">مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ</option>
+            </select>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s6_m3">
+            <img src="11.jpeg" alt="جهاز التخطيط الدماغي" class="w-full h-36 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <select class="inline-select w-full text-xs" onchange="handleInlineSelect(this, 's6', 'جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ', 'جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ.')">
+              <option value="">-- اخْتَرِ الِاسْمَ --</option>
+              <option value="سَرِيرٌ طِبِّيٌّ">سَرِيرٌ طِبِّيٌّ</option>
+              <option value="جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ</option>
+              <option value="جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ">جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ</option>
+              <option value="جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ</option>
+              <option value="مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ">مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ</option>
+            </select>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s6_m4">
+            <img src="12.jpeg" alt="جهاز قياس السكر الدموي" class="w-full h-36 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <select class="inline-select w-full text-xs" onchange="handleInlineSelect(this, 's6', 'جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ', 'جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ.')">
+              <option value="">-- اخْتَرِ الِاسْمَ --</option>
+              <option value="سَرِيرٌ طِبِّيٌّ">سَرِيرٌ طِبِّيٌّ</option>
+              <option value="جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ</option>
+              <option value="جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ">جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ</option>
+              <option value="جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ</option>
+              <option value="مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ">مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ</option>
+            </select>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="q-block p-3 rounded-xl border border-slate-100 bg-slate-50 text-center" data-qid="s6_m5">
+            <img src="13.jpeg" alt="مخبر تحاليل طبية" class="w-full h-36 object-contain rounded-lg bg-white mb-2 border border-slate-200">
+            <select class="inline-select w-full text-xs" onchange="handleInlineSelect(this, 's6', 'مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ', 'مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ.')">
+              <option value="">-- اخْتَرِ الِاسْمَ --</option>
+              <option value="سَرِيرٌ طِبِّيٌّ">سَرِيرٌ طِبِّيٌّ</option>
+              <option value="جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ السُّكَّرِ الدَّمَوِيِّ</option>
+              <option value="جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ">جِهَازُ التَّخْطِيطِ الدِّمَاغِيِّ</option>
+              <option value="جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ">جِهَازُ قِيَاسِ الضَّغْطِ الدَّمَوِيِّ</option>
+              <option value="مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ">مَخْبَرُ تَحَالِيلَ طِبِّيَّةٍ</option>
+            </select>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm font-bold text-slate-600">
+          إِنْجَازُ الْمَحَطَّةِ: <span id="s6_progress" class="text-blue-700 font-extrabold">0 / 18</span>
+        </div>
+        <button id="btn_next_s6" disabled onclick="unlockStation(7)" class="action-btn text-sm">
+          تَأْكِيدُ الْمَحَطَّةِ وَالاِنْتِقَالُ لِلتَّعْبِيرِ الْكِتَابِيِّ ⬅
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- المحطة 7: أتدرب على التعبير الكتابي (كراس الأنشطة ص 59) -->
+    <!-- ========================================================= -->
+    <section id="station7" class="lesson-card p-5 sm:p-7 locked">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+          <h2 class="text-lg sm:text-xl font-black text-blue-900">الْمَحَطَّةُ السَّابِعَةُ: أَتَدَرَّبُ عَلَى التَّعْبِيرِ الْكِتَابِيِّ (ص 59)</h2>
+        </div>
+        <span class="page-badge px-3 py-1 text-xs">كُرَّاسُ الْأَنْشِطَةِ ص 59</span>
+      </div>
+
+      <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-sm mb-6">
+        <h3 class="font-black text-blue-900 mb-3 text-base">لَاحِظِ الصُّوَرَ وَاكْتُبْ قِصَّةً عَنْ جُرْثُومٍ تَسَلَّلَ إِلَى الْجِسْمِ وَمُقَاوَمَةِ كُرَيَّاتِ الدَّمِ وَالْمُضَادَّاتِ الْجِسْمِيَّةِ لَهُ:</h3>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+          <div class="p-2 rounded-xl border border-slate-200 bg-slate-50 text-center">
+            <img src="14.jpeg" alt="تناول الطعام" class="w-full h-32 object-contain rounded-lg bg-white mb-1">
+            <span class="text-xs font-bold text-slate-700">1. تَنَاوُلُ الطَّعَامِ</span>
+          </div>
+          <div class="p-2 rounded-xl border border-slate-200 bg-slate-50 text-center">
+            <img src="17.jpeg" alt="تسلل الجرثوم إلى الدم" class="w-full h-32 object-contain rounded-lg bg-white mb-1">
+            <span class="text-xs font-bold text-slate-700">2. تَسَلُّلُ الْجُرْثُومِ إِلَى الدَّمِ</span>
+          </div>
+          <div class="p-2 rounded-xl border border-slate-200 bg-slate-50 text-center">
+            <img src="16.jpeg" alt="ارتفاع الحرارة" class="w-full h-32 object-contain rounded-lg bg-white mb-1">
+            <span class="text-xs font-bold text-slate-700">3. ارْتِفَاعُ الْحَرَارَةِ</span>
+          </div>
+          <div class="p-2 rounded-xl border border-slate-200 bg-slate-50 text-center">
+            <img src="19.jpeg" alt="تناول الدواء" class="w-full h-32 object-contain rounded-lg bg-white mb-1">
+            <span class="text-xs font-bold text-slate-700">4. تَنَاوُلُ الدَّوَاءِ</span>
+          </div>
+          <div class="p-2 rounded-xl border border-slate-200 bg-slate-50 text-center">
+            <img src="15.jpeg" alt="مقاومة المضادات الجسمية" class="w-full h-32 object-contain rounded-lg bg-white mb-1">
+            <span class="text-xs font-bold text-slate-700">5. مُقَاوَمَةُ الْمُضَادَّاتِ الْجِسْمِيَّةِ</span>
+          </div>
+          <div class="p-2 rounded-xl border border-slate-200 bg-slate-50 text-center">
+            <img src="18.jpeg" alt="عودة كريات الدم سليمة" class="w-full h-32 object-contain rounded-lg bg-white mb-1">
+            <span class="text-xs font-bold text-slate-700">6. الشِّفَاءُ وَعَوْدَةُ الصِّحَّةِ</span>
+          </div>
+        </div>
+
+        <p class="font-bold text-slate-800 text-sm mb-3">امْلَأِ الْجَدْوَلَ قَبْلَ أَنْ تَشْرَعَ فِي كِتَابَةِ الْفِقْرَةِ:</p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-slate-200 text-right">
+            <tbody>
+              <tr class="q-block" data-qid="s7_st1">
+                <th class="border border-slate-200 p-3 bg-blue-50 text-blue-900 font-black w-1/3 text-xs sm:text-sm">جُمْلَةُ الْبِدَايَةِ</th>
+                <td class="border border-slate-200 p-3">
+                  <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's7', 'ok', 'تَنَاوَلَ الطِّفْلُ طَعَامًا دُونَ أَنْ يَغْسِلَ يَدَيْهِ.')">
+                    <option value="">-- اخْتَرْ جُمْلَةَ الْبِدَايَةِ --</option>
+                    <option value="ok">تَنَاوَلَ الطِّفْلُ طَعَامًا دُونَ أَنْ يَغْسِلَ يَدَيْهِ.</option>
+                    <option value="no">شُفِيَ الطِّفْلُ وَعَادَ إِلَى مَدْرَسَتِهِ نَشِيطًا.</option>
+                  </select>
+                  <div class="feedback-box"></div>
+                </td>
+              </tr>
+
+              <tr class="q-block" data-qid="s7_st2">
+                <th class="border border-slate-200 p-3 bg-blue-50 text-blue-900 font-black text-xs sm:text-sm">الْحَدَثُ الْأَوَّلُ</th>
+                <td class="border border-slate-200 p-3">
+                  <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's7', 'ok', 'تَسَلَّلَ جُرْثُومٌ خَطِيرٌ إِلَى دَاخِلِ جِسْمِهِ وَوَصَلَ إِلَى الدَّمِ.')">
+                    <option value="">-- اخْتَرِ الْحَدَثَ الْأَوَّلَ --</option>
+                    <option value="no">تَنَاوَلَ الدَّوَاءَ الَّذِي وَصَفَهُ الطَّبِيبُ.</option>
+                    <option value="ok">تَسَلَّلَ جُرْثُومٌ خَطِيرٌ إِلَى دَاخِلِ جِسْمِهِ وَوَصَلَ إِلَى الدَّمِ.</option>
+                  </select>
+                  <div class="feedback-box"></div>
+                </td>
+              </tr>
+
+              <tr class="q-block" data-qid="s7_st3">
+                <th class="border border-slate-200 p-3 bg-blue-50 text-blue-900 font-black text-xs sm:text-sm">الْحَدَثُ الثَّانِي</th>
+                <td class="border border-slate-200 p-3">
+                  <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's7', 'ok', 'شَعَرَ الطِّفْلُ بِالتَّعَبِ وَارْتَفَعَتْ حَرَارَتُهُ فَوَضَعَتْ لَهُ أُمُّهُ الْكَمَّادَاتِ.')">
+                    <option value="">-- اخْتَرِ الْحَدَثَ الثَّانِي --</option>
+                    <option value="ok">شَعَرَ الطِّفْلُ بِالتَّعَبِ وَارْتَفَعَتْ حَرَارَتُهُ فَوَضَعَتْ لَهُ أُمُّهُ الْكَمَّادَاتِ.</option>
+                    <option value="no">قَضَتْ كُرَيَّاتُ الدَّمِ عَلَى الْجُرْثُومِ نِهَائِيًّا.</option>
+                  </select>
+                  <div class="feedback-box"></div>
+                </td>
+              </tr>
+
+              <tr class="q-block" data-qid="s7_st4">
+                <th class="border border-slate-200 p-3 bg-blue-50 text-blue-900 font-black text-xs sm:text-sm">الْحَدَثُ الثَّالِثُ</th>
+                <td class="border border-slate-200 p-3">
+                  <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's7', 'ok', 'أَعْطَتْهُ أُمُّهُ الدَّوَاءَ لِيُسَاعِدَ جِسْمَهُ عَلَى مُقَاوَمَةِ الْمَرَضِ.')">
+                    <option value="">-- اخْتَرِ الْحَدَثَ الثَّالِثَ --</option>
+                    <option value="no">تَنَاوَلَ الطِّفْلُ طَعَامًا دُونَ غَسْلِ يَدَيْهِ.</option>
+                    <option value="ok">أَعْطَتْهُ أُمُّهُ الدَّوَاءَ لِيُسَاعِدَ جِسْمَهُ عَلَى مُقَاوَمَةِ الْمَرَضِ.</option>
+                  </select>
+                  <div class="feedback-box"></div>
+                </td>
+              </tr>
+
+              <tr class="q-block" data-qid="s7_st5">
+                <th class="border border-slate-200 p-3 bg-blue-50 text-blue-900 font-black text-xs sm:text-sm">الْحَدَثُ الرَّابِعُ</th>
+                <td class="border border-slate-200 p-3">
+                  <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's7', 'ok', 'هَاجَمَتْ كُرَيَّاتُ الدَّمِ وَالْمُضَادَّاتُ الْجِسْمِيَّةُ الْجُرْثُومَ بِشَجَاعَةٍ.')">
+                    <option value="">-- اخْتَرِ الْحَدَثَ الرَّابِعَ --</option>
+                    <option value="ok">هَاجَمَتْ كُرَيَّاتُ الدَّمِ وَالْمُضَادَّاتُ الْجِسْمِيَّةُ الْجُرْثُومَ بِشَجَاعَةٍ.</option>
+                    <option value="no">لَعِبَ الطِّفْلُ فِي الْحَدِيقَةِ مَعَ أَصْدِقَائِهِ.</option>
+                  </select>
+                  <div class="feedback-box"></div>
+                </td>
+              </tr>
+
+              <tr class="q-block" data-qid="s7_st6">
+                <th class="border border-slate-200 p-3 bg-blue-50 text-blue-900 font-black text-xs sm:text-sm">الْحَدَثُ الْأَخِيرُ</th>
+                <td class="border border-slate-200 p-3">
+                  <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's7', 'ok', 'انْتَصَرَ الْجِسْمُ عَلَى الْجُرْثُومِ وَعَادَتْ كُرَيَّاتُ الدَّمِ سَلِيمَةً وَنَشِيطَةً.')">
+                    <option value="">-- اخْتَرِ الْحَدَثَ الْأَخِيرَ --</option>
+                    <option value="no">دَخَلَ الْجُرْثُومُ إِلَى الدَّمِ.</option>
+                    <option value="ok">انْتَصَرَ الْجِسْمُ عَلَى الْجُرْثُومِ وَعَادَتْ كُرَيَّاتُ الدَّمِ سَلِيمَةً وَنَشِيطَةً.</option>
+                  </select>
+                  <div class="feedback-box"></div>
+                </td>
+              </tr>
+
+              <tr class="q-block" data-qid="s7_st7">
+                <th class="border border-slate-200 p-3 bg-blue-50 text-blue-900 font-black text-xs sm:text-sm">جُمْلَةُ النِّهَايَةِ</th>
+                <td class="border border-slate-200 p-3">
+                  <select class="inline-select w-full text-xs sm:text-sm" onchange="handleInlineSelect(this, 's7', 'ok', 'تَمَاثَلَ الطِّفْلُ لِلشِّفَاءِ وَتَعَلَّمَ أَنَّ النَّظَافَةَ وَاللِّقَاحَ يَحْمِيَانِ الْجِسْمَ.')">
+                    <option value="">-- اخْتَرْ جُمْلَةَ النِّهَايَةِ --</option>
+                    <option value="ok">تَمَاثَلَ الطِّفْلُ لِلشِّفَاءِ وَتَعَلَّمَ أَنَّ النَّظَافَةَ وَاللِّقَاحَ يَحْمِيَانِ الْجِسْمَ.</option>
+                    <option value="no">ارْتَفَعَتْ حَرَارَةُ الطِّفْلِ كَثِيرًا.</option>
+                  </select>
+                  <div class="feedback-box"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm font-bold text-slate-600">
+          إِنْجَازُ الْمَحَطَّةِ: <span id="s7_progress" class="text-blue-700 font-extrabold">0 / 7</span>
+        </div>
+        <button id="btn_finish" disabled onclick="showFinalReport()" class="action-btn text-sm bg-gradient-to-r from-emerald-600 to-teal-700">
+          إِنْهَاءُ الدَّرْسِ وَعَرْضُ النَّتِيجَةِ الْخِتَامِيَّةِ 🏆
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- التقرير الختامي النهائي -->
+    <!-- ========================================================= -->
+    <section id="final-report" class="lesson-card p-6 sm:p-9 text-center hidden">
+      <div class="max-w-md mx-auto space-y-5">
+        <div class="text-6xl animate-bounce" id="report_icon">🎉</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-blue-900">تَقْرِيرُ الْإِنْجَازِ الْبَيْدَاغُوجِيِّ</h2>
+        
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 p-6 rounded-2xl shadow-inner">
+          <p class="text-sm font-bold text-slate-600 mb-1">النِّسْبَةُ الْمِئَوِيَّةُ الْعَامَّةُ:</p>
+          <div class="text-5xl font-black text-blue-700 tracking-tight my-2" id="report_percentage">0%</div>
+          <p class="text-xs text-slate-500 font-semibold" id="report_detail">أَجَبْتَ بِشَكْلٍ صَحِيحٍ عَلَى 0 مِنْ أَصْلِ 74 نَشَاطًا</p>
+        </div>
+
+        <p class="text-base sm:text-lg font-extrabold text-slate-800" id="report_comment">
+          مُمْتَازٌ! أَنْتَ بَطَلٌ نَشِيطٌ تَعْرِفُ أَهَمِّيَّةَ التَّلْقِيحِ وَالْوِقَايَةِ مِنَ الْأَمْرَاضِ!
+        </p>
+
+        <div class="pt-4 flex flex-wrap justify-center gap-3">
+          <button onclick="location.reload()" class="action-btn text-sm">
+            🔄 إِعَادَةُ الدَّرْسِ مِنَ الْبِدَايَةِ
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- زر العودة إلى الفهرس -->
+  <a href="../../../index.html" class="btn-back-home">← العَوْدَةُ إِلَى الْفِهْرِسِ</a>
+
+  <!-- ========================================
+       سكريبت التحقق من الاشتراك (Vercel)
+       ======================================== -->
+  <script>
+    const CHANNEL_ID = "-1003910412986"; // السنة الثالثة
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    async function verifySubscription() {
+      const statusMsg = document.getElementById('sub-status-msg');
+      statusMsg.style.color = "#0288d1";
+      statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+      let userId = null;
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        userId = tg.initDataUnsafe.user.id;
+      }
+
+      if (!userId) {
+        statusMsg.style.color = "#e65100";
+        statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+        return;
+      }
+
+      try {
+        const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.isSubscribed) {
+          statusMsg.style.color = "#2e7d32";
+          statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+          setTimeout(() => {
+            document.getElementById('sub-lock-screen').style.display = 'none';
+          }, 600);
+        } else {
+          statusMsg.style.color = "#c62828";
+          statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+        }
+      } catch (error) {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+      }
+    }
+
+    window.addEventListener('load', () => {
+      verifySubscription();
+    });
+  </script>
+
+  <!-- ==================== المحرك البرمجي التفاعلي ==================== -->
+  <script>
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playTone(freq, type, duration, delay = 0) {
+      if (isMuted) return;
+      try {
+        initAudio();
+        setTimeout(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        }, delay);
+      } catch (e) {
+        console.warn('Audio play restricted:', e);
+      }
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 'triangle', 0.15, 0);
+      playTone(659.25, 'triangle', 0.2, 100);
+      playTone(783.99, 'triangle', 0.35, 200);
+    }
+
+    function playErrorSound() {
+      playTone(330, 'sawtooth', 0.2, 0);
+      playTone(220, 'sawtooth', 0.3, 150);
+    }
+
+    function playTapSound() {
+      playTone(440, 'sine', 0.08, 0);
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('soundIcon').innerText = isMuted ? '🔇' : '🔊';
+      document.getElementById('soundLabel').innerText = isMuted ? 'الصوت مكتوم' : 'الصوت مفعّل';
+    }
+
+    const state = {
+      score: 0,
+      totalQuestions: 74,
+      completedPerStation: {
+        s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, s6: 0, s7: 0
+      },
+      targetsPerStation: {
+        s1: 7,
+        s2: 6,
+        s3: 15,
+        s4: 3,
+        s5: 18,
+        s6: 18,
+        s7: 7
+      }
+    };
+
+    function updateScoreDisplay() {
+      document.getElementById('headerScore').innerText = state.score;
+    }
+
+    function shuffleElementChildren(parent) {
+      const children = Array.from(parent.children);
+      for (let i = children.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        parent.appendChild(children[j]);
+      }
+    }
+
+    function shuffleAllContainers() {
+      document.querySelectorAll('.shuffle-container').forEach(container => {
+        shuffleElementChildren(container);
+      });
+    }
+
+    /* 1. الاختيار من متعدد والصحيح والخطأ */
+    function handleChoiceClick(button, stationKey) {
+      const qBlock = button.closest('.q-block');
+      if (!qBlock || qBlock.classList.contains('locked-element')) return;
+
+      playTapSound();
+      const isCorrect = button.getAttribute('data-correct') === 'true';
+      const allButtons = qBlock.querySelectorAll('.choice-btn');
+      const feedbackBox = qBlock.querySelector('.feedback-box');
+
+      qBlock.classList.add('locked-element');
+      allButtons.forEach(btn => btn.disabled = true);
+
+      if (isCorrect) {
+        button.classList.add('correct');
+        const indicator = button.querySelector('.indicator');
+        if (indicator) indicator.innerText = '✓';
+        playSuccessSound();
+        state.score++;
+        updateScoreDisplay();
+
+        if (feedbackBox) {
+          feedbackBox.className = 'feedback-box show bg-emerald-50 text-emerald-800 border border-emerald-200';
+          feedbackBox.innerText = '✓ إِجَابَةٌ صَحِيحَةٌ! بَارَكَ اللَّهُ فِيكَ.';
+        }
+      } else {
+        button.classList.add('wrong');
+        const indicator = button.querySelector('.indicator');
+        if (indicator) indicator.innerText = '✗';
+        playErrorSound();
+
+        allButtons.forEach(btn => {
+          if (btn.getAttribute('data-correct') === 'true') {
+            btn.classList.add('correct');
+            const ind = btn.querySelector('.indicator');
+            if (ind) ind.innerText = '✓';
+          }
+        });
+
+        if (feedbackBox) {
+          feedbackBox.className = 'feedback-box show bg-rose-50 text-rose-800 border border-rose-200';
+          feedbackBox.innerText = '✗ إِجَابَةٌ خَاطِئَةٌ!';
+        }
+      }
+
+      state.completedPerStation[stationKey]++;
+      updateStationProgress(stationKey);
+    }
+
+    /* 2. القوائم المنسدلة */
+    function handleInlineSelect(selectEl, stationKey, expectedVal, correctDisplayText) {
+      const qBlock = selectEl.closest('.q-block');
+      if (!qBlock || qBlock.classList.contains('locked-element') || selectEl.value === '') return;
+
+      playTapSound();
+      const isCorrect = selectEl.value === expectedVal;
+      const feedbackBox = qBlock.querySelector('.feedback-box');
+
+      qBlock.classList.add('locked-element');
+      selectEl.disabled = true;
+
+      if (isCorrect) {
+        selectEl.classList.add('correct-select');
+        playSuccessSound();
+        state.score++;
+        updateScoreDisplay();
+        if (feedbackBox) {
+          feedbackBox.className = 'feedback-box show bg-emerald-50 text-emerald-800 border border-emerald-200';
+          feedbackBox.innerText = '✓ إِجَابَةٌ صَحِيحَةٌ! أَحْسَنْتَ.';
+        }
+      } else {
+        selectEl.classList.add('wrong-select');
+        playErrorSound();
+        if (feedbackBox) {
+          feedbackBox.className = 'feedback-box show bg-rose-50 text-rose-800 border border-rose-200';
+          feedbackBox.innerText = `✗ الصَّوَابُ: ${correctDisplayText}`;
+        }
+      }
+
+      state.completedPerStation[stationKey]++;
+      updateStationProgress(stationKey);
+    }
+
+    /* 3. نشاط التعبير الشفهي (ترتيب العبارات) */
+    let oralSequence = [];
+
+    function selectOralPhrase(btn) {
+      const block = document.getElementById('s2_oral_block');
+      if (block.classList.contains('locked-element') || btn.disabled) return;
+      playTapSound();
+      btn.disabled = true;
+      oralSequence.push({
+        order: btn.getAttribute('data-order'),
+        text: btn.innerText
+      });
+      renderOralSequence();
+    }
+
+    function renderOralSequence() {
+      const list = document.getElementById('oral_selected_list');
+      if (oralSequence.length === 0) {
+        list.innerHTML = '<span class="text-xs text-slate-400 font-semibold">الْعِبَارَاتُ الْمُرَتَّبَةُ سَتَظْهَرُ هُنَا...</span>';
+        return;
+      }
+      list.innerHTML = oralSequence.map((item, idx) => `
+        <div class="p-2.5 rounded-lg bg-blue-50 text-blue-950 font-bold text-xs sm:text-sm flex items-center gap-2 border border-blue-200">
+          <span class="w-6 h-6 rounded-full bg-blue-600 text-white inline-flex items-center justify-center text-xs shrink-0">${idx + 1}</span>
+          <span>${item.text}</span>
+        </div>
+      `).join('');
+    }
+
+    function resetOralPhrases() {
+      const block = document.getElementById('s2_oral_block');
+      if (block.classList.contains('locked-element')) return;
+      playTapSound();
+      oralSequence = [];
+      document.querySelectorAll('#oral_pool .order-choice-btn').forEach(b => b.disabled = false);
+      renderOralSequence();
+    }
+
+    function verifyOralPhrases() {
+      const block = document.getElementById('s2_oral_block');
+      if (block.classList.contains('locked-element')) return;
+      if (oralSequence.length < 4) {
+        playErrorSound();
+        const fb = document.getElementById('oral_feedback');
+        fb.className = 'feedback-box show bg-amber-50 text-amber-900 border border-amber-200';
+        fb.innerText = '👆 يُرْجَى اخْتِيَارُ جَمِيعِ الْعِبَارَاتِ الْأَرْبَعِ بِالتَّرْتِيبِ أَوَّلًا.';
+        return;
+      }
+
+      block.classList.add('locked-element');
+      document.getElementById('btn_verify_oral').disabled = true;
+      document.getElementById('btn_reset_oral').disabled = true;
+
+      const seqStr = oralSequence.map(x => x.order).join('-');
+      const isCorrect = seqStr === '1-2-3-4';
+      const fb = document.getElementById('oral_feedback');
+
+      if (isCorrect) {
+        playSuccessSound();
+        state.score++;
+        updateScoreDisplay();
+        fb.className = 'feedback-box show bg-emerald-50 text-emerald-800 border border-emerald-200';
+        fb.innerText = '✓ أَحْسَنْتَ! تَرْتِيبٌ مُمْتَازٌ وَسَلِيمٌ لِكَلَامِ الْمُعَلِّمَةِ.';
+      } else {
+        playErrorSound();
+        fb.className = 'feedback-box show bg-rose-50 text-rose-800 border border-rose-200';
+        fb.innerText = '✗ التَّرْتِيبُ الصَّحِيحُ: 1/ لَا تَخَفْ يَا بُنَيَّ... 2/ إِنَّ التَّلْقِيحَ ضَرُورِيٌّ... 3/ فَهُوَ يَقِي جِسْمَكَ... 4/ لِذَلِكَ كُنْ شُجَاعًا...';
+      }
+
+      state.completedPerStation.s2++;
+      updateStationProgress('s2');
+    }
+
+    /* 4. تمرين ملء الفراغات في الصفحة 56 */
+    function verifyWb56Fill() {
+      const block = document.getElementById('s5_fill_block');
+      if (block.classList.contains('locked-element')) return;
+
+      const f1 = document.getElementById('wb56_f1');
+      const f2 = document.getElementById('wb56_f2');
+      const f3 = document.getElementById('wb56_f3');
+      const f4 = document.getElementById('wb56_f4');
+      const fb = document.getElementById('fb_wb56_fill');
+
+      if (!f1.value || !f2.value || !f3.value || !f4.value) {
+        playErrorSound();
+        fb.className = 'feedback-box show bg-amber-50 text-amber-900 border border-amber-200';
+        fb.innerText = '👆 يُرْجَى مَلْءُ جَمِيعِ الْفَرَاغَاتِ الْأَرْبَعَةِ أَوَّلًا.';
+        return;
+      }
+
+      block.classList.add('locked-element');
+      document.getElementById('btn_check_wb56_fill').disabled = true;
+      [f1, f2, f3, f4].forEach(el => el.disabled = true);
+
+      const c1 = f1.value === 'الْحَصْبَةِ';
+      const c2 = f2.value === 'تَتَعَافَى';
+      const c3 = f3.value === 'مُلَقَّحٌ';
+      const c4 = f4.value === 'يَهْزِمَهُ';
+
+      f1.classList.add(c1 ? 'correct-select' : 'wrong-select');
+      f2.classList.add(c2 ? 'correct-select' : 'wrong-select');
+      f3.classList.add(c3 ? 'correct-select' : 'wrong-select');
+      f4.classList.add(c4 ? 'correct-select' : 'wrong-select');
+
+      const allOk = c1 && c2 && c3 && c4;
+      if (allOk) {
+        playSuccessSound();
+        state.score++;
+        updateScoreDisplay();
+        fb.className = 'feedback-box show bg-emerald-50 text-emerald-800 border border-emerald-200';
+        fb.innerText = '✓ مُمْتَازٌ! جَمِيعُ الْكَلِمَاتِ فِي مَكَانِهَا الصَّحِيحِ.';
+      } else {
+        playErrorSound();
+        fb.className = 'feedback-box show bg-rose-50 text-rose-800 border border-rose-200';
+        fb.innerText = '✗ الصَّوَابُ: الْحَصْبَةِ – تَتَعَافَى – مُلَقَّحٌ – يَهْزِمَهُ.';
+      }
+
+      state.completedPerStation.s5++;
+      updateStationProgress('s5');
+    }
+
+    /* 5. لعبة الربط لضمائر الغائب (ص 57) */
+    let selectedPronounEl = null;
+    let pronounMatchedCount = 0;
+
+    function initPronounMatchingGame() {
+      const pronouns = document.querySelectorAll('#pronouns_col .link-item');
+      const sentences = document.querySelectorAll('#sentences_col .link-item');
+      const feedback = document.getElementById('pronoun_match_feedback');
+
+      pronouns.forEach(pEl => {
+        pEl.addEventListener('click', () => {
+          if (pEl.classList.contains('paired-success') || pEl.classList.contains('paired-wrong')) return;
+          playTapSound();
+          pronouns.forEach(p => p.classList.remove('active'));
+          pEl.classList.add('active');
+          selectedPronounEl = pEl;
+        });
+      });
+
+      sentences.forEach(sEl => {
+        sEl.addEventListener('click', () => {
+          if (sEl.classList.contains('paired-success') || sEl.classList.contains('paired-wrong')) return;
+          if (!selectedPronounEl) {
+            feedback.className = 'feedback-box show bg-amber-50 text-amber-900 border border-amber-200';
+            feedback.innerText = '👆 اضْغَطْ عَلَى الضَّمِيرِ أَوَّلًا ثُمَّ اضْغَطْ عَلَى الْجُمْلَةِ الْمُنَاسِبَةِ لَهُ!';
+            playErrorSound();
+            return;
+          }
+
+          const pKey = selectedPronounEl.getAttribute('data-key');
+          const sKey = sEl.getAttribute('data-key');
+
+          selectedPronounEl.classList.remove('active');
+
+          if (pKey === sKey) {
+            playSuccessSound();
+            selectedPronounEl.classList.add('paired-success');
+            sEl.classList.add('paired-success');
+            state.score++;
+            updateScoreDisplay();
+            feedback.className = 'feedback-box show bg-emerald-50 text-emerald-800 border border-emerald-200';
+            feedback.innerText = '✓ رَبْطٌ صَحِيحٌ! أَحْسَنْتَ.';
+          } else {
+            playErrorSound();
+            selectedPronounEl.classList.add('paired-wrong');
+            const correctSentence = document.querySelector(`#sentences_col .link-item[data-key="${pKey}"]`);
+            if (correctSentence) {
+              correctSentence.classList.add('paired-wrong');
+            }
+            feedback.className = 'feedback-box show bg-rose-50 text-rose-800 border border-rose-200';
+            feedback.innerText = '✗ إِجَابَةٌ خَاطِئَةٌ!';
+          }
+
+          selectedPronounEl = null;
+          pronounMatchedCount++;
+          state.completedPerStation.s5++;
+          updateStationProgress('s5');
+
+          if (pronounMatchedCount === 6) {
+            feedback.className = 'feedback-box show bg-blue-50 text-blue-900 border border-blue-200';
+            feedback.innerText = '🎉 تَمَّ إِنْهَاءُ تَمْرِينِ الرَّبْطِ لِضَمَائِرِ الْغَائِبِ!';
+          }
+        });
+      });
+    }
+
+    /* تحديث التقدم وفتح المحطات بالتسلسل */
+    function updateStationProgress(stationKey) {
+      const current = state.completedPerStation[stationKey];
+      const target = state.targetsPerStation[stationKey];
+      const progSpan = document.getElementById(`${stationKey}_progress`);
+      if (progSpan) {
+        progSpan.innerText = `${current} / ${target}`;
+      }
+
+      if (current >= target) {
+        if (stationKey === 's7') {
+          const btn = document.getElementById('btn_finish');
+          if (btn) btn.disabled = false;
+        } else {
+          const btn = document.getElementById(`btn_next_${stationKey}`);
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.add('animate-pulse');
+          }
+        }
+      }
+    }
+
+    function unlockStation(nextStationNum) {
+      playTapSound();
+      const nextStation = document.getElementById(`station${nextStationNum}`);
+      if (nextStation) {
+        nextStation.classList.remove('locked');
+        nextStation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /* التقرير الختامي */
+    function showFinalReport() {
+      playSuccessSound();
+      const reportSection = document.getElementById('final-report');
+      reportSection.classList.remove('hidden');
+      reportSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      const totalC = Math.min(state.score, state.totalQuestions);
+      const totalQ = state.totalQuestions;
+      const pct = totalQ > 0 ? Math.round((totalC / totalQ) * 100) : 0;
+
+      document.getElementById('report_percentage').innerText = `${pct}%`;
+      document.getElementById('report_detail').innerText = `أَنْجَزْتَ ${totalC} إِجَابَةً صَحِيحَةً مِنْ إِجْمَالِي ${totalQ} نَشَاطًا`;
+
+      const commentEl = document.getElementById('report_comment');
+      const iconEl = document.getElementById('report_icon');
+
+      if (pct >= 85) {
+        iconEl.innerText = '🌟';
+        commentEl.innerText = 'مُمْتَازٌ وَبَطَلٌ مُتَفَوِّقٌ! لَقَدْ أَتْقَنْتَ دَرْسَ «مَرَضٌ مُعْدٍ» وَتَعَرَّفْتَ عَلَى فَوَائِدِ التَّلْقِيحِ.';
+      } else if (pct >= 60) {
+        iconEl.innerText = '👏';
+        commentEl.innerText = 'عَمَلٌ جَيِّدٌ جِدًّا! لَدَيْكَ فَهْمٌ طَيِّبٌ لِلدَّرْسِ وَتَسْتَطِيعُ التَّفَوُّقَ أَكْثَرَ بِمُرَاجَعَةٍ خَفِيفَةٍ.';
+      } else {
+        iconEl.innerText = '🩺';
+        commentEl.innerText = 'بِدَايَةٌ طَيِّبَةٌ يَا صَدِيقِي! أَعِدِ الْمُحَاوَلَةَ لِتُحَقِّقَ الْعَلَامَةَ الْكَامِلَةَ.';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      shuffleAllContainers();
+      initPronounMatchingGame();
+    });
+  </script>
+</body>
+</html>
