@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدرس 32: الأعداد من 0 إلى 9999 (جزء 3) - السنة الثالثة ابتدائي</title>
+    <!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap');
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #dbeafe;
+            --secondary: #0f766e;
+            --secondary-light: #ccfbf1;
+            --accent: #d97706;
+            --accent-light: #fef3c7;
+            --purple: #6d28d9;
+            --purple-light: #ede9fe;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 22px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.2);
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .badge-level {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            margin: 5px 0 0;
+            font-size: 1.75rem;
+            font-weight: 900;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e2e8f0;
+            transition: opacity 0.3s ease;
+        }
+
+        .section-card.locked {
+            opacity: 0.55;
+            pointer-events: none;
+            position: relative;
+        }
+
+        .section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 20px;
+            border-radius: 12px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .title-discover { background: #fef3c7; color: #b45309; border-right: 5px solid #d97706; }
+        .title-achieve { background: #dbeafe; color: #1d4ed8; border-right: 5px solid #2563eb; }
+        .title-learn { background: #dcfce7; color: #15803d; border-right: 5px solid #16a34a; }
+        .title-practice { background: #ede9fe; color: #6d28d9; border-right: 5px solid #7c3aed; }
+        .title-search { background: #fce7f3; color: #be185d; border-right: 5px solid #db2777; }
+
+        .question-block {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: all 0.25s;
+        }
+
+        .question-block.locked-q {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        /* LTR Math & Numbers Isolation */
+        .ltr-math {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-weight: 800;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .data-table th {
+            background: #eff6ff;
+            color: #1e3a8a;
+            font-weight: 800;
+            padding: 12px 8px;
+            border: 1px solid #bfdbfe;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        .data-table td {
+            padding: 12px 8px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        /* Multiple Choice Buttons */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .opt-btn {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .opt-btn:disabled {
+            cursor: default;
+        }
+
+        .opt-btn.correct {
+            background: var(--success-bg) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .opt-btn.wrong {
+            background: var(--danger-bg) !important;
+            border-color: var(--danger) !important;
+            color: var(--danger) !important;
+        }
+
+        /* Ordering / Click-to-Sequence */
+        .order-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 12px 0;
+            direction: ltr;
+        }
+
+        .chip-btn {
+            background: #ffffff;
+            border: 2px solid #3b82f6;
+            color: #1e3a8a;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .chip-btn:hover:not(:disabled) {
+            background: #dbeafe;
+        }
+
+        .chip-btn.used {
+            opacity: 0.35;
+            pointer-events: none;
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        .order-slots {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ffffff;
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px dashed #94a3b8;
+            margin-top: 10px;
+            direction: ltr;
+        }
+
+        .slot-box {
+            min-width: 85px;
+            height: 44px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: 800;
+            background: #f8fafc;
+            padding: 0 10px;
+            cursor: pointer;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .slot-box.filled {
+            background: #eff6ff;
+            border-color: #2563eb;
+            color: #1e3a8a;
+        }
+
+        .slot-box.fixed {
+            background: #e2e8f0;
+            border-color: #64748b;
+            color: #0f172a;
+            cursor: default;
+        }
+
+        .slot-box.correct {
+            background: var(--success-bg) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .slot-box.wrong {
+            background: var(--danger-bg) !important;
+            border-color: var(--danger) !important;
+            color: var(--danger) !important;
+        }
+
+        .sign-sep {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #475569;
+            padding: 0 2px;
+        }
+
+        /* Comparison Rows (LTR Strict) */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            direction: ltr;
+        }
+
+        .compare-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            direction: ltr;
+        }
+
+        .num-box {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #0f172a;
+            min-width: 70px;
+            text-align: center;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .sign-choices {
+            display: flex;
+            gap: 8px;
+            direction: ltr;
+        }
+
+        .sign-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: 2px solid #94a3b8;
+            background: #f8fafc;
+            font-size: 1.35rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .sign-btn:hover:not(:disabled) {
+            background: #dbeafe;
+            border-color: #2563eb;
+        }
+
+        .sign-btn.correct {
+            background: var(--success-bg) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .sign-btn.wrong {
+            background: var(--danger-bg) !important;
+            border-color: var(--danger) !important;
+            color: var(--danger) !important;
+        }
+
+        /* Action Buttons */
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 9px 20px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-check {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-check:hover:not(:disabled) {
+            background: #15803d;
+        }
+
+        .btn-clear {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-clear:hover:not(:disabled) {
+            background: #cbd5e1;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        /* Feedback Message */
+        .feedback-msg {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .feedback-msg.ok {
+            display: block;
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid #86efac;
+        }
+
+        .feedback-msg.err {
+            display: block;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+
+        /* Stage Counter */
+        .stage-counter {
+            margin-top: 14px;
+            padding: 10px 16px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #cbd5e1;
+        }
+
+        .c-ok { color: var(--success); }
+        .c-err { color: var(--danger); }
+
+        /* Learn Box */
+        .learn-box {
+            background: linear-gradient(to left, #f0fdf4, #dcfce7);
+            border: 2px solid #86efac;
+            border-radius: 14px;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #14532d;
+            line-height: 1.9;
+        }
+
+        /* Podium for Search Exercise */
+        .podium-wrap {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px auto 10px;
+            max-width: 600px;
+        }
+
+        .podium-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .podium-select {
+            width: 100%;
+            padding: 10px 6px;
+            border-radius: 10px;
+            border: 2px solid #2563eb;
+            font-size: 1rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 8px;
+            background: white;
+            color: #0f172a;
+        }
+
+        .podium-select.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .podium-select.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .podium-block {
+            width: 100%;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+
+        .rank-1 { height: 110px; background: linear-gradient(180deg, #f59e0b, #d97706); }
+        .rank-2 { height: 80px; background: linear-gradient(180deg, #94a3b8, #64748b); }
+        .rank-3 { height: 60px; background: linear-gradient(180deg, #d97706, #92400e); }
+
+        .teams-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .team-badge {
+            background: #fff1f2;
+            border: 2px solid #fda4af;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .team-score {
+            display: block;
+            font-size: 1.25rem;
+            color: #be123c;
+            margin-top: 4px;
+        }
+
+        /* Final Evaluation Card */
+        .final-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border: 3px solid #2563eb;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+            margin-top: 30px;
+        }
+
+        .final-card h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+            font-size: 1.6rem;
+            font-weight: 900;
+        }
+
+        .circle-wrap {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 18px auto;
+        }
+
+        .circle-wrap svg {
+            width: 160px;
+            height: 160px;
+            transform: rotate(-90deg);
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: #e2e8f0;
+            stroke-width: 14;
+        }
+
+        .circle-progress {
+            fill: none;
+            stroke: #16a34a;
+            stroke-width: 14;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 0.6s ease, stroke 0.4s ease;
+        }
+
+        .circle-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: #0f172a;
+            direction: ltr;
+        }
+
+        .stats-summary {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .stat-pill {
+            padding: 8px 18px;
+            border-radius: 50px;
+            background: #f1f5f9;
+        }
+
+        .btn-restart {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-restart:hover {
+            background: #1d4ed8;
+        }
+
+        /* ========================================
+           نافذة قفل الاشتراك الإجباري (أُضيفت)
+           ======================================== */
+        #sub-lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            text-align: center;
+        }
+        .lock-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+            border: 2px solid #e1f5fe;
+            max-width: 380px;
+            width: 100%;
+        }
+        .lock-icon { font-size: 50px; margin-bottom: 12px; }
+        .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+        .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+        .btn-channel {
+            display: block;
+            width: 100%;
+            background: #0288d1;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+        }
+        .btn-check-sub {
+            width: 100%;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            padding: 13px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .sub-status-msg {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            min-height: 24px;
+        }
+
+        /* زر العودة إلى الفهرس (أُضيف) */
+        .btn-back-home {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 20px auto 10px auto;
+            background: #0d47a1;
+            color: #ffffff;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            .data-table th, .data-table td { font-size: 0.95rem; padding: 8px 4px; }
+            .slot-box { min-width: 72px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري (أُضيفت)
+     ======================================== -->
+<div id="sub-lock-screen">
+    <div class="lock-box">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+        <div class="lock-desc">
+            لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+        </div>
+        <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+            📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+        </a>
+        <button class="btn-check-sub" onclick="verifySubscription()">
+            ✅ تَأْكِيدُ الاِشْتِرَاكِ
+        </button>
+        <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <div class="badge-level">الرِّيَاضِيَّاتُ – السَّنَةُ الثَّالِثَةُ ابْتِدَائِيٌّ – الدَّرْسُ 32</div>
+        <h1>الْأَعْدَادُ مِنْ <span class="ltr-math">0</span> إِلَى <span class="ltr-math">9999</span> (جُزْءٌ 3)</h1>
+    </header>
+
+    <!-- 1. أكتشف -->
+    <section class="section-card" id="sec-discover">
+        <div class="section-title title-discover">🔍 أَكْتَشِفُ</div>
+        <p style="font-size: 1.15rem; font-weight: 700;">
+            هَذَا جَدْوَلٌ يُبَيِّنُ كَمِّيَّةَ الْمَاءِ الْمُسْتَهْلَكَةِ خِلَالَ شَهْرٍ مِنْ طَرَفِ بَعْضِ الْعَائِلَاتِ :
+        </p>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>عَائِلَةُ سَلِيمٍ</th>
+                    <th>عَائِلَةُ سُعَادٍ</th>
+                    <th>عَائِلَةُ عَلِيٍّ</th>
+                    <th>عَائِلَةُ آمَالَ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="ltr-math">9 900 L</span></td>
+                    <td><span class="ltr-math">6 040 L</span></td>
+                    <td><span class="ltr-math">7 960 L</span></td>
+                    <td><span class="ltr-math">8 650 L</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- السؤال 1 -->
+        <div class="question-block" id="q-disc-1">
+            <div class="question-text">1. اقْرَإِ الْأَعْدَادَ جَيْدًا وَعَيِّنِ الْعَائِلَةَ الَّتِي اسْتَهْلَكَتْ أَقَلَّ كَمِّيَةٍ :</div>
+            <div class="options-grid" id="opts-disc-1"></div>
+            <div class="feedback-msg" id="fb-disc-1"></div>
+        </div>
+
+        <!-- السؤال 2 -->
+        <div class="question-block locked-q" id="q-disc-2">
+            <div class="question-text">2. رَتِّبِ الْكَمِّيَاتِ الْمُسْتَهْلَكَةَ مِنَ الْأَصْغَرِ إِلَى الْأَكْبَرِ (مِنَ الْيَسَارِ إِلَى الْيَمِينِ) :</div>
+            <div class="order-pool" id="pool-disc-2"></div>
+            <div class="order-slots" id="slots-disc-2">
+                <div class="slot-box" data-idx="0" onclick="clearSlot('disc2', 0)"></div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="1" onclick="clearSlot('disc2', 1)"></div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="2" onclick="clearSlot('disc2', 2)"></div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="3" onclick="clearSlot('disc2', 3)"></div>
+            </div>
+            <div class="btn-row">
+                <button class="action-btn btn-check" id="chk-disc-2" onclick="checkOrderDisc2()">تَحَقَّقْ</button>
+                <button class="action-btn btn-clear" id="clr-disc-2" onclick="resetOrder('disc2')">مَسْحٌ</button>
+            </div>
+            <div class="feedback-msg" id="fb-disc-2"></div>
+        </div>
+
+        <!-- السؤال 3 -->
+        <div class="question-block locked-q" id="q-disc-3">
+            <div class="question-text">3. تَسْتَهْلِكُ عَائِلَةُ رَشِيدٍ <span class="ltr-math">8 630</span> لِتْرًا. أَدْرِجْهَا فِي التَّرْتِيبِ السَّابِقِ :</div>
+            <div class="options-grid" id="opts-disc-3"></div>
+            <div class="feedback-msg" id="fb-disc-3"></div>
+        </div>
+
+        <div class="stage-counter" id="cnt-discover">
+            <span>حَصِيلَةُ مَرْحَلَةِ أَكْتَشِفُ :</span>
+            <span><span class="c-ok">✓ الصَّوَابُ: <b id="ok-discover">0</b></span> | <span class="c-err">✗ الْخَطَأُ: <b id="err-discover">0</b></span></span>
+        </div>
+    </section>
+
+    <!-- 2. أنجز -->
+    <section class="section-card locked" id="sec-achieve">
+        <div class="section-title title-achieve">✍️ أُنْجِزُ</div>
+
+        <!-- التمرين 1 -->
+        <div class="question-block" id="q-ach-1">
+            <div class="question-text">1. قَارِنْ بَيْنَ كُلِّ عَدَدَيْنِ مُسْتَعْمِلًا أَحَدَ الرَّمْزَيْنِ (<span class="ltr-math">&lt;</span> ، <span class="ltr-math">&gt;</span>) :</div>
+            <div class="compare-grid" id="comp-ach-1"></div>
+            <div class="feedback-msg" id="fb-ach-1"></div>
+        </div>
+
+        <!-- التمرين 2 -->
+        <div class="question-block locked-q" id="q-ach-2">
+            <div class="question-text">2. تُمَثِّلُ هَذِهِ الْمَسَافَاتُ بُعْدَ كُلِّ وَاحِدَةٍ مِنْ هَذِهِ الْمُدُنِ عَنِ الْجَزَائِرِ الْعَاصِمَةِ :</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>تِنْدُوف</th>
+                        <th>إِيلِيزِي</th>
+                        <th>تِلِمْسَان</th>
+                        <th>قَسَنْطِينَة</th>
+                        <th>تَمَنْرَاسَتْ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="ltr-math">1 769 km</span></td>
+                        <td><span class="ltr-math">1 757 km</span></td>
+                        <td><span class="ltr-math">517 km</span></td>
+                        <td><span class="ltr-math">392 km</span></td>
+                        <td><span class="ltr-math">1 925 km</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="question-text" style="margin-top:10px;">رَتِّبْ هَذِهِ الْمَسَافَاتِ تَنَازُلِيًّا (مِنَ الْأَكْبَرِ إِلَى الْأَصْغَرِ، مِنَ الْيَسَارِ إِلَى الْيَمِينِ) :</div>
+            <div class="order-pool" id="pool-ach-2"></div>
+            <div class="order-slots" id="slots-ach-2">
+                <div class="slot-box" data-idx="0" onclick="clearSlot('ach2', 0)"></div>
+                <span class="sign-sep">&gt;</span>
+                <div class="slot-box" data-idx="1" onclick="clearSlot('ach2', 1)"></div>
+                <span class="sign-sep">&gt;</span>
+                <div class="slot-box" data-idx="2" onclick="clearSlot('ach2', 2)"></div>
+                <span class="sign-sep">&gt;</span>
+                <div class="slot-box" data-idx="3" onclick="clearSlot('ach2', 3)"></div>
+                <span class="sign-sep">&gt;</span>
+                <div class="slot-box" data-idx="4" onclick="clearSlot('ach2', 4)"></div>
+            </div>
+            <div class="btn-row">
+                <button class="action-btn btn-check" id="chk-ach-2" onclick="checkOrderAch2()">تَحَقَّقْ</button>
+                <button class="action-btn btn-clear" id="clr-ach-2" onclick="resetOrder('ach2')">مَسْحٌ</button>
+            </div>
+            <div class="feedback-msg" id="fb-ach-2"></div>
+        </div>
+
+        <div class="stage-counter" id="cnt-achieve">
+            <span>حَصِيلَةُ مَرْحَلَةِ أُنْجِزُ :</span>
+            <span><span class="c-ok">✓ الصَّوَابُ: <b id="ok-achieve">0</b></span> | <span class="c-err">✗ الْخَطَأُ: <b id="err-achieve">0</b></span></span>
+        </div>
+    </section>
+
+    <!-- 3. تعلمت -->
+    <section class="section-card locked" id="sec-learn">
+        <div class="section-title title-learn">💡 تَعَلَّمْتُ</div>
+        <div class="learn-box">
+            لِمُقَارَنَةِ أَوْ تَرْتِيبِ أَعْدَادٍ مُكَوَّنَةٍ مِنْ أَرْبَعَةِ أَرْقَامٍ ، نُقَارِنُ أَوَّلًا مَرْتَبَةَ الْآلَافِ، فَإِذَا تَسَاوَتْ، نُقَارِنُ بَيْنَ الْمَرَاتِبِ الَّتِي قَبْلَهَا بِالتَّدَرُّجِ ( الْمِئَاتِ ، الْعَشَرَاتِ ، الْوَحَدَاتِ ) .
+        </div>
+    </section>
+
+    <!-- 4. أتمرن -->
+    <section class="section-card locked" id="sec-practice">
+        <div class="section-title title-practice">📝 أَتَمَرَّنُ</div>
+
+        <!-- التمرين 1 -->
+        <div class="question-block" id="q-prac-1">
+            <div class="question-text">1. قَارِنْ بَيْنَ كُلِّ عَدَدَيْنِ بِاسْتِعْمَالِ الرَّمْزِ الْمُنَاسِبِ (<span class="ltr-math">&lt;</span> ، <span class="ltr-math">&gt;</span>) :</div>
+            <div class="compare-grid" id="comp-prac-1"></div>
+            <div class="feedback-msg" id="fb-prac-1"></div>
+        </div>
+
+        <!-- التمرين 2 -->
+        <div class="question-block locked-q" id="q-prac-2">
+            <div class="question-text">2. رَتِّبِ الْأَعْدَادَ الْآتِيَةَ تَنَازُلِيًّا (مِنَ الْيَسَارِ إِلَى الْيَمِينِ) :</div>
+            <div class="order-pool" id="pool-prac-2"></div>
+            <div class="order-slots" id="slots-prac-2">
+                <div class="slot-box" data-idx="0" onclick="clearSlot('prac2', 0)"></div>
+                <span class="sign-sep">&gt;</span>
+                <div class="slot-box" data-idx="1" onclick="clearSlot('prac2', 1)"></div>
+                <span class="sign-sep">&gt;</span>
+                <div class="slot-box" data-idx="2" onclick="clearSlot('prac2', 2)"></div>
+                <span class="sign-sep">&gt;</span>
+                <div class="slot-box" data-idx="3" onclick="clearSlot('prac2', 3)"></div>
+                <span class="sign-sep">&gt;</span>
+                <div class="slot-box" data-idx="4" onclick="clearSlot('prac2', 4)"></div>
+                <span class="sign-sep">&gt;</span>
+                <div class="slot-box" data-idx="5" onclick="clearSlot('prac2', 5)"></div>
+            </div>
+            <div class="btn-row">
+                <button class="action-btn btn-check" id="chk-prac-2" onclick="checkOrderPrac2()">تَحَقَّقْ</button>
+                <button class="action-btn btn-clear" id="clr-prac-2" onclick="resetOrder('prac2')">مَسْحٌ</button>
+            </div>
+            <div class="feedback-msg" id="fb-prac-2"></div>
+        </div>
+
+        <!-- التمرين 3 -->
+        <div class="question-block locked-q" id="q-prac-3">
+            <div class="question-text">3. أَدْرِجِ الْأَعْدَادَ الْآتِيَةَ فِي الْمَكَانِ الْمُنَاسِبِ مِنْ سِلْسِلَةِ التَّرْتِيبِ التَّصَاعُدِيِّ :</div>
+            <div class="order-pool" id="pool-prac-3"></div>
+            <div class="order-slots" id="slots-prac-3">
+                <div class="slot-box fixed">1999</div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="0" onclick="clearSlot('prac3', 0)"></div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="1" onclick="clearSlot('prac3', 1)"></div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="2" onclick="clearSlot('prac3', 2)"></div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="3" onclick="clearSlot('prac3', 3)"></div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="4" onclick="clearSlot('prac3', 4)"></div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="5" onclick="clearSlot('prac3', 5)"></div>
+                <span class="sign-sep">&lt;</span>
+                <div class="slot-box" data-idx="6" onclick="clearSlot('prac3', 6)"></div>
+            </div>
+            <div class="btn-row">
+                <button class="action-btn btn-check" id="chk-prac-3" onclick="checkOrderPrac3()">تَحَقَّقْ</button>
+                <button class="action-btn btn-clear" id="clr-prac-3" onclick="resetOrder('prac3')">مَسْحٌ</button>
+            </div>
+            <div class="feedback-msg" id="fb-prac-3"></div>
+        </div>
+
+        <div class="stage-counter" id="cnt-practice">
+            <span>حَصِيلَةُ مَرْحَلَةِ أَتَمَرَّنُ :</span>
+            <span><span class="c-ok">✓ الصَّوَابُ: <b id="ok-practice">0</b></span> | <span class="c-err">✗ الْخَطَأُ: <b id="err-practice">0</b></span></span>
+        </div>
+    </section>
+
+    <!-- 5. أبحث -->
+    <section class="section-card locked" id="sec-search">
+        <div class="section-title title-search">🏆 أَبْحَثُ</div>
+        <div class="question-block" id="q-search-1">
+            <div class="question-text">
+                إِلَيْكَ مَجْمُوعَ النِّقَاطِ الَّتِي تَحَصَّلَ عَلَيْهَا كُلُّ فَرِيقٍ فِي مُسَابَقَةٍ لِلْأَلْعَابِ الْإِلِكْتُرُونِيَّةِ :
+            </div>
+            <div class="teams-cards">
+                <div class="team-badge">فَرِيقُ لَيْلَى <span class="team-score ltr-math">3 540</span></div>
+                <div class="team-badge">فَرِيقُ سَمِيرٍ <span class="team-score ltr-math">4 022</span></div>
+                <div class="team-badge">فَرِيقُ يُوسُفَ <span class="team-score ltr-math">2 915</span></div>
+                <div class="team-badge">فَرِيقُ عَفَافَ <span class="team-score ltr-math">3 400</span></div>
+                <div class="team-badge">فَرِيقُ مَارِيَةَ <span class="team-score ltr-math">2 978</span></div>
+                <div class="team-badge">فَرِيقُ كَهِينَةَ <span class="team-score ltr-math">4 266</span></div>
+            </div>
+            <div class="question-text" style="margin-top: 14px;">
+                مَا هِيَ الْفِرَقُ الثَّلَاثَةُ الْفَائِزَةُ؟ رَتِّبْهَا عَلَى مِنَصَّةِ التَّتْوِيجِ :
+            </div>
+
+            <div class="podium-wrap">
+                <!-- المرتبة 2 -->
+                <div class="podium-step">
+                    <select class="podium-select" id="pod-2"></select>
+                    <div class="podium-block rank-2">2</div>
+                </div>
+                <!-- المرتبة 1 -->
+                <div class="podium-step">
+                    <select class="podium-select" id="pod-1"></select>
+                    <div class="podium-block rank-1">1</div>
+                </div>
+                <!-- المرتبة 3 -->
+                <div class="podium-step">
+                    <select class="podium-select" id="pod-3"></select>
+                    <div class="podium-block rank-3">3</div>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="action-btn btn-check" id="chk-search-1" onclick="checkSearch()">تَحَقَّقْ</button>
+            </div>
+            <div class="feedback-msg" id="fb-search-1"></div>
+        </div>
+
+        <div class="stage-counter" id="cnt-search">
+            <span>حَصِيلَةُ مَرْحَلَةِ أَبْحَثُ :</span>
+            <span><span class="c-ok">✓ الصَّوَابُ: <b id="ok-search">0</b></span> | <span class="c-err">✗ الْخَطَأُ: <b id="err-search">0</b></span></span>
+        </div>
+    </section>
+
+    <!-- التقييم النهائي -->
+    <div class="final-card" id="final-eval">
+        <h2>📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+        <div class="circle-wrap">
+            <svg viewBox="0 0 160 160">
+                <circle class="circle-bg" cx="80" cy="80" r="70"></circle>
+                <circle class="circle-progress" id="progress-ring" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <div class="circle-text" id="final-percent">0%</div>
+        </div>
+        <div class="stats-summary">
+            <div class="stat-pill c-ok">✓ الْإِجَابَاتُ الصَّحِيحَةُ: <span id="total-ok">0</span></div>
+            <div class="stat-pill c-err">✗ الْإِجَابَاتُ الْخَاطِئَةُ: <span id="total-err">0</span></div>
+        </div>
+        <p id="final-msg" style="font-weight: 700; color: #475569; margin: 8px 0 14px;">أَجِبْ عَنِ التَّمَارِينِ بِالتَّرْتِيبِ لِتَظْهَرَ نَتِيجَتُكَ النِّهَائِيَّةُ.</p>
+        <button class="btn-restart" onclick="restartLesson()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+    </div>
+
+    <!-- ========================================
+         زر العودة إلى الفهرس (أُضيف)
+         ======================================== -->
+    <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+</div>
+
+<!-- ========================================
+     سكريبت الحماية (أُضيف)
+     ======================================== -->
+<script>
+    // إعدادات القناة - السنة الثالثة
+    const CHANNEL_ID = "-1003910412986";
+
+    // تهيئة Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+        tg.ready();
+        tg.expand();
+    }
+
+    async function verifySubscription() {
+        const statusMsg = document.getElementById('sub-status-msg');
+        statusMsg.style.color = "#0288d1";
+        statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+        let userId = null;
+        if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            userId = tg.initDataUnsafe.user.id;
+        }
+
+        if (!userId) {
+            statusMsg.style.color = "#e65100";
+            statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+            return;
+        }
+
+        try {
+            const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.isSubscribed) {
+                statusMsg.style.color = "#2e7d32";
+                statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+                setTimeout(() => {
+                    document.getElementById('sub-lock-screen').style.display = 'none';
+                }, 600);
+            } else {
+                statusMsg.style.color = "#c62828";
+                statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+            }
+        } catch (error) {
+            statusMsg.style.color = "#c62828";
+            statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+        }
+    }
+
+    window.addEventListener('load', () => {
+        verifySubscription();
+    });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي
+     ======================================== -->
+<script>
+    // إحصائيات التقييم
+    const TOTAL_ITEMS = 16; // إجمالي بنود التقييم في الدرس
+    const scores = {
+        discover: { ok: 0, err: 0 },
+        achieve: { ok: 0, err: 0 },
+        practice: { ok: 0, err: 0 },
+        search: { ok: 0, err: 0 }
+    };
+
+    function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function recordScore(stage, isCorrect) {
+        if (isCorrect) scores[stage].ok++;
+        else scores[stage].err++;
+
+        document.getElementById(`ok-${stage}`).textContent = scores[stage].ok;
+        document.getElementById(`err-${stage}`).textContent = scores[stage].err;
+        updateFinalEvaluation();
+    }
+
+    function updateFinalEvaluation() {
+        const totalOk = scores.discover.ok + scores.achieve.ok + scores.practice.ok + scores.search.ok;
+        const totalErr = scores.discover.err + scores.achieve.err + scores.practice.err + scores.search.err;
+
+        document.getElementById('total-ok').textContent = totalOk;
+        document.getElementById('total-err').textContent = totalErr;
+
+        let percent = Math.round((totalOk / TOTAL_ITEMS) * 100);
+        if (percent > 100) percent = 100;
+        if (percent < 0) percent = 0;
+
+        document.getElementById('final-percent').textContent = `${percent}%`;
+
+        const ring = document.getElementById('progress-ring');
+        const circumference = 440;
+        const offset = circumference - (percent / 100) * circumference;
+        ring.style.strokeDashoffset = offset;
+
+        if (percent >= 80) ring.style.stroke = '#16a34a';
+        else if (percent >= 50) ring.style.stroke = '#d97706';
+        else ring.style.stroke = '#dc2626';
+
+        const answered = totalOk + totalErr;
+        const msg = document.getElementById('final-msg');
+        if (answered === TOTAL_ITEMS) {
+            if (percent === 100) msg.textContent = "مُمْتَازٌ جِدًّا! لَقَدْ أَجَبْتَ عَنْ جَمِيعِ الْأَسْئِلَةِ بِصُورَةٍ صَحِيحَةٍ 100% 🌟";
+            else if (percent >= 75) msg.textContent = "أَحْسَنْتَ! نَتِيجَةٌ رَائِعَةٌ، رَاجِعْ أَخْطَاءَكَ أَعْلَاهُ لِتَتَفَوَّقَ أَكْثَرَ 👏";
+            else msg.textContent = "مُحَاوَلَةٌ جَيِّدَةٌ، رَاجِعْ قَاعِدَةَ (تَعَلَّمْتُ) وَأَعِدِ الْمُحَاوَلَةَ 💪";
+        }
+    }
+
+    function unlockElement(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.classList.remove('locked', 'locked-q');
+        }
+    }
+
+    /* ================= 1. أكتشف ================= */
+    function initDiscover() {
+        // س1: تعيين العائلة الأقل استهلاكا
+        const opts1 = shuffle([
+            { text: "عَائِلَةُ سُعَادٍ", correct: true },
+            { text: "عَائِلَةُ سَلِيمٍ", correct: false },
+            { text: "عَائِلَةُ عَلِيٍّ", correct: false },
+            { text: "عَائِلَةُ آمَالَ", correct: false }
+        ]);
+        const grid1 = document.getElementById('opts-disc-1');
+        grid1.innerHTML = '';
+        opts1.forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.textContent = item.text;
+            btn.onclick = () => {
+                Array.from(grid1.children).forEach(b => {
+                    b.disabled = true;
+                    if (b.textContent === "عَائِلَةُ سُعَادٍ") b.classList.add('correct');
+                });
+                const fb = document.getElementById('fb-disc-1');
+                if (item.correct) {
+                    btn.classList.add('correct');
+                    fb.className = 'feedback-msg ok';
+                    fb.innerHTML = '✓ إِجَابَةٌ صَحِيحَةٌ! عَائِلَةُ سُعَادٍ اسْتَهْلَكَتْ أَقَلَّ كَمِّيَةٍ (<span class="ltr-math">6 040 L</span>).';
+                    recordScore('discover', true);
+                } else {
+                    btn.classList.add('wrong');
+                    fb.className = 'feedback-msg err';
+                    fb.innerHTML = '✗ إِجَابَةٌ خَاطِئَةٌ. الصَّوَابُ هُوَ: <b>عَائِلَةُ سُعَادٍ</b> (<span class="ltr-math">6 040 L</span>).';
+                    recordScore('discover', false);
+                }
+                unlockElement('q-disc-2');
+            };
+            grid1.appendChild(btn);
+        });
+
+        // س2: ترتيب الكميات من الأصغر إلى الأكبر
+        initOrderPool('disc2', ['9 900', '6 040', '7 960', '8 650']);
+
+        // س3: إدراج 8630 في الترتيب
+        const opts3 = shuffle([
+            { html: '<span class="ltr-math">6 040 &lt; 7 960 &lt; <b>8 630</b> &lt; 8 650 &lt; 9 900</span>', correct: true },
+            { html: '<span class="ltr-math">6 040 &lt; 7 960 &lt; 8 650 &lt; <b>8 630</b> &lt; 9 900</span>', correct: false },
+            { html: '<span class="ltr-math">6 040 &lt; <b>8 630</b> &lt; 7 960 &lt; 8 650 &lt; 9 900</span>', correct: false },
+            { html: '<span class="ltr-math"><b>8 630</b> &lt; 6 040 &lt; 7 960 &lt; 8 650 &lt; 9 900</span>', correct: false }
+        ]);
+        const grid3 = document.getElementById('opts-disc-3');
+        grid3.innerHTML = '';
+        opts3.forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerHTML = item.html;
+            btn.onclick = () => {
+                Array.from(grid3.children).forEach((b, idx) => {
+                    b.disabled = true;
+                    if (opts3[idx].correct) b.classList.add('correct');
+                });
+                const fb = document.getElementById('fb-disc-3');
+                if (item.correct) {
+                    btn.classList.add('correct');
+                    fb.className = 'feedback-msg ok';
+                    fb.innerHTML = '✓ أَحْسَنْتَ! <span class="ltr-math">8 630</span> أَكْبَرُ مِنْ <span class="ltr-math">7 960</span> وَأَصْغَرُ مِنْ <span class="ltr-math">8 650</span>.';
+                    recordScore('discover', true);
+                } else {
+                    btn.classList.add('wrong');
+                    fb.className = 'feedback-msg err';
+                    fb.innerHTML = '✗ إِجَابَةٌ خَاطِئَةٌ. التَّرْتِيبُ الصَّحِيحُ هُوَ: <span class="ltr-math">6 040 &lt; 7 960 &lt; 8 630 &lt; 8 650 &lt; 9 900</span>.';
+                    recordScore('discover', false);
+                }
+                unlockElement('sec-achieve');
+            };
+            grid3.appendChild(btn);
+        });
+    }
+
+    function checkOrderDisc2() {
+        const expected = ['6 040', '7 960', '8 650', '9 900'];
+        validateOrder('disc2', expected, 'discover', 'q-disc-3');
+    }
+
+    /* ================= 2. أنجز ================= */
+    const ach1Data = [
+        { left: '3 999', right: '4 001', ans: '<' },
+        { left: '5 990', right: '5 900', ans: '>' },
+        { left: '1 100', right: '1 001', ans: '>' }
+    ];
+    let ach1DoneCount = 0;
+
+    function initAchieve() {
+        const container = document.getElementById('comp-ach-1');
+        container.innerHTML = '';
+        ach1DoneCount = 0;
+
+        ach1Data.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'compare-item';
+            row.innerHTML = `
+                <div class="num-box">${item.left}</div>
+                <div class="sign-choices" id="ach1-btns-${idx}">
+                    <button class="sign-btn" onclick="answerCompare('achieve', 'ach1', ${idx}, '<', '${item.ans}')">&lt;</button>
+                    <button class="sign-btn" onclick="answerCompare('achieve', 'ach1', ${idx}, '>', '${item.ans}')">&gt;</button>
+                </div>
+                <div class="num-box">${item.right}</div>
+            `;
+            container.appendChild(row);
+        });
+
+        initOrderPool('ach2', ['1 769', '1 757', '517', '392', '1 925']);
+    }
+
+    function checkOrderAch2() {
+        const expected = ['1 925', '1 769', '1 757', '517', '392'];
+        validateOrder('ach2', expected, 'achieve', null, () => {
+            unlockElement('sec-learn');
+            unlockElement('sec-practice');
+        });
+    }
+
+    /* ================= 4. أتمرن ================= */
+    const prac1Data = [
+        { left: '9 111', right: '7 998', ans: '>' },
+        { left: '6 777', right: '8 005', ans: '<' },
+        { left: '3 020', right: '2 565', ans: '>' }
+    ];
+    let prac1DoneCount = 0;
+
+    function initPractice() {
+        const container = document.getElementById('comp-prac-1');
+        container.innerHTML = '';
+        prac1DoneCount = 0;
+
+        prac1Data.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'compare-item';
+            row.innerHTML = `
+                <div class="num-box">${item.left}</div>
+                <div class="sign-choices" id="prac1-btns-${idx}">
+                    <button class="sign-btn" onclick="answerCompare('practice', 'prac1', ${idx}, '<', '${item.ans}')">&lt;</button>
+                    <button class="sign-btn" onclick="answerCompare('practice', 'prac1', ${idx}, '>', '${item.ans}')">&gt;</button>
+                </div>
+                <div class="num-box">${item.right}</div>
+            `;
+            container.appendChild(row);
+        });
+
+        // تمرين 2: ترتيب تنازلي
+        initOrderPool('prac2', ['4 000', '9 099', '9 900', '5 901', '5 910', '3 699']);
+
+        // تمرين 3: إدراج في سلسلة الترتيب التصاعدي (1999 ثابت في البداية)
+        initOrderPool('prac3', ['2 000', '7 155', '3 666', '6 009', '4 088', '2 010', '6 988']);
+    }
+
+    function checkOrderPrac2() {
+        const expected = ['9 900', '9 099', '5 910', '5 901', '4 000', '3 699'];
+        validateOrder('prac2', expected, 'practice', 'q-prac-3');
+    }
+
+    function checkOrderPrac3() {
+        const expected = ['2 000', '2 010', '3 666', '4 088', '6 009', '6 988', '7 155'];
+        validateOrder('prac3', expected, 'practice', null, () => {
+            unlockElement('sec-search');
+        });
+    }
+
+    /* ================= دوال مساعدة للمقارنة والترتيب ================= */
+    function answerCompare(stage, prefix, idx, chosen, correctAns) {
+        const wrap = document.getElementById(`${prefix}-btns-${idx}`);
+        const btns = wrap.querySelectorAll('button');
+        btns.forEach(b => {
+            b.disabled = true;
+            if (b.textContent === correctAns) b.classList.add('correct');
+        });
+
+        if (chosen === correctAns) {
+            recordScore(stage, true);
+        } else {
+            btns.forEach(b => {
+                if (b.textContent === chosen) b.classList.add('wrong');
+            });
+            recordScore(stage, false);
+        }
+
+        if (prefix === 'ach1') {
+            ach1DoneCount++;
+            if (ach1DoneCount === ach1Data.length) {
+                unlockElement('q-ach-2');
+            }
+        } else if (prefix === 'prac1') {
+            prac1DoneCount++;
+            if (prac1DoneCount === prac1Data.length) {
+                unlockElement('q-prac-2');
+            }
+        }
+    }
+
+    const orderState = {};
+
+    function initOrderPool(key, items) {
+        const shuffled = shuffle(items);
+        const slotCount = items.length;
+        orderState[key] = {
+            items: shuffled,
+            slots: new Array(slotCount).fill(null),
+            locked: false
+        };
+        renderOrder(key);
+    }
+
+    function renderOrder(key) {
+        const st = orderState[key];
+        const poolEl = document.getElementById(`pool-${key.replace(/(\d)/, '-$1')}`);
+        const slotsWrap = document.getElementById(`slots-${key.replace(/(\d)/, '-$1')}`);
+        const editableSlots = slotsWrap.querySelectorAll('.slot-box:not(.fixed)');
+
+        poolEl.innerHTML = '';
+        st.items.forEach((val, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'chip-btn';
+            btn.textContent = val;
+            if (st.slots.includes(idx) || st.locked) {
+                btn.classList.add('used');
+                btn.disabled = true;
+            }
+            btn.onclick = () => selectChip(key, idx);
+            poolEl.appendChild(btn);
+        });
+
+        editableSlots.forEach((slotEl, sIdx) => {
+            const itemIdx = st.slots[sIdx];
+            if (itemIdx !== null) {
+                slotEl.textContent = st.items[itemIdx];
+                slotEl.classList.add('filled');
+            } else {
+                slotEl.textContent = '';
+                slotEl.classList.remove('filled');
+            }
+        });
+    }
+
+    function selectChip(key, itemIdx) {
+        const st = orderState[key];
+        if (st.locked) return;
+        const emptyIdx = st.slots.indexOf(null);
+        if (emptyIdx !== -1) {
+            st.slots[emptyIdx] = itemIdx;
+            renderOrder(key);
+        }
+    }
+
+    function clearSlot(key, slotIdx) {
+        const st = orderState[key];
+        if (st.locked) return;
+        st.slots[slotIdx] = null;
+        renderOrder(key);
+    }
+
+    function resetOrder(key) {
+        const st = orderState[key];
+        if (st.locked) return;
+        st.slots.fill(null);
+        renderOrder(key);
+    }
+
+    function validateOrder(key, expected, stage, nextQId, onComplete) {
+        const st = orderState[key];
+        if (st.locked) return;
+
+        if (st.slots.includes(null)) {
+            alert("يَرْجَى مَلْءُ جَمِيعِ الْخَانَاتِ أَوَّلًا قَبْلَ التَّحَقُّقِ!");
+            return;
+        }
+
+        st.locked = true;
+        const hyphenKey = key.replace(/(\d)/, '-$1');
+        document.getElementById(`chk-${hyphenKey}`).disabled = true;
+        document.getElementById(`clr-${hyphenKey}`).disabled = true;
+
+        const slotsWrap = document.getElementById(`slots-${hyphenKey}`);
+        const editableSlots = slotsWrap.querySelectorAll('.slot-box:not(.fixed)');
+        let allCorrect = true;
+
+        editableSlots.forEach((slotEl, idx) => {
+            const chosenVal = st.items[st.slots[idx]];
+            if (chosenVal === expected[idx]) {
+                slotEl.classList.add('correct');
+            } else {
+                slotEl.classList.add('wrong');
+                allCorrect = false;
+            }
+        });
+
+        renderOrder(key);
+        const fb = document.getElementById(`fb-${hyphenKey}`);
+        const sep = key === 'disc2' || key === 'prac3' ? ' < ' : ' > ';
+
+        if (allCorrect) {
+            fb.className = 'feedback-msg ok';
+            fb.innerHTML = '✓ أَحْسَنْتَ! التَّرْتِيبُ صَحِيحٌ تَمَامًا.';
+            recordScore(stage, true);
+        } else {
+            fb.className = 'feedback-msg err';
+            fb.innerHTML = `✗ هُنَاكَ خَطَأٌ فِي التَّرْتِيبِ. التَّرْتِيبُ الصَّحِيحُ هُوَ:<br><span class="ltr-math" style="margin-top:5px;">${expected.join(sep)}</span>`;
+            recordScore(stage, false);
+        }
+
+        if (nextQId) unlockElement(nextQId);
+        if (onComplete) onComplete();
+    }
+
+    /* ================= 5. أبحث ================= */
+    const teamsList = [
+        "فَرِيقُ كَهِينَةَ",
+        "فَرِيقُ سَمِيرٍ",
+        "فَرِيقُ لَيْلَى",
+        "فَرِيقُ عَفَافَ",
+        "فَرِيقُ مَارِيَةَ",
+        "فَرِيقُ يُوسُفَ"
+    ];
+
+    function initSearch() {
+        const shuffledTeams = shuffle(teamsList);
+        [1, 2, 3].forEach(rank => {
+            const sel = document.getElementById(`pod-${rank}`);
+            sel.innerHTML = `<option value="">-- الْمَرْتَبَةُ ${rank} --</option>`;
+            sel.disabled = false;
+            sel.classList.remove('correct', 'wrong');
+            shuffledTeams.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                sel.appendChild(opt);
+            });
+        });
+        document.getElementById('chk-search-1').disabled = false;
+        const fb = document.getElementById('fb-search-1');
+        fb.style.display = 'none';
+    }
+
+    function checkSearch() {
+        const s1 = document.getElementById('pod-1');
+        const s2 = document.getElementById('pod-2');
+        const s3 = document.getElementById('pod-3');
+
+        if (!s1.value || !s2.value || !s3.value) {
+            alert("يَرْجَى اخْتِيَارُ الْفِرَقِ الثَّلَاثَةِ الْفَائِزَةِ عَلَى مِنَصَّةِ التَّتْوِيجِ!");
+            return;
+        }
+
+        s1.disabled = true;
+        s2.disabled = true;
+        s3.disabled = true;
+        document.getElementById('chk-search-1').disabled = true;
+
+        const c1 = s1.value === "فَرِيقُ كَهِينَةَ";
+        const c2 = s2.value === "فَرِيقُ سَمِيرٍ";
+        const c3 = s3.value === "فَرِيقُ لَيْلَى";
+
+        s1.classList.add(c1 ? 'correct' : 'wrong');
+        s2.classList.add(c2 ? 'correct' : 'wrong');
+        s3.classList.add(c3 ? 'correct' : 'wrong');
+
+        const fb = document.getElementById('fb-search-1');
+        if (c1 && c2 && c3) {
+            fb.className = 'feedback-msg ok';
+            fb.innerHTML = '🏆 مُمْتَازٌ! الْفِرَقُ الْفَائِزَةُ هِيَ: 1. <b>فَرِيقُ كَهِينَةَ</b> (<span class="ltr-math">4 266</span>) — 2. <b>فَرِيقُ سَمِيرٍ</b> (<span class="ltr-math">4 022</span>) — 3. <b>فَرِيقُ لَيْلَى</b> (<span class="ltr-math">3 540</span>).';
+            recordScore('search', true);
+        } else {
+            fb.className = 'feedback-msg err';
+            fb.innerHTML = '✗ إِجَابَةٌ خَاطِئَةٌ. التَّرْتِيبُ الصَّحِيحُ عَلَى الْمِنَصَّةِ:<br>🥇 الْمَرْتَبَةُ 1: <b>فَرِيقُ كَهِينَةَ</b> (<span class="ltr-math">4 266</span>) | 🥈 الْمَرْتَبَةُ 2: <b>فَرِيقُ سَمِيرٍ</b> (<span class="ltr-math">4 022</span>) | 🥉 الْمَرْتَبَةُ 3: <b>فَرِيقُ لَيْلَى</b> (<span class="ltr-math">3 540</span>).';
+            recordScore('search', false);
+        }
+    }
+
+    /* ================= تهيئة وإعادة تشغيل الدرس ================= */
+    function initAll() {
+        scores.discover = { ok: 0, err: 0 };
+        scores.achieve = { ok: 0, err: 0 };
+        scores.practice = { ok: 0, err: 0 };
+        scores.search = { ok: 0, err: 0 };
+
+        ['discover', 'achieve', 'practice', 'search'].forEach(st => {
+            document.getElementById(`ok-${st}`).textContent = '0';
+            document.getElementById(`err-${st}`).textContent = '0';
+        });
+
+        // قفل المراحل والأسئلة المتتابعة
+        document.getElementById('sec-achieve').classList.add('locked');
+        document.getElementById('sec-learn').classList.add('locked');
+        document.getElementById('sec-practice').classList.add('locked');
+        document.getElementById('sec-search').classList.add('locked');
+
+        ['q-disc-2', 'q-disc-3', 'q-ach-2', 'q-prac-2', 'q-prac-3'].forEach(qid => {
+            document.getElementById(qid).classList.add('locked-q');
+        });
+
+        // إخفاء رسائل التغذية الراجعة وإعادة تفعيل الأزرار
+        document.querySelectorAll('.feedback-msg').forEach(el => {
+            el.style.display = 'none';
+            el.className = 'feedback-msg';
+        });
+        document.querySelectorAll('.btn-check, .btn-clear').forEach(btn => btn.disabled = false);
+        document.querySelectorAll('.slot-box:not(.fixed)').forEach(sl => {
+            sl.classList.remove('correct', 'wrong', 'filled');
+        });
+
+        initDiscover();
+        initAchieve();
+        initPractice();
+        initSearch();
+        updateFinalEvaluation();
+    }
+
+    function restartLesson() {
+        initAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.onload = initAll;
+</script>
+
+</body>
+</html>
