@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدرس 33: مُتَتَالِيَةُ الْأَعْدَادِ إِلَى 9999 - السنة الثالثة ابتدائي</title>
+    <!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e6091;
+            --primary-light: #e0f2fe;
+            --secondary: #d97706;
+            --secondary-light: #fef3c7;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --error: #dc2626;
+            --error-bg: #fee2e2;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 15px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* ترويسة الدرس */
+        .lesson-header {
+            background: linear-gradient(135deg, #1e6091 0%, #184e77 100%);
+            color: white;
+            padding: 25px 20px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(30, 96, 145, 0.2);
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .lesson-badge {
+            background-color: #f59e0b;
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .lesson-header h1 {
+            margin: 5px 0;
+            font-size: 1.9rem;
+            font-weight: 800;
+        }
+
+        /* بطاقات المحطات */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e2e8f0;
+            transition: opacity 0.4s ease;
+        }
+
+        .section-card.locked {
+            opacity: 0.55;
+            pointer-events: none;
+            position: relative;
+        }
+
+        .section-card.locked::after {
+            content: "🔒 أَتْمِمْ التَّمْرِينَ السَّابِقَ لِفَتْحِ هَذِهِ الْمَرْحَلَةِ";
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #475569;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .section-title.orange { background-color: #d97706; }
+        .section-title.green { background-color: #15803d; }
+        .section-title.purple { background-color: #6d28d9; }
+        .section-title.teal { background-color: #0f766e; }
+
+        .instruction-text {
+            font-size: 1.12rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .num-ltr {
+            direction: ltr;
+            display: inline-block;
+            unicode-bidi: isolate;
+            font-weight: 700;
+        }
+
+        /* الجداول التفاعلية */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        table.math-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table.math-table th, table.math-table td {
+            border: 2px solid #94a3b8;
+            padding: 10px 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            min-width: 95px;
+        }
+
+        table.math-table th {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        table.math-table.orange-th th {
+            background-color: #fef3c7;
+            color: #b45309;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 2px dashed #0284c7;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 800;
+            margin: 5px 0 12px;
+        }
+
+        /* حقول الإدخال */
+        input.math-input {
+            width: 88px;
+            padding: 7px 5px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-align: center;
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
+            direction: ltr;
+            background-color: #fff;
+            color: #0f172a;
+            transition: all 0.2s;
+        }
+
+        input.math-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 96, 145, 0.2);
+        }
+
+        input.math-input.correct {
+            background-color: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+        }
+
+        input.math-input.incorrect {
+            background-color: var(--error-bg);
+            border-color: var(--error);
+            color: #7f1d1d;
+        }
+
+        .correction-hint {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--success);
+            margin-top: 4px;
+            direction: ltr;
+        }
+
+        /* حاوية المتتاليات LTR */
+        .seq-ltr-box {
+            direction: ltr;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 18px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            margin: 15px 0;
+        }
+
+        .seq-item {
+            background: #fff;
+            border: 2px solid #64748b;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            min-width: 85px;
+            text-align: center;
+        }
+
+        .seq-sep {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #475569;
+        }
+
+        /* مخطط رحلة الحافلة */
+        .bus-route-wrapper {
+            overflow-x: auto;
+            padding: 15px 5px;
+        }
+
+        .bus-route {
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 720px;
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 14px;
+            padding: 20px 15px;
+            gap: 8px;
+        }
+
+        .station-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+        }
+
+        .station-label {
+            direction: rtl;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #166534;
+            margin-bottom: 8px;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .station-dot {
+            width: 18px;
+            height: 18px;
+            background: #16a34a;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px #16a34a;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .route-line {
+            height: 4px;
+            background: #22c55e;
+            flex: 0.5;
+            margin-top: 25px;
+            border-radius: 2px;
+        }
+
+        /* بطاقة تعلمت */
+        .learned-box {
+            background: linear-gradient(to left, #fefce8, #fef9c3);
+            border: 2px solid #eab308;
+            border-right: 8px solid #ca8a04;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .learned-box p {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .example-seq {
+            direction: ltr;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px dashed #ca8a04;
+            margin-top: 12px;
+        }
+
+        .example-num {
+            background: #fef08a;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            border: 1px solid #eab308;
+        }
+
+        /* الأعمدة القابلة للتلوين في التمرين 2 */
+        .columns-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 650px) {
+            .columns-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .selectable-col {
+            border: 3px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+            background: #fff;
+            user-select: none;
+        }
+
+        .selectable-col:hover:not(.frozen) {
+            transform: translateY(-3px);
+            border-color: #38bdf8;
+        }
+
+        .selectable-col.selected {
+            background-color: #bae6fd;
+            border-color: #0284c7;
+        }
+
+        .selectable-col.col-correct {
+            background-color: var(--success-bg);
+            border-color: var(--success);
+        }
+
+        .selectable-col.col-incorrect {
+            background-color: var(--error-bg);
+            border-color: var(--error);
+        }
+
+        .col-cell {
+            padding: 10px;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 800;
+            border-bottom: 1px solid #e2e8f0;
+            direction: ltr;
+        }
+
+        .col-cell:last-child {
+            border-bottom: none;
+        }
+
+        .col-status {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 5px;
+            background: #f8fafc;
+        }
+
+        /* الأزرار والعدادات */
+        .btn-check {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-check:hover:not(:disabled) {
+            background-color: #154360;
+        }
+
+        .btn-check:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .stage-counter {
+            margin-top: 15px;
+            padding: 10px 16px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .count-ok { color: var(--success); }
+        .count-err { color: var(--error); }
+
+        /* بطاقة التقييم النهائي والدائرة النسبية */
+        .summary-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            border: 3px solid var(--primary);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+        }
+
+        .summary-card h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-top: 0;
+        }
+
+        .pie-wrapper {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            margin: 20px auto;
+        }
+
+        .pie-chart {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: conic-gradient(#16a34a 0% 0%, #e2e8f0 0% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            transition: background 0.6s ease;
+        }
+
+        .pie-inner {
+            width: 120px;
+            height: 120px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.06);
+        }
+
+        .pie-percent {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            direction: ltr;
+        }
+
+        .pie-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .stat-box {
+            background: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            font-weight: 800;
+        }
+
+        .stat-box span {
+            display: block;
+            font-size: 1.4rem;
+            margin-top: 4px;
+            direction: ltr;
+        }
+
+        .btn-reset {
+            background-color: #d97706;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+        }
+
+        .btn-reset:hover {
+            background-color: #b45309;
+        }
+
+        hr.divider {
+            border: 0;
+            border-top: 2px dashed #cbd5e1;
+            margin: 22px 0;
+        }
+
+        /* ========================================
+           نافذة قفل الاشتراك الإجباري (أُضيفت)
+           ======================================== */
+        #sub-lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            text-align: center;
+        }
+        .lock-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+            border: 2px solid #e1f5fe;
+            max-width: 380px;
+            width: 100%;
+        }
+        .lock-icon { font-size: 50px; margin-bottom: 12px; }
+        .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+        .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+        .btn-channel {
+            display: block;
+            width: 100%;
+            background: #0288d1;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+        }
+        .btn-check-sub {
+            width: 100%;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            padding: 13px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .sub-status-msg {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            min-height: 24px;
+        }
+
+        /* زر العودة إلى الفهرس (أُضيف) */
+        .btn-back-home {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 20px auto 10px auto;
+            background: #0d47a1;
+            color: #ffffff;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري (أُضيفت)
+     ======================================== -->
+<div id="sub-lock-screen">
+    <div class="lock-box">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+        <div class="lock-desc">
+            لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+        </div>
+        <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+            📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+        </a>
+        <button class="btn-check-sub" onclick="verifySubscription()">
+            ✅ تَأْكِيدُ الاِشْتِرَاكِ
+        </button>
+        <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- ترويسة الدرس -->
+    <header class="lesson-header">
+        <div class="lesson-badge">الرِّيَاضِيَّاتُ – السَّنَةُ الثَّالِثَةُ ابْتِدَائِيٌّ – الدَّرْسُ 33</div>
+        <h1>مُتَتَالِيَةُ الْأَعْدَادِ إِلَى <span class="num-ltr">9999</span></h1>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- المحطة 1: أكتشف -->
+    <!-- ========================================== -->
+    <section class="section-card" id="stage-1">
+        <h2 class="section-title">🔍 أَكْتَشِفُ</h2>
+
+        <!-- الجزء الأول من أكتشف -->
+        <p class="instruction-text">
+            كَانَتْ أُمُّ يُسْرَى تَدَّخِرُ <span class="num-ltr">1000</span> دِينَارٍ كُلَّ شَهْرٍ بِدَايَةً مِنْ شَهْرِ جَانْفِي.<br>
+            تُرِيدُ يُسْرَى أَنْ تُسَاعِدَ أُمَّهَا عَلَى حِسَابِ الْمَبْلَغِ الَّذِي سَيَكُونُ عِنْدَهَا فِي نِهَايَةِ كُلِّ شَهْرٍ.<br>
+            حَاوِلْ أَنْ تَقُومَ بِنَفْسِ عَمَلِ يُسْرَى مِنْ خِلَالِ نَقْلِ هَذَا الْجَدْوَلِ وَمَلْئِهِ:
+        </p>
+
+        <div class="step-badge">الْقَاعِدَةُ: <span class="num-ltr">+ 1000</span> كُلَّ شَهْرٍ</div>
+
+        <div class="table-responsive">
+            <table class="math-table">
+                <thead>
+                    <tr>
+                        <th>جَانْفِي</th>
+                        <th>فِيفْرِي</th>
+                        <th>مَارْس</th>
+                        <th>أَفْرِيل</th>
+                        <th>مَاي</th>
+                        <th>جُوَان</th>
+                        <th>جُوِيلْيَة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="num-ltr">1000</span></td>
+                        <td>
+                            <input type="number" class="math-input s1-input" data-ans="2000">
+                            <span class="correction-hint"></span>
+                        </td>
+                        <td><span class="num-ltr">3000</span></td>
+                        <td>
+                            <input type="number" class="math-input s1-input" data-ans="4000">
+                            <span class="correction-hint"></span>
+                        </td>
+                        <td>
+                            <input type="number" class="math-input s1-input" data-ans="5000">
+                            <span class="correction-hint"></span>
+                        </td>
+                        <td><span class="num-ltr">6000</span></td>
+                        <td>
+                            <input type="number" class="math-input s1-input" data-ans="7000">
+                            <span class="correction-hint"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <hr class="divider">
+
+        <!-- الجزء الثاني من أكتشف -->
+        <p class="instruction-text">
+            بِدَايَةً مِنْ شَهْرِ أُوتَ أَصْبَحَتْ أُمُّ يُسْرَى تُوَفِّرُ <span class="num-ltr">1500</span> دِينَارٍ كُلَّ شَهْرٍ، اُرْسُمِ الْجَدْوَلَ نَفْسَهُ عَلَى كُرَّاسِكَ، ثُمَّ احْسُبِ الْمَبْلَغَ الَّذِي يَكُونُ عِنْدَهَا كُلَّ شَهْرٍ، مِنْ أُوتَ إِلَى دِيسَمْبَرَ.
+        </p>
+
+        <div class="step-badge">الْقَاعِدَةُ: <span class="num-ltr">+ 1500</span> كُلَّ شَهْرٍ (مُوَاصَلَةً لِـ <span class="num-ltr">7000</span> دِينَارٍ فِي شَهْرِ جُوِيلْيَة)</div>
+
+        <div class="table-responsive">
+            <table class="math-table orange-th">
+                <thead>
+                    <tr>
+                        <th>أُوت</th>
+                        <th>سِبْتَمْبَر</th>
+                        <th>أُكْتُوبَر</th>
+                        <th>نُوفَمْبَر</th>
+                        <th>دِيسَمْبَر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <input type="number" class="math-input s1-input" data-ans="8500">
+                            <span class="correction-hint"></span>
+                        </td>
+                        <td>
+                            <input type="number" class="math-input s1-input" data-ans="10000">
+                            <span class="correction-hint"></span>
+                        </td>
+                        <td>
+                            <input type="number" class="math-input s1-input" data-ans="11500">
+                            <span class="correction-hint"></span>
+                        </td>
+                        <td>
+                            <input type="number" class="math-input s1-input" data-ans="13000">
+                            <span class="correction-hint"></span>
+                        </td>
+                        <td>
+                            <input type="number" class="math-input s1-input" data-ans="14500">
+                            <span class="correction-hint"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="btn-check" id="btn-stage-1" onclick="checkStage1()">✔️ تَحَقَّقْ مِنْ إِجَابَاتِ أَكْتَشِفُ</button>
+
+        <div class="stage-counter" id="counter-stage-1">
+            <span>حَصِيلَةُ أَكْتَشِفُ:</span>
+            <span><span class="count-ok" id="s1-ok">✓ الصَّوَابُ: 0</span> | <span class="count-err" id="s1-err">✗ الْخَطَأُ: 0</span></span>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- المحطة 2: أنجز -->
+    <!-- ========================================== -->
+    <section class="section-card locked" id="stage-2">
+        <h2 class="section-title orange">✏️ أُنْجِزُ</h2>
+
+        <!-- التمرين 1 في أنجز -->
+        <p class="instruction-text">
+            <strong>1.</strong> اُنْقُلْ ثُمَّ أَكْمِلْ مُتَتَالِيَةَ الْأَعْدَادِ:
+        </p>
+
+        <!-- الترتيب مطابق تماما للكتاب: 3500 ؛ 4000 على اليسار إلى 6500 على اليمين -->
+        <div class="seq-ltr-box">
+            <div class="seq-item">3500</div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">4000</div>
+            <span class="seq-sep">؛</span>
+            <div>
+                <input type="number" class="math-input s2-input" data-ans="4500">
+                <span class="correction-hint"></span>
+            </div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">5000</div>
+            <span class="seq-sep">؛</span>
+            <div>
+                <input type="number" class="math-input s2-input" data-ans="5500">
+                <span class="correction-hint"></span>
+            </div>
+            <span class="seq-sep">؛</span>
+            <div>
+                <input type="number" class="math-input s2-input" data-ans="6000">
+                <span class="correction-hint"></span>
+            </div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">6500</div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- التمرين 2 في أنجز -->
+        <p class="instruction-text">
+            <strong>2.</strong> اِنْطَلَقَتْ حَافِلَةٌ لِنَقْلِ الْمُسَافِرِينَ مِنَ الْجَزَائِرِ الْعَاصِمَةِ مُتَّجِهَةً إِلَى إِلِّيزِي، وَكَانَتْ كُلَّمَا قَطَعَتْ <span class="num-ltr">300 km</span> تَتَوَقَّفُ لِيَأْخُذَ الْمُسَافِرُونَ قِسْطًا مِنَ الرَّاحَةِ.<br>
+            اُنْقُلْ مُخَطَّطَ الرِّحْلَةِ ثُمَّ اكْتُبِ الْمَسَافَةَ الَّتِي قَطَعَتْهَا الْحَافِلَةُ فِي كُلِّ مَرْحَلَةٍ:
+        </p>
+
+        <div class="bus-route-wrapper">
+            <div class="bus-route">
+                <div class="station-node">
+                    <div class="station-label">الِاسْتِرَاحَةُ (1)</div>
+                    <div class="station-dot"></div>
+                    <div class="seq-item" style="padding: 5px 10px;">300</div>
+                </div>
+                <div class="route-line"></div>
+                <div class="station-node">
+                    <div class="station-label">الِاسْتِرَاحَةُ (2)</div>
+                    <div class="station-dot"></div>
+                    <div>
+                        <input type="number" class="math-input s2-input" data-ans="600">
+                        <span class="correction-hint"></span>
+                    </div>
+                </div>
+                <div class="route-line"></div>
+                <div class="station-node">
+                    <div class="station-label">الِاسْتِرَاحَةُ (3)</div>
+                    <div class="station-dot"></div>
+                    <div>
+                        <input type="number" class="math-input s2-input" data-ans="900">
+                        <span class="correction-hint"></span>
+                    </div>
+                </div>
+                <div class="route-line"></div>
+                <div class="station-node">
+                    <div class="station-label">الِاسْتِرَاحَةُ (4)</div>
+                    <div class="station-dot"></div>
+                    <div class="seq-item" style="padding: 5px 10px;">1200</div>
+                </div>
+                <div class="route-line"></div>
+                <div class="station-node">
+                    <div class="station-label">الِاسْتِرَاحَةُ (5)</div>
+                    <div class="station-dot"></div>
+                    <div>
+                        <input type="number" class="math-input s2-input" data-ans="1500">
+                        <span class="correction-hint"></span>
+                    </div>
+                </div>
+                <div class="route-line"></div>
+                <div class="station-node">
+                    <div class="station-label">مَحَطَّةُ الْوُصُولِ</div>
+                    <div class="station-dot" style="background:#d97706; box-shadow: 0 0 0 2px #d97706;"></div>
+                    <div>
+                        <input type="number" class="math-input s2-input" data-ans="1800">
+                        <span class="correction-hint"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-check" id="btn-stage-2" onclick="checkStage2()">✔️ تَحَقَّقْ مِنْ إِجَابَاتِ أُنْجِزُ</button>
+
+        <div class="stage-counter" id="counter-stage-2">
+            <span>حَصِيلَةُ أُنْجِزُ:</span>
+            <span><span class="count-ok" id="s2-ok">✓ الصَّوَابُ: 0</span> | <span class="count-err" id="s2-err">✗ الْخَطَأُ: 0</span></span>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- قاعدة: تَعَلَّمْتُ -->
+    <!-- ========================================== -->
+    <section class="learned-box">
+        <h2 class="section-title green" style="margin-bottom: 10px;">💡 تَعَلَّمْتُ</h2>
+        <p>
+            لِإِدْرَاجِ عَدَدٍ ضِمْنَ مُتَتَالِيَةِ أَعْدَادٍ أَوْ إِكْمَالِهَا، أَبْحَثُ عَنِ الْفَرْقِ الثَّابِتِ بَيْنَ الْأَعْدَادِ، كَالْفَرْقِ بَيْنَ عَدَدَيْنِ مُتَتَالِيَيْنِ، ثُمَّ أُضِيفُهُ لِلْعَدَدِ اللَّاحِقِ إِلَى أَنْ أُتِمَّ الْمُتَتَالِيَةَ.
+        </p>
+        <p style="margin-bottom: 5px;"><strong>مِثَالٌ (بِإِضَافَةِ <span class="num-ltr">+30</span> فِي كُلِّ مَرَّةٍ):</strong></p>
+        <div class="example-seq">
+            <span class="example-num">2560</span>
+            <span>➔</span>
+            <span class="example-num">2590</span>
+            <span>➔</span>
+            <span class="example-num">2620</span>
+            <span>➔</span>
+            <span class="example-num">2650</span>
+            <span>➔</span>
+            <span class="example-num">2680</span>
+            <span>➔</span>
+            <span class="example-num">2710</span>
+            <span>➔</span>
+            <span class="example-num">2740</span>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- المحطة 3: أتمرن (كراس الأنشطة ص 35) -->
+    <!-- ========================================== -->
+    <section class="section-card locked" id="stage-3">
+        <h2 class="section-title purple">📝 أَتَمَرَّنُ</h2>
+
+        <!-- التمرين 1 -->
+        <p class="instruction-text">
+            <strong>1.</strong> أَتْمِمْ مُتَتَالِيَةَ الْأَعْدَادِ:
+        </p>
+
+        <div class="seq-ltr-box">
+            <div class="seq-item">7550</div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">7600</div>
+            <span class="seq-sep">؛</span>
+            <div>
+                <input type="number" class="math-input s3-input" data-ans="7650">
+                <span class="correction-hint"></span>
+            </div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">7700</div>
+            <span class="seq-sep">؛</span>
+            <div>
+                <input type="number" class="math-input s3-input" data-ans="7750">
+                <span class="correction-hint"></span>
+            </div>
+            <span class="seq-sep">؛</span>
+            <div>
+                <input type="number" class="math-input s3-input" data-ans="7800">
+                <span class="correction-hint"></span>
+            </div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">7850</div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- التمرين 2 -->
+        <p class="instruction-text">
+            <strong>2.</strong> اِبْحَثْ عَنِ الْأَعْمِدَةِ الَّتِي تُمَثِّلُ مُتَتَالِيَةً عَدَدِيَّةً مُنْتَظِمَةً، وَلَوِّنْهَا (اُنْقُرْ عَلَى الْأَعْمِدَةِ الصَّحِيحَةِ لِتَلْوِينِهَا):
+        </p>
+
+        <!-- ترتيب الأعمدة من اليسار إلى اليمين مطابق تماما للصورة -->
+        <div class="columns-grid" dir="ltr">
+            <!-- العمود 1: 2010, 2011, 2012, 2013, 2014 (+1 منتظمة) -->
+            <div class="selectable-col" data-regular="true" onclick="toggleColumn(this)">
+                <div class="col-cell">2010</div>
+                <div class="col-cell">2011</div>
+                <div class="col-cell">2012</div>
+                <div class="col-cell">2013</div>
+                <div class="col-cell">2014</div>
+                <div class="col-status" dir="rtl">اُنْقُرْ لِلتَّلْوِينِ</div>
+            </div>
+
+            <!-- العمود 2: 3000, 4000, 5000, 6100, 7000 (غير منتظمة بسبب 6100) -->
+            <div class="selectable-col" data-regular="false" onclick="toggleColumn(this)">
+                <div class="col-cell">3000</div>
+                <div class="col-cell">4000</div>
+                <div class="col-cell">5000</div>
+                <div class="col-cell">6100</div>
+                <div class="col-cell">7000</div>
+                <div class="col-status" dir="rtl">اُنْقُرْ لِلتَّلْوِينِ</div>
+            </div>
+
+            <!-- العمود 3: 1120, 1130, 1140, 1150, 1160 (+10 منتظمة) -->
+            <div class="selectable-col" data-regular="true" onclick="toggleColumn(this)">
+                <div class="col-cell">1120</div>
+                <div class="col-cell">1130</div>
+                <div class="col-cell">1140</div>
+                <div class="col-cell">1150</div>
+                <div class="col-cell">1160</div>
+                <div class="col-status" dir="rtl">اُنْقُرْ لِلتَّلْوِينِ</div>
+            </div>
+
+            <!-- العمود 4: 7800, 8100, 8300, 8500, 8700 (غير منتظمة: +300 ثم +200) -->
+            <div class="selectable-col" data-regular="false" onclick="toggleColumn(this)">
+                <div class="col-cell">7800</div>
+                <div class="col-cell">8100</div>
+                <div class="col-cell">8300</div>
+                <div class="col-cell">8500</div>
+                <div class="col-cell">8700</div>
+                <div class="col-status" dir="rtl">اُنْقُرْ لِلتَّلْوِينِ</div>
+            </div>
+
+            <!-- العمود 5: 4744, 4844, 4944, 5044, 5144 (+100 منتظمة) -->
+            <div class="selectable-col" data-regular="true" onclick="toggleColumn(this)">
+                <div class="col-cell">4744</div>
+                <div class="col-cell">4844</div>
+                <div class="col-cell">4944</div>
+                <div class="col-cell">5044</div>
+                <div class="col-cell">5144</div>
+                <div class="col-status" dir="rtl">اُنْقُرْ لِلتَّلْوِينِ</div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- التمرين 3 -->
+        <p class="instruction-text">
+            <strong>3.</strong> لَاحِظْ مُتَتَالِيَةَ الْأَعْدَادِ الْآتِيَةَ، وَاكْتَشِفِ الْفَرْقَ الثَّابِتَ بَيْنَ أَعْدَادِهَا:
+        </p>
+
+        <div class="seq-ltr-box">
+            <div class="seq-item">6020</div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">6040</div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">6060</div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">6080</div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">6100</div>
+            <span class="seq-sep">؛</span>
+            <div class="seq-item">6120</div>
+        </div>
+
+        <div style="font-size: 1.2rem; font-weight: 800; margin: 12px 0;">
+            الْفَرْقُ هُوَ: 
+            <input type="number" class="math-input s3-input" data-ans="20" style="width: 100px;">
+            <span class="correction-hint" style="display: inline-block; margin-right: 10px;"></span>
+        </div>
+
+        <button class="btn-check" id="btn-stage-3" onclick="checkStage3()">✔️ تَحَقَّقْ مِنْ إِجَابَاتِ أَتَمَرَّنُ</button>
+
+        <div class="stage-counter" id="counter-stage-3">
+            <span>حَصِيلَةُ أَتَمَرَّنُ:</span>
+            <span><span class="count-ok" id="s3-ok">✓ الصَّوَابُ: 0</span> | <span class="count-err" id="s3-err">✗ الْخَطَأُ: 0</span></span>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- المحطة 4: أبحث -->
+    <!-- ========================================== -->
+    <section class="section-card locked" id="stage-4">
+        <h2 class="section-title teal">🧩 أَبْحَثُ</h2>
+
+        <p class="instruction-text">
+            فِي مَحَلٍّ لِبَيْعِ لُعَبِ الْأَطْفَالِ عَرَضَ التَّاجِرُ دَرَّاجَاتٍ لِلْبَيْعِ.<br>
+            وَكَانَ كُلَّ أُسْبُوعٍ يُخَفِّضُ مِنْ ثَمَنِهَا <span class="num-ltr">100</span> دِينَارٍ.<br>
+            مِنْ خِلَالِ الْجَدْوَلِ الْآتِي حَاوِلْ أَنْ تَجِدَ السِّعْرَ الَّذِي يُعَلَّقُ عَلَى الدَّرَّاجَةِ كُلَّ أُسْبُوعٍ:
+        </p>
+
+        <div class="table-responsive">
+            <table class="math-table">
+                <thead>
+                    <tr>
+                        <th>الْأُسْبُوعُ الْأَوَّلُ</th>
+                        <th>الْأُسْبُوعُ الثَّانِي</th>
+                        <th>الْأُسْبُوعُ الثَّالِثُ</th>
+                        <th>الْأُسْبُوعُ الرَّابِعُ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <input type="number" class="math-input s4-input" data-ans="5650"> دِينَارًا
+                            <span class="correction-hint"></span>
+                        </td>
+                        <td>
+                            <input type="number" class="math-input s4-input" data-ans="5550"> دِينَارًا
+                            <span class="correction-hint"></span>
+                        </td>
+                        <td>
+                            <span class="num-ltr">5450</span> دِينَارًا
+                        </td>
+                        <td>
+                            <input type="number" class="math-input s4-input" data-ans="5350"> دِينَارًا
+                            <span class="correction-hint"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="btn-check" id="btn-stage-4" onclick="checkStage4()">✔️ تَحَقَّقْ مِنْ إِجَابَةِ أَبْحَثُ</button>
+
+        <div class="stage-counter" id="counter-stage-4">
+            <span>حَصِيلَةُ أَبْحَثُ:</span>
+            <span><span class="count-ok" id="s4-ok">✓ الصَّوَابُ: 0</span> | <span class="count-err" id="s4-err">✗ الْخَطَأُ: 0</span></span>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- التقييم النهائي والدائرة النسبية -->
+    <!-- ========================================== -->
+    <section class="summary-card" id="final-evaluation">
+        <h2>📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+        
+        <div class="pie-wrapper">
+            <div class="pie-chart" id="pie-chart">
+                <div class="pie-inner">
+                    <span class="pie-percent" id="pie-percent">0%</span>
+                    <span class="pie-label">نِسْبَةُ النَّجَاحِ</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box" style="border-color: #16a34a; color: #15803d;">
+                الْإِجَابَاتُ الصَّحِيحَةُ
+                <span id="total-correct">0</span>
+            </div>
+            <div class="stat-box" style="border-color: #dc2626; color: #b91c1c;">
+                الْإِجَابَاتُ الْخَاطِئَةُ
+                <span id="total-wrong">0</span>
+            </div>
+            <div class="stat-box" style="border-color: #1e6091; color: #1e6091;">
+                مَجْمُوعُ الْأَسْئِلَةِ
+                <span id="total-questions">28</span>
+            </div>
+        </div>
+
+        <p id="eval-message" style="font-weight: 700; font-size: 1.15rem; color: #334155;">
+            أَجِبْ عَنِ التَّمَارِينِ بِالتَّرْتِيبِ لِمُشَاهَدَةِ نَتِيجَتِكَ النِّهَائِيَّةِ!
+        </p>
+
+        <button class="btn-reset" onclick="resetLesson()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+    </section>
+
+    <!-- ========================================
+         زر العودة إلى الفهرس (أُضيف)
+         ======================================== -->
+    <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+</div>
+
+<!-- ========================================
+     سكريبت الحماية (أُضيف)
+     ======================================== -->
+<script>
+    // إعدادات القناة - السنة الثالثة
+    const CHANNEL_ID = "-1003910412986";
+
+    // تهيئة Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+        tg.ready();
+        tg.expand();
+    }
+
+    async function verifySubscription() {
+        const statusMsg = document.getElementById('sub-status-msg');
+        statusMsg.style.color = "#0288d1";
+        statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+        let userId = null;
+        if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            userId = tg.initDataUnsafe.user.id;
+        }
+
+        if (!userId) {
+            statusMsg.style.color = "#e65100";
+            statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+            return;
+        }
+
+        try {
+            const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.isSubscribed) {
+                statusMsg.style.color = "#2e7d32";
+                statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+                setTimeout(() => {
+                    document.getElementById('sub-lock-screen').style.display = 'none';
+                }, 600);
+            } else {
+                statusMsg.style.color = "#c62828";
+                statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+            }
+        } catch (error) {
+            statusMsg.style.color = "#c62828";
+            statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+        }
+    }
+
+    window.addEventListener('load', () => {
+        verifySubscription();
+    });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي (كما هو دون تغيير)
+     ======================================== -->
+<script>
+    // المتغيرات العامة لتتبع النقاط
+    const stageScores = {
+        1: { ok: 0, err: 0, done: false },
+        2: { ok: 0, err: 0, done: false },
+        3: { ok: 0, err: 0, done: false },
+        4: { ok: 0, err: 0, done: false }
+    };
+
+    // إجمالي عدد الأسئلة القابلة للتقييم في الدرس:
+    // أكتشف: 4 + 5 = 9
+    // أنجز: 3 + 4 = 7
+    // أتمرن: 3 + 5 (أعمدة) + 1 = 9
+    // أبحث: 3
+    // المجموع الكلي = 28 سؤالاً
+    const TOTAL_ITEMS = 28;
+    document.getElementById('total-questions').textContent = TOTAL_ITEMS;
+
+    // دالة مساعدة لتصحيح حقول الإدخال الرقمية وتجميدها
+    function evaluateInputs(selector) {
+        let ok = 0;
+        let err = 0;
+        const inputs = document.querySelectorAll(selector);
+
+        inputs.forEach(input => {
+            const userVal = input.value.trim();
+            const correctVal = input.getAttribute('data-ans');
+            const hintEl = input.parentElement.querySelector('.correction-hint');
+
+            input.disabled = true;
+
+            if (userVal !== "" && Number(userVal) === Number(correctVal)) {
+                input.classList.add('correct');
+                ok++;
+            } else {
+                input.classList.add('incorrect');
+                if (hintEl) {
+                    hintEl.textContent = "الصَّوَابُ: " + correctVal;
+                }
+                err++;
+            }
+        });
+
+        return { ok, err };
+    }
+
+    // المحطة 1: أكتشف
+    function checkStage1() {
+        if (stageScores[1].done) return;
+        const res = evaluateInputs('.s1-input');
+        stageScores[1] = { ok: res.ok, err: res.err, done: true };
+
+        document.getElementById('s1-ok').textContent = `✓ الصَّوَابُ: ${res.ok}`;
+        document.getElementById('s1-err').textContent = `✗ الْخَطَأُ: ${res.err}`;
+        document.getElementById('btn-stage-1').disabled = true;
+
+        // فتح المرحلة 2
+        document.getElementById('stage-2').classList.remove('locked');
+        updateGlobalEvaluation();
+    }
+
+    // المحطة 2: أنجز
+    function checkStage2() {
+        if (stageScores[2].done) return;
+        const res = evaluateInputs('.s2-input');
+        stageScores[2] = { ok: res.ok, err: res.err, done: true };
+
+        document.getElementById('s2-ok').textContent = `✓ الصَّوَابُ: ${res.ok}`;
+        document.getElementById('s2-err').textContent = `✗ الْخَطَأُ: ${res.err}`;
+        document.getElementById('btn-stage-2').disabled = true;
+
+        // فتح المرحلة 3
+        document.getElementById('stage-3').classList.remove('locked');
+        updateGlobalEvaluation();
+    }
+
+    // التفاعل مع الأعمدة في التمرين 2 من أتمرن
+    function toggleColumn(colEl) {
+        if (colEl.classList.contains('frozen')) return;
+        colEl.classList.toggle('selected');
+        const statusEl = colEl.querySelector('.col-status');
+        if (colEl.classList.contains('selected')) {
+            statusEl.textContent = "مُلَوَّنٌ ✓";
+        } else {
+            statusEl.textContent = "اُنْقُرْ لِلتَّلْوِينِ";
+        }
+    }
+
+    // المحطة 3: أتمرن
+    function checkStage3() {
+        if (stageScores[3].done) return;
+
+        // 1. حقول الإدخال في التمرين 1 والتمرين 3
+        const resInputs = evaluateInputs('.s3-input');
+        let ok = resInputs.ok;
+        let err = resInputs.err;
+
+        // 2. الأعمدة في التمرين 2
+        const cols = document.querySelectorAll('.selectable-col');
+        cols.forEach(col => {
+            col.classList.add('frozen');
+            const isRegular = col.getAttribute('data-regular') === 'true';
+            const isSelected = col.classList.contains('selected');
+            const statusEl = col.querySelector('.col-status');
+
+            col.classList.remove('selected');
+
+            if (isRegular && isSelected) {
+                col.classList.add('col-correct');
+                statusEl.textContent = "✓ مُتَتَالِيَةٌ مُنْتَظِمَةٌ";
+                ok++;
+            } else if (!isRegular && !isSelected) {
+                col.classList.add('col-correct');
+                statusEl.textContent = "✓ غَيْرُ مُنْتَظِمَةٍ";
+                ok++;
+            } else if (isRegular && !isSelected) {
+                col.classList.add('col-incorrect');
+                statusEl.textContent = "✗ كَانَ يَجِبُ تَلْوِينُهُ";
+                err++;
+            } else {
+                col.classList.add('col-incorrect');
+                statusEl.textContent = "✗ غَيْرُ مُنْتَظِمَةٍ";
+                err++;
+            }
+        });
+
+        stageScores[3] = { ok, err, done: true };
+        document.getElementById('s3-ok').textContent = `✓ الصَّوَابُ: ${ok}`;
+        document.getElementById('s3-err').textContent = `✗ الْخَطَأُ: ${err}`;
+        document.getElementById('btn-stage-3').disabled = true;
+
+        // فتح المرحلة 4
+        document.getElementById('stage-4').classList.remove('locked');
+        updateGlobalEvaluation();
+    }
+
+    // المحطة 4: أبحث
+    function checkStage4() {
+        if (stageScores[4].done) return;
+        const res = evaluateInputs('.s4-input');
+        stageScores[4] = { ok: res.ok, err: res.err, done: true };
+
+        document.getElementById('s4-ok').textContent = `✓ الصَّوَابُ: ${res.ok}`;
+        document.getElementById('s4-err').textContent = `✗ الْخَطَأُ: ${res.err}`;
+        document.getElementById('btn-stage-4').disabled = true;
+
+        updateGlobalEvaluation();
+    }
+
+    // تحديث التقييم العام والدائرة النسبية
+    function updateGlobalEvaluation() {
+        const totalOk = stageScores[1].ok + stageScores[2].ok + stageScores[3].ok + stageScores[4].ok;
+        const totalErr = stageScores[1].err + stageScores[2].err + stageScores[3].err + stageScores[4].err;
+
+        // حساب النسبة المئوية بحيث لا تتجاوز 100%
+        let percentage = Math.round((totalOk / TOTAL_ITEMS) * 100);
+        if (percentage > 100) percentage = 100;
+        if (totalOk === TOTAL_ITEMS && totalErr === 0) percentage = 100;
+
+        document.getElementById('total-correct').textContent = totalOk;
+        document.getElementById('total-wrong').textContent = totalErr;
+        document.getElementById('pie-percent').textContent = percentage + "%";
+
+        // تحديث الدائرة النسبية (أخضر للصواب، أحمر للخطأ، رمادي للمتبقي)
+        const okDeg = (totalOk / TOTAL_ITEMS) * 100;
+        const errDeg = okDeg + ((totalErr / TOTAL_ITEMS) * 100);
+
+        const pieChart = document.getElementById('pie-chart');
+        pieChart.style.background = `conic-gradient(
+            #16a34a 0% ${okDeg}%,
+            #dc2626 ${okDeg}% ${errDeg}%,
+            #e2e8f0 ${errDeg}% 100%
+        )`;
+
+        // رسالة تشجيعية عند إتمام جميع المراحل
+        const allDone = stageScores[1].done && stageScores[2].done && stageScores[3].done && stageScores[4].done;
+        const msgEl = document.getElementById('eval-message');
+
+        if (allDone) {
+            if (percentage === 100) {
+                msgEl.textContent = "🌟 مُمْتَازٌ! لَقَدْ أَجَبْتَ عَنْ جَمِيعِ الْأَسْئِلَةِ بِشَكْلٍ صَحِيحٍ 100%!";
+                msgEl.style.color = "#15803d";
+            } else if (percentage >= 75) {
+                msgEl.textContent = "👏 أَحْسَنْتَ! نَتِيجَةٌ جَيِّدَةٌ جِدًّا، رَاجِعِ الْأَخْطَاءَ الْمُوَضَّحَةَ بِالْأَحْمَرِ.";
+                msgEl.style.color = "#1e6091";
+            } else {
+                msgEl.textContent = "💪 مُحَاوَلَةٌ طَيِّبَةٌ! رَاجِعْ قَاعِدَةَ (تَعَلَّمْتُ) وَأَعِدِ الْمُحَاوَلَةَ لِتَحْسِينِ نَتِيجَتِكَ.";
+                msgEl.style.color = "#b45309";
+            }
+        }
+    }
+
+    // إعادة ضبط الدرس بالكامل
+    function resetLesson() {
+        for (let i = 1; i <= 4; i++) {
+            stageScores[i] = { ok: 0, err: 0, done: false };
+            document.getElementById(`s${i}-ok`).textContent = "✓ الصَّوَابُ: 0";
+            document.getElementById(`s${i}-err`).textContent = "✗ الْخَطَأُ: 0";
+            document.getElementById(`btn-stage-${i}`).disabled = false;
+            if (i > 1) {
+                document.getElementById(`stage-${i}`).classList.add('locked');
+            }
+        }
+
+        // مسح جميع الحقول
+        document.querySelectorAll('input.math-input').forEach(input => {
+            input.value = "";
+            input.disabled = false;
+            input.classList.remove('correct', 'incorrect');
+            const hintEl = input.parentElement.querySelector('.correction-hint');
+            if (hintEl) hintEl.textContent = "";
+        });
+
+        // إعادة ضبط الأعمدة في أتمرن
+        document.querySelectorAll('.selectable-col').forEach(col => {
+            col.classList.remove('selected', 'frozen', 'col-correct', 'col-incorrect');
+            col.querySelector('.col-status').textContent = "اُنْقُرْ لِلتَّلْوِينِ";
+        });
+
+        // إعادة ضبط التقييم النهائي
+        document.getElementById('total-correct').textContent = "0";
+        document.getElementById('total-wrong').textContent = "0";
+        document.getElementById('pie-percent').textContent = "0%";
+        document.getElementById('pie-chart').style.background = "conic-gradient(#16a34a 0% 0%, #e2e8f0 0% 100%)";
+        document.getElementById('eval-message').textContent = "أَجِبْ عَنِ التَّمَارِينِ بِالتَّرْتِيبِ لِمُشَاهَدَةِ نَتِيجَتِكَ النِّهَائِيَّةِ!";
+        document.getElementById('eval-message').style.color = "#334155";
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
