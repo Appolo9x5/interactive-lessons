@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مِحْوَرُ تَنَاظُرِ شَكْلٍ - الرياضيات (السنة الثالثة)</title>
+  <!-- مكتبة Telegram WebApp للحماية -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e6091;
+      --primary-light: #e0f2fe;
+      --secondary: #f59e0b;
+      --secondary-light: #fef3c7;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 16px;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #1e6091, #2b8a3e);
+      color: white;
+      padding: 24px 28px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(30, 96, 145, 0.2);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .lesson-header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+    }
+
+    .lesson-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border: 2px solid #e2e8f0;
+      transition: opacity 0.3s ease;
+    }
+
+    .section-card.locked {
+      opacity: 0.65;
+      pointer-events: none;
+      position: relative;
+    }
+
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border-radius: 14px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .title-discover { background: #fee2e2; color: #b91c1c; }
+    .title-apply { background: #e0f2fe; color: #0369a1; }
+    .title-learn { background: #fef3c7; color: #b45309; }
+    .title-practice { background: #dcfce7; color: #15803d; }
+    .title-search { background: #ede9fe; color: #6d28d9; }
+
+    .instruction-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .sub-instruction {
+      font-size: 1.05rem;
+      color: #334155;
+      margin-bottom: 12px;
+      padding-right: 12px;
+      border-right: 4px solid var(--primary);
+    }
+
+    /* Exercise Box */
+    .exercise-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .exercise-box.locked-ex {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Interactive Canvas / SVG Areas */
+    .visual-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .shapes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .shape-card {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .shape-label {
+      background: var(--primary);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: #164e78; }
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-secondary:hover { background: #d97706; }
+    .btn-outline { background: white; border: 2px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-axis {
+      background: #f1f5f9;
+      border: 2px solid #94a3b8;
+      color: #334155;
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      margin: 3px;
+    }
+    .btn-axis.selected {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
+
+    /* Options / Multiple Choice */
+    .options-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .option-btn {
+      background: white;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.correct-ans {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #14532d !important;
+    }
+
+    .option-btn.wrong-ans {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #7f1d1d !important;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    /* Dropdowns / Inputs */
+    select.inline-select {
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 2px solid #94a3b8;
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: white;
+      color: var(--primary);
+      margin: 0 6px;
+      cursor: pointer;
+    }
+
+    select.inline-select.correct-ans {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    select.inline-select.wrong-ans {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-msg.show { display: block; }
+    .feedback-msg.ok { background: var(--success-bg); color: #14532d; border: 1px solid var(--success); }
+    .feedback-msg.err { background: var(--danger-bg); color: #7f1d1d; border: 1px solid var(--danger); }
+
+    /* Learn Box */
+    .learn-box {
+      background: linear-gradient(to left, #fffbeb, #fef3c7);
+      border: 3px solid #f59e0b;
+      border-radius: 18px;
+      padding: 20px 24px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    /* Section Counter */
+    .section-counter {
+      margin-top: 16px;
+      padding: 10px 16px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+    }
+
+    .c-ok { color: var(--success); }
+    .c-err { color: var(--danger); }
+
+    /* Butterfly Fold Animation */
+    .fold-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    /* Final Evaluation Card */
+    .summary-card {
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .summary-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .summary-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    .pie-wrapper {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pie-circle {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: conic-gradient(var(--success) 0deg, #e2e8f0 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      transition: background 0.5s ease;
+    }
+
+    .pie-inner {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pie-percent {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stats-list {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .stat-pill {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 16px 0 22px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.5s ease;
+    }
+
+    .ltr-num {
+      display: inline-block;
+      unicode-bidi: isolate;
+      direction: ltr;
+    }
+
+    .hidden-line {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .visible-line {
+      opacity: 1 !important;
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* زر العودة إلى الفهرس */
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 25px auto 10px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري
+     ======================================== -->
+<div id="sub-lock-screen">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+    <div class="lock-desc">
+      لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+    </div>
+    <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+      📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+    </a>
+    <button class="btn-check-sub" onclick="verifySubscription()">
+      ✅ تَأْكِيدُ الاِشْتِرَاكِ
+    </button>
+    <div id="sub-status-msg" class="sub-status-msg"></div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Header -->
+  <header class="lesson-header">
+    <div>
+      <h1>مِحْوَرُ تَنَاظُرِ شَكْلٍ</h1>
+      <p style="opacity: 0.95; font-weight: 500;">كِتَابُ التِّلْمِيذِ (ص <span class="ltr-num" dir="ltr">55</span>) وَكَرَّاسُ الْأَنْشِطَةِ (ص <span class="ltr-num" dir="ltr">36</span>)</p>
+    </div>
+    <div class="lesson-badge">الرِّيَاضِيَّاتُ – السَّنَةُ الثَّالِثَةُ – الدَّرْسُ <span class="ltr-num" dir="ltr">34</span></div>
+  </header>
+
+  <!-- ==================== 1. أَكْتَشِفُ ==================== -->
+  <section class="section-card" id="sec-discover">
+    <div class="section-title title-discover">🔍 أَكْتَشِفُ</div>
+
+    <div class="exercise-box" id="ex-disc-1">
+      <p class="instruction-text">1) انْقُلْ رَسْمَ هَذِهِ الْفَرَاشَةِ عَلَى وَرَقَةٍ شَفَّافَةٍ.</p>
+      <p class="instruction-text">2) اطْوِ الْوَرَقَةَ بِحَيْثُ يَنْطَبِقُ جَنَاحُ الْفَرَاشَةِ الْأَيْمَنُ عَلَى الْأَيْسَرِ.</p>
+
+      <div class="visual-stage">
+        <svg id="butterfly-svg" width="320" height="230" viewBox="0 0 320 230">
+          <!-- شبكة خلفية خفيفة -->
+          <rect x="10" y="10" width="300" height="210" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          
+          <!-- الجناح الأيسر الثابت -->
+          <g id="wing-left">
+            <!-- جناح علوي أيسر -->
+            <path d="M160,95 C115,35 35,45 48,105 C56,135 120,130 160,120 Z" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+            <!-- جناح سفلي أيسر -->
+            <path d="M160,120 C115,125 65,145 80,185 C95,212 145,190 160,155 Z" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+            <!-- قرص أزرق أيسر -->
+            <circle cx="95" cy="92" r="14" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+            <!-- مثلث أحمر أيسر -->
+            <polygon points="115,142 98,168 132,168" fill="#f87171" stroke="#1e293b" stroke-width="2"/>
+            <!-- قرن استشعار أيسر -->
+            <path d="M156,75 Q142,42 125,38" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="125" cy="38" r="3.5" fill="#1e293b"/>
+          </g>
+
+          <!-- الجناح الأيمن القابل للطي -->
+          <g id="wing-right" style="transform-origin: 160px 115px; transition: transform 0.8s ease-in-out;">
+            <!-- جناح علوي أيمن -->
+            <path d="M160,95 C205,35 285,45 272,105 C264,135 200,130 160,120 Z" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+            <!-- جناح سفلي أيمن -->
+            <path d="M160,120 C205,125 255,145 240,185 C225,212 175,190 160,155 Z" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+            <!-- قرص أزرق أيمن -->
+            <circle cx="225" cy="92" r="14" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+            <!-- مثلث أحمر أيمن -->
+            <polygon points="205,142 188,168 222,168" fill="#f87171" stroke="#1e293b" stroke-width="2"/>
+            <!-- قرن استشعار أيمن -->
+            <path d="M164,75 Q178,42 195,38" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="195" cy="38" r="3.5" fill="#1e293b"/>
+          </g>
+
+          <!-- جسم الفراشة -->
+          <ellipse cx="160" cy="122" rx="7" ry="44" fill="#92400e" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="160" cy="74" r="7" fill="#78350f" stroke="#1e293b" stroke-width="2"/>
+
+          <!-- أثر الطي (محور التناظر الأحمر) -->
+          <line id="butterfly-axis" x1="160" y1="15" x2="160" y2="215" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="8,5" class="hidden-line"/>
+        </svg>
+
+        <div class="fold-controls">
+          <button type="button" class="btn btn-primary" onclick="foldButterfly(true)">📄 طَيُّ الْوَرَقَةِ (طَبِّقِ الْجَنَاحَيْنِ)</button>
+          <button type="button" class="btn btn-outline" onclick="foldButterfly(false)">📖 فَتْحُ الْوَرَقَةِ</button>
+          <button type="button" class="btn btn-secondary" onclick="showButterflyAxis()">🖍️ ارْسُمْ بِالْأَحْمَرِ أَثَرَ الطَّيِّ</button>
+        </div>
+      </div>
+
+      <p class="instruction-text" style="margin-top: 14px;">مَاذَا تُلَاحِظُ بِالنِّسْبَةِ إِلَى الْقُرْصَيْنِ وَالْمُثَلَّثَيْنِ؟</p>
+      <div class="options-group" id="q-disc-1">
+        <button type="button" class="option-btn" onclick="answerMCQ('q-disc-1', this, true, 'أَحْسَنْتَ! يَنْطَبِقُ الْقُرْصَانِ عَلَى بَعْضِهِمَا تَمَامًا وَيَنْطَبِقُ الْمُثَلَّثَانِ عَلَى بَعْضِهِمَا تَمَامًا.', 'ex-disc-2')">يَنْطَبِقُ الْقُرْصَانِ عَلَى بَعْضِهِمَا وَيَنْطَبِقُ الْمُثَلَّثَانِ عَلَى بَعْضِهِمَا تَمَامًا</button>
+        <button type="button" class="option-btn" onclick="answerMCQ('q-disc-1', this, false, 'لَا يَنْطَبِقُ الْقُرْصَانِ وَلَا الْمُثَلَّثَانِ عَلَى بَعْضِهِمَا', 'ex-disc-2')">لَا يَنْطَبِقُ الْقُرْصَانِ وَلَا الْمُثَلَّثَانِ عَلَى بَعْضِهِمَا</button>
+      </div>
+      <div class="feedback-msg" id="fb-q-disc-1"></div>
+    </div>
+
+    <div class="exercise-box locked-ex" id="ex-disc-2">
+      <p class="instruction-text">3) افْتَحِ الْوَرَقَةَ، وَارْسُمْ بِالْأَحْمَرِ أَثَرَ الطَّيِّ. مَاذَا يُسَمَّى الْمُسْتَقِيمُ الْأَحْمَرُ الَّذِي رَسَمْتَهُ؟</p>
+      <div class="options-group" id="q-disc-2">
+        <button type="button" class="option-btn" onclick="answerMCQ('q-disc-2', this, true, 'مُمْتَازٌ! يُسَمَّى الْمُسْتَقِيمُ الْأَحْمَرُ الَّذِي رَسَمْتَهُ: مِحْوَرَ تَنَاظُرِ الرَّسْمِ.', null, 'sec-apply')">مِحْوَرَ تَنَاظُرِ الرَّسْمِ</button>
+        <button type="button" class="option-btn" onclick="answerMCQ('q-disc-2', this, false, 'ضِلْعَ الرَّسْمِ', null, 'sec-apply')">ضِلْعَ الرَّسْمِ</button>
+        <button type="button" class="option-btn" onclick="answerMCQ('q-disc-2', this, false, 'مُحِيطَ الرَّسْمِ', null, 'sec-apply')">مُحِيطَ الرَّسْمِ</button>
+      </div>
+      <div class="feedback-msg" id="fb-q-disc-2"></div>
+    </div>
+
+    <div class="section-counter" id="counter-discover">
+      <span>حَصِيلَةُ مَرْحَلَةِ (أَكْتَشِفُ):</span>
+      <span><span class="c-ok">✓ الصَّوَابُ: <b id="ok-discover">0</b></span> | <span class="c-err">✗ الْخَطَأُ: <b id="err-discover">0</b></span></span>
+    </div>
+  </section>
+
+  <!-- ==================== 2. أُنْجِزُ ==================== -->
+  <section class="section-card locked" id="sec-apply">
+    <div class="section-title title-apply">✏️ أُنْجِزُ</div>
+
+    <div class="exercise-box" id="ex-apply-1">
+      <p class="instruction-text">1) انْقُلْ، عَلَى وَرَقَةٍ شَفَّافَةٍ، كُلًّا مِنَ الْأَشْكَالِ الْآتِيَةِ. اسْتَعْمِلِ الطَّيَّ لِمَعْرِفَةِ إِنْ كَانَ الشَّكْلُ يَقْبَلُ مِحْوَرَ تَنَاظُرٍ أَوْ أَكْثَرَ، وَارْسُمْهَا:</p>
+
+      <div class="shapes-grid">
+        <!-- الشكل 1: مستطيل (محوران) -->
+        <div class="shape-card">
+          <div class="shape-label">1</div>
+          <svg width="200" height="150" viewBox="0 0 200 150">
+            <rect x="40" y="35" width="120" height="80" fill="#dbeafe" stroke="#1e293b" stroke-width="2.5"/>
+            <!-- المحور العمودي -->
+            <line id="s1-v" x1="100" y1="15" x2="100" y2="135" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4" class="hidden-line"/>
+            <!-- المحور الأفقي -->
+            <line id="s1-h" x1="20" y1="75" x2="180" y2="75" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4" class="hidden-line"/>
+            <!-- القطران (خاطئان للتناظر في المستطيل غير المربع) -->
+            <line id="s1-d1" x1="25" y1="25" x2="175" y2="125" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,4" class="hidden-line"/>
+          </svg>
+          <div>
+            <button type="button" class="btn btn-axis" id="btn-s1-v" onclick="toggleAxis('s1-v', this)">مِحْوَرٌ عَمُودِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-s1-h" onclick="toggleAxis('s1-h', this)">مِحْوَرٌ أُفُقِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-s1-d1" onclick="toggleAxis('s1-d1', this)">مِحْوَرٌ مَائِلٌ</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:8px; width:100%; justify-content:center;" id="chk-s1" onclick="checkShapeAxes('s1', ['s1-v', 's1-h'], ['s1-d1'])">تَحَقَّقْ مِنَ الشَّكْلِ (1)</button>
+          <div class="feedback-msg" id="fb-s1"></div>
+        </div>
+
+        <!-- الشكل 2: شبه منحرف قائم / غير متناظر (0 محاور) -->
+        <div class="shape-card">
+          <div class="shape-label">2</div>
+          <svg width="200" height="150" viewBox="0 0 200 150">
+            <polygon points="45,35 120,35 165,115 45,115" fill="#fef3c7" stroke="#1e293b" stroke-width="2.5"/>
+            <line id="s2-v" x1="100" y1="15" x2="100" y2="135" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4" class="hidden-line"/>
+            <line id="s2-h" x1="25" y1="75" x2="180" y2="75" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4" class="hidden-line"/>
+          </svg>
+          <div>
+            <button type="button" class="btn btn-axis" id="btn-s2-v" onclick="toggleAxis('s2-v', this)">مِحْوَرٌ عَمُودِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-s2-h" onclick="toggleAxis('s2-h', this)">مِحْوَرٌ أُفُقِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-s2-none" onclick="toggleNoneAxis('s2', this)">لَا يَقْبَلُ أَيَّ مِحْوَرٍ</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:8px; width:100%; justify-content:center;" id="chk-s2" onclick="checkShapeNone('s2')">تَحَقَّقْ مِنَ الشَّكْلِ (2)</button>
+          <div class="feedback-msg" id="fb-s2"></div>
+        </div>
+
+        <!-- الشكل 3: مثلث متساوي الساقين (محور واحد) -->
+        <div class="shape-card">
+          <div class="shape-label">3</div>
+          <svg width="200" height="150" viewBox="0 0 200 150">
+            <polygon points="100,25 45,120 155,120" fill="#dcfce7" stroke="#1e293b" stroke-width="2.5"/>
+            <line id="s3-v" x1="100" y1="10" x2="100" y2="138" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4" class="hidden-line"/>
+            <line id="s3-h" x1="25" y1="80" x2="175" y2="80" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4" class="hidden-line"/>
+          </svg>
+          <div>
+            <button type="button" class="btn btn-axis" id="btn-s3-v" onclick="toggleAxis('s3-v', this)">مِحْوَرٌ عَمُودِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-s3-h" onclick="toggleAxis('s3-h', this)">مِحْوَرٌ أُفُقِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-s3-none" onclick="toggleNoneAxis('s3', this)">لَا يَقْبَلُ أَيَّ مِحْوَرٍ</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:8px; width:100%; justify-content:center;" id="chk-s3" onclick="checkShapeAxes('s3', ['s3-v'], ['s3-h'])">تَحَقَّقْ مِنَ الشَّكْلِ (3)</button>
+          <div class="feedback-msg" id="fb-s3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-box locked-ex" id="ex-apply-2">
+      <p class="instruction-text">2) انْقُلْ ثُمَّ أَكْمِلْ كُلًّا مِنَ الْعِبَارَاتِ التَّالِيَةِ:</p>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 1.15rem; font-weight: 700;">
+        <div>
+          • الشَّكْلُ
+          <select class="inline-select" id="sel-apply-1">
+            <option value="">-- اخْتَرْ --</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+          لَيْسَ لَهُ مِحْوَرُ تَنَاظُرٍ.
+        </div>
+        <div>
+          • الشَّكْلُ
+          <select class="inline-select" id="sel-apply-2">
+            <option value="">-- اخْتَرْ --</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+          لَهُ مِحْوَرَانِ (اثْنَانِ) لِلتَّنَاظُرِ.
+        </div>
+        <div>
+          • الشَّكْلُ
+          <select class="inline-select" id="sel-apply-3">
+            <option value="">-- اخْتَرْ --</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+          لَهُ مِحْوَرُ تَنَاظُرٍ وَاحِدٌ.
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" style="margin-top: 14px;" id="btn-chk-apply-2" onclick="checkApplyDropdowns()">✓ تَحَقَّقْ مِنَ الْإِجَابَاتِ</button>
+      <div class="feedback-msg" id="fb-apply-2"></div>
+    </div>
+
+    <div class="section-counter" id="counter-apply">
+      <span>حَصِيلَةُ مَرْحَلَةِ (أُنْجِزُ):</span>
+      <span><span class="c-ok">✓ الصَّوَابُ: <b id="ok-apply">0</b></span> | <span class="c-err">✗ الْخَطَأُ: <b id="err-apply">0</b></span></span>
+    </div>
+  </section>
+
+  <!-- ==================== 3. تَعَلَّمْتُ ==================== -->
+  <section class="section-card locked" id="sec-learn">
+    <div class="section-title title-learn">💡 تَعَلَّمْتُ</div>
+    <div class="learn-box">
+      يَقْبَلُ شَكْلٌ مِحْوَرَ تَنَاظُرٍ، إِذَا انْطَبَقَ جُزْءَاهُ تَمَامًا عِنْدَمَا نَطْوِيهِ حَسْبَ خَطِّ الطَّيِّ، يُسَمَّى هَذَا الْخَطُّ مِحْوَرَ التَّنَاظُرِ.
+    </div>
+  </section>
+
+  <!-- ==================== 4. أَتَمَرَّنُ (كراس الأنشطة ص 36) ==================== -->
+  <section class="section-card locked" id="sec-practice">
+    <div class="section-title title-practice">📝 أَتَمَرَّنُ (كَرَّاسُ الْأَنْشِطَةِ ص <span class="ltr-num" dir="ltr">36</span>)</div>
+
+    <!-- التمرين 1 -->
+    <div class="exercise-box" id="ex-prac-1">
+      <p class="instruction-text">1) أَنْقُلُ، عَلَى وَرَقَةٍ شَفَّافَةٍ الشَّكْلَ فِي كُلِّ حَالَةٍ، وَأَسْتَعْمِلُ الطَّيَّ لِمَعْرِفَةِ إِنْ كَانَ الشَّكْلُ يَقْبَلُ مِحْوَرَ تَنَاظُرٍ أَوْ أَكْثَرَ، وَأَرْسُمُهُ:</p>
+      
+      <div class="shapes-grid">
+        <!-- الحالة 1: شكل قلب / سهم متناظر (محور واحد) -->
+        <div class="shape-card">
+          <div class="shape-label">1</div>
+          <svg width="200" height="160" viewBox="0 0 200 160">
+            <path d="M100,25 L155,75 L125,75 L125,135 L75,135 L75,75 L45,75 Z" fill="#e0f2fe" stroke="#1e293b" stroke-width="2.5"/>
+            <line id="p1-v" x1="100" y1="10" x2="100" y2="150" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4" class="hidden-line"/>
+            <line id="p1-h" x1="25" y1="80" x2="175" y2="80" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4" class="hidden-line"/>
+          </svg>
+          <div>
+            <button type="button" class="btn btn-axis" id="btn-p1-v" onclick="toggleAxis('p1-v', this)">مِحْوَرٌ عَمُودِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-p1-h" onclick="toggleAxis('p1-h', this)">مِحْوَرٌ أُفُقِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-p1-none" onclick="toggleNoneAxis('p1', this)">لَا يَقْبَلُ مِحْوَرًا</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:8px; width:100%; justify-content:center;" id="chk-p1" onclick="checkPractice1A()">تَحَقَّقْ مِنَ الشَّكْلِ (1)</button>
+          <div class="feedback-msg" id="fb-p1"></div>
+        </div>
+
+        <!-- الحالة 2: مربع / معين قائم (4 محاور) -->
+        <div class="shape-card">
+          <div class="shape-label">2</div>
+          <svg width="200" height="160" viewBox="0 0 200 160">
+            <rect x="50" y="30" width="100" height="100" fill="#fce7f3" stroke="#1e293b" stroke-width="2.5"/>
+            <line id="p2-v" x1="100" y1="12" x2="100" y2="148" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4" class="hidden-line"/>
+            <line id="p2-h" x1="30" y1="80" x2="170" y2="80" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4" class="hidden-line"/>
+            <line id="p2-d1" x1="35" y1="15" x2="165" y2="145" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4" class="hidden-line"/>
+            <line id="p2-d2" x1="165" y1="15" x2="35" y2="145" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4" class="hidden-line"/>
+          </svg>
+          <div>
+            <button type="button" class="btn btn-axis" id="btn-p2-v" onclick="toggleAxis('p2-v', this)">عَمُودِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-p2-h" onclick="toggleAxis('p2-h', this)">أُفُقِيٌّ</button>
+            <button type="button" class="btn btn-axis" id="btn-p2-d1" onclick="toggleAxis('p2-d1', this)">قُطْرٌ 1</button>
+            <button type="button" class="btn btn-axis" id="btn-p2-d2" onclick="toggleAxis('p2-d2', this)">قُطْرٌ 2</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:8px; width:100%; justify-content:center;" id="chk-p2" onclick="checkPractice1B()">تَحَقَّقْ مِنَ الشَّكْلِ (2)</button>
+          <div class="feedback-msg" id="fb-p2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- التمرين 2 (العربة على المرصوفة) -->
+    <div class="exercise-box locked-ex" id="ex-prac-2">
+      <p class="instruction-text">2) (1) ضَعْ إِشَارَةَ (×) أَمَامَ الْجَوَابِ الصَّحِيحِ:</p>
+      <p class="sub-instruction">يَقُولُ رَائِدٌ إِنَّ لِهَذَا الشَّكْلِ مِحْوَرَ تَنَاظُرٍ وَاحِدٍ. هَلْ هُوَ عَلَى صَوَابٍ؟</p>
+
+      <div class="visual-stage">
+        <!-- رسم العربة مطابق للصورة المرفقة: مستطيل عرضه 6 مربعات وارتفاعه 3 مربعات + عجلتان دائريتان -->
+        <svg width="260" height="190" viewBox="0 0 260 190">
+          <!-- شبكة المرصوفة -->
+          <defs>
+            <pattern id="grid25" width="25" height="25" patternUnits="userSpaceOnUse">
+              <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#93c5fd" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="10" y="10" width="240" height="170" fill="url(#grid25)" stroke="#93c5fd" stroke-width="1"/>
+          
+          <!-- جسم العربة (مستطيل 6x3 مربعات = 150x75) -->
+          <rect x="50" y="35" width="150" height="75" fill="rgba(255,255,255,0.6)" stroke="#0f172a" stroke-width="2.5"/>
+          <!-- العجلة اليسرى (قطرها مربعان = 50) -->
+          <circle cx="75" cy="135" r="25" fill="rgba(255,255,255,0.6)" stroke="#0f172a" stroke-width="2.5"/>
+          <!-- العجلة اليمنى (قطرها مربعان = 50) -->
+          <circle cx="175" cy="135" r="25" fill="rgba(255,255,255,0.6)" stroke="#0f172a" stroke-width="2.5"/>
+
+          <!-- محور التناظر العمودي للعربة -->
+          <line id="cart-axis" x1="125" y1="15" x2="125" y2="175" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="7,4" class="hidden-line"/>
+        </svg>
+      </div>
+
+      <div class="options-group" id="q-prac-2-1">
+        <button type="button" class="option-btn" onclick="answerMCQ('q-prac-2-1', this, true, 'نَعَمْ! رَائِدٌ عَلَى صَوَابٍ، لِهَذَا الشَّكْلِ مِحْوَرُ تَنَاظُرٍ وَاحِدٌ عَمُودِيٌّ فِي الْوَسَطِ.', 'sub-prac-2-2')">نَعَمْ</button>
+        <button type="button" class="option-btn" onclick="answerMCQ('q-prac-2-1', this, false, 'لَا', 'sub-prac-2-2')">لَا</button>
+      </div>
+      <div class="feedback-msg" id="fb-q-prac-2-1"></div>
+
+      <div id="sub-prac-2-2" class="locked-ex" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1;">
+        <p class="instruction-text">(2) ارْسُمْ مِحْوَرَ تَنَاظُرِ الشَّكْلِ:</p>
+        <button type="button" class="btn btn-secondary" id="btn-draw-cart" onclick="drawCartAxis()">🖍️ ارْسُمْ مِحْوَرَ تَنَاظُرِ الشَّكْلِ</button>
+        <div class="feedback-msg" id="fb-cart-axis"></div>
+      </div>
+    </div>
+
+    <!-- التمرين 3 (المعين والمستقيم الأحمر) -->
+    <div class="exercise-box locked-ex" id="ex-prac-3">
+      <p class="instruction-text">3) (1) ضَعْ إِشَارَةَ (×) أَمَامَ الْجَوَابِ الصَّحِيحِ:</p>
+      <p class="sub-instruction">تَقُولُ حَنِينُ إِنَّ الْمُسْتَقِيمَ الْأَحْمَرَ لَيْسَ مِحْوَرَ تَنَاظُرِ الشَّكْلِ. هَلْ هِيَ عَلَى صَوَابٍ؟</p>
+
+      <div class="visual-stage">
+        <!-- رسم المعين المائل مع المستقيم الأحمر الموازي للضلعين كما في الصورة -->
+        <svg width="280" height="170" viewBox="0 0 280 170">
+          <!-- معين رؤوسه: (140,30), (235,85), (140,140), (45,85) -->
+          <polygon points="140,30 235,85 140,140 45,85" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <!-- المستقيم الأحمر المرسوم في الكتاب (مائل يمر بمنتصف الضلعين المتقابلين، وهو محور تناظر للمعين!) -->
+          <line x1="30" y1="148" x2="250" y2="22" stroke="#991b1b" stroke-width="3"/>
+          <!-- محور تناظر إضافي يظهر عند الحل -->
+          <line id="rhombus-axis-2" x1="140" y1="12" x2="140" y2="158" stroke="#16a34a" stroke-width="3" stroke-dasharray="6,4" class="hidden-line"/>
+        </svg>
+      </div>
+
+      <div class="options-group" id="q-prac-3-1">
+        <button type="button" class="option-btn" onclick="answerMCQ('q-prac-3-1', this, false, 'نَعَمْ', 'sub-prac-3-2')">نَعَمْ</button>
+        <button type="button" class="option-btn" onclick="answerMCQ('q-prac-3-1', this, true, 'أَحْسَنْتَ! حَنِينُ لَيْسَتْ عَلَى صَوَابٍ، لِأَنَّ الْمُسْتَقِيمَ الْأَحْمَرَ هُوَ مِحْوَرُ تَنَاظُرٍ لِهَذَا الْمُعَيَّنِ.', 'sub-prac-3-2')">لَا</button>
+      </div>
+      <div class="feedback-msg" id="fb-q-prac-3-1"></div>
+
+      <div id="sub-prac-3-2" class="locked-ex" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1;">
+        <p class="instruction-text">(2) إِذَا كَانَ الْجَوَابُ: لَا، ارْسُمْ مِحْوَرَ تَنَاظُرٍ لِهَذَا الشَّكْلِ:</p>
+        <button type="button" class="btn btn-secondary" id="btn-draw-rhombus" onclick="drawRhombusAxis()">🖍️ ارْسُمْ مِحْوَرَ تَنَاظُرٍ آخَرَ لِلشَّكْلِ</button>
+        <div class="feedback-msg" id="fb-rhombus-axis"></div>
+      </div>
+    </div>
+
+    <div class="section-counter" id="counter-practice">
+      <span>حَصِيلَةُ مَرْحَلَةِ (أَتَمَرَّنُ):</span>
+      <span><span class="c-ok">✓ الصَّوَابُ: <b id="ok-practice">0</b></span> | <span class="c-err">✗ الْخَطَأُ: <b id="err-practice">0</b></span></span>
+    </div>
+  </section>
+
+  <!-- ==================== 5. أَبْحَثُ ==================== -->
+  <section class="section-card locked" id="sec-search">
+    <div class="section-title title-search">🧠 أَبْحَثُ</div>
+
+    <div class="exercise-box" id="ex-search-1">
+      <p class="instruction-text">مَا عَدَدُ مَحَاوِرِ تَنَاظُرِ الشَّكْلِ؟</p>
+
+      <div class="visual-stage">
+        <!-- النجمة الخماسية الخضراء مطابقة للصورة المرفقة -->
+        <svg width="240" height="230" viewBox="0 0 240 230">
+          <!-- حساب رؤوس النجمة الخماسية المنتظمة مركزها (120,120) نصف القطر الخارجي 95 -->
+          <polygon points="120,25 142,90 210,90 155,130 176,195 120,155 64,195 85,130 30,90 98,90" fill="#86efac" stroke="#0f172a" stroke-width="2.5"/>
+          <!-- خطوط داخلية للنجمة الخماسية كما في الرسم -->
+          <line x1="120" y1="25" x2="176" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="120" y1="25" x2="64" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="30" y1="90" x2="210" y2="90" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="30" y1="90" x2="176" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="210" y1="90" x2="64" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+
+          <!-- محاور التناظر الخمسة للنجمة -->
+          <g id="star-axes" class="hidden-line">
+            <line x1="120" y1="10" x2="120" y2="215" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <line x1="18" y1="86" x2="205" y2="152" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <line x1="222" y1="86" x2="35" y2="152" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <line x1="55" y1="208" x2="172" y2="48" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <line x1="185" y1="208" x2="68" y2="48" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="options-group" id="q-search-1">
+        <button type="button" class="option-btn" onclick="answerStar('q-search-1', this, false)"><span class="ltr-num" dir="ltr">1</span></button>
+        <button type="button" class="option-btn" onclick="answerStar('q-search-1', this, false)"><span class="ltr-num" dir="ltr">3</span></button>
+        <button type="button" class="option-btn" onclick="answerStar('q-search-1', this, true)"><span class="ltr-num" dir="ltr">5</span></button>
+        <button type="button" class="option-btn" onclick="answerStar('q-search-1', this, false)"><span class="ltr-num" dir="ltr">10</span></button>
+      </div>
+      <div class="feedback-msg" id="fb-q-search-1"></div>
+    </div>
+
+    <div class="section-counter" id="counter-search">
+      <span>حَصِيلَةُ مَرْحَلَةِ (أَبْحَثُ):</span>
+      <span><span class="c-ok">✓ الصَّوَابُ: <b id="ok-search">0</b></span> | <span class="c-err">✗ الْخَطَأُ: <b id="err-search">0</b></span></span>
+    </div>
+  </section>
+
+  <!-- ==================== 6. التقييم النهائي (أسفل التمارين مباشرة) ==================== -->
+  <section class="summary-card" id="final-evaluation">
+    <div class="summary-title">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</div>
+
+    <div class="summary-grid">
+      <!-- الدائرة النسبية -->
+      <div class="pie-wrapper">
+        <div class="pie-circle" id="pie-chart">
+          <div class="pie-inner">
+            <span class="pie-percent ltr-num" dir="ltr" id="total-percent">0%</span>
+            <span style="font-size: 0.85rem; color: #64748b; font-weight: 700;">نِسْبَةُ النَّجَاحِ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- الإحصائيات -->
+      <div class="stats-list">
+        <div class="stat-pill">
+          إِجْمَالِيُّ الْأَسْئِلَةِ الْمُجَابِ عَنْهَا: <span class="ltr-num" dir="ltr" id="total-answered">0</span> / <span class="ltr-num" dir="ltr" id="total-questions">10</span>
+        </div>
+        <div class="stat-pill c-ok">
+          ✓ مَجْمُوعُ الْإِجَابَاتِ الصَّحِيحَةِ: <span class="ltr-num" dir="ltr" id="total-ok">0</span>
+        </div>
+        <div class="stat-pill c-err">
+          ✗ مَجْمُوعُ الْإِجَابَاتِ الْخَاطِئَةِ: <span class="ltr-num" dir="ltr" id="total-err">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+
+    <p id="final-message" style="font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: 18px;">
+      أَكْمِلْ حَلَّ التَّمَارِينِ بِالتَّرْتِيبِ لِتَظْهَرَ نَتِيجَتُكَ النِّهَائِيَّةُ!
+    </p>
+
+    <button type="button" class="btn btn-primary" style="font-size: 1.1rem; padding: 12px 26px;" onclick="location.reload()">
+      🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ
+    </button>
+  </section>
+
+  <!-- ========================================
+       زر العودة إلى الفهرس
+       ======================================== -->
+  <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+</div>
+
+<!-- ========================================
+     سكريبت الحماية (Membership Check)
+     ======================================== -->
+<script>
+  // إعدادات القناة - السنة الثالثة
+  const CHANNEL_ID = "-1003910412986";
+
+  // تهيئة Telegram WebApp
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  async function verifySubscription() {
+    const statusMsg = document.getElementById('sub-status-msg');
+    statusMsg.style.color = "#0288d1";
+    statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+    let userId = null;
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      userId = tg.initDataUnsafe.user.id;
+    }
+
+    if (!userId) {
+      statusMsg.style.color = "#e65100";
+      statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+      return;
+    }
+
+    try {
+      const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.isSubscribed) {
+        statusMsg.style.color = "#2e7d32";
+        statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+        setTimeout(() => {
+          document.getElementById('sub-lock-screen').style.display = 'none';
+        }, 600);
+      } else {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+      }
+    } catch (error) {
+      statusMsg.style.color = "#c62828";
+      statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+    }
+  }
+
+  window.addEventListener('load', () => {
+    verifySubscription();
+  });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي
+     ======================================== -->
+<script>
+  // إجمالي عدد الأسئلة التفاعلية القابلة للتقييم في الدرس = 10 أسئلة
+  const TOTAL_QUESTIONS = 10;
+
+  const scores = {
+    discover: { ok: 0, err: 0 },
+    apply: { ok: 0, err: 0 },
+    practice: { ok: 0, err: 0 },
+    search: { ok: 0, err: 0 }
+  };
+
+  function updateAllCounters() {
+    document.getElementById('ok-discover').textContent = scores.discover.ok;
+    document.getElementById('err-discover').textContent = scores.discover.err;
+
+    document.getElementById('ok-apply').textContent = scores.apply.ok;
+    document.getElementById('err-apply').textContent = scores.apply.err;
+
+    document.getElementById('ok-practice').textContent = scores.practice.ok;
+    document.getElementById('err-practice').textContent = scores.practice.err;
+
+    document.getElementById('ok-search').textContent = scores.search.ok;
+    document.getElementById('err-search').textContent = scores.search.err;
+
+    const totalOk = scores.discover.ok + scores.apply.ok + scores.practice.ok + scores.search.ok;
+    const totalErr = scores.discover.err + scores.apply.err + scores.practice.err + scores.search.err;
+    const answered = totalOk + totalErr;
+
+    document.getElementById('total-ok').textContent = totalOk;
+    document.getElementById('total-err').textContent = totalErr;
+    document.getElementById('total-answered').textContent = answered;
+
+    // حساب النسبة المئوية بحيث لا تتجاوز 100% أبداً
+    let pct = Math.round((totalOk / TOTAL_QUESTIONS) * 100);
+    if (pct > 100) pct = 100;
+    if (pct < 0) pct = 0;
+
+    document.getElementById('total-percent').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = ((answered / TOTAL_QUESTIONS) * 100) + '%';
+
+    // تحديث الدائرة النسبية (conic-gradient)
+    const okDeg = Math.round((totalOk / TOTAL_QUESTIONS) * 360);
+    const errDeg = Math.round((totalErr / TOTAL_QUESTIONS) * 360);
+    const pie = document.getElementById('pie-chart');
+
+    if (answered === 0) {
+      pie.style.background = 'conic-gradient(#e2e8f0 0deg 360deg)';
+    } else {
+      pie.style.background = `conic-gradient(
+        var(--success) 0deg ${okDeg}deg,
+        var(--danger) ${okDeg}deg ${okDeg + errDeg}deg,
+        #e2e8f0 ${okDeg + errDeg}deg 360deg
+      )`;
+    }
+
+    if (answered === TOTAL_QUESTIONS) {
+      const msg = document.getElementById('final-message');
+      if (pct === 100) {
+        msg.textContent = '🌟 عَمَلٌ رَائِعٌ وَمُمْتَازٌ! لَقَدْ أَجَبْتَ عَنْ جَمِيعِ الْأَسْئِلَةِ بِصَوَابٍ (100%).';
+        msg.style.color = 'var(--success)';
+      } else if (pct >= 60) {
+        msg.textContent = '👏 أَحْسَنْتَ! نَتِيجَةٌ جَيِّدَةٌ، رَاجِعِ الْأَخْطَاءَ الْمُلَوَّنَةَ بِالْأَحْمَرِ فِي الْأَعْلَى.';
+      } else {
+        msg.textContent = '💪 حَاوِلْ مَرَّةً أُخْرَى بَعْدَ مُرَاجَعَةِ قَاعِدَةِ (تَعَلَّمْتُ) لِتُحَقِّقَ نَتِيجَةً أَفْضَلَ!';
+      }
+    }
+  }
+
+  function unlockElement(id) {
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove('locked');
+      el.classList.remove('locked-ex');
+    }
+  }
+
+  function getSectionKey(groupId) {
+    if (groupId.includes('disc')) return 'discover';
+    if (groupId.includes('apply') || groupId.startsWith('s')) return 'apply';
+    if (groupId.includes('prac') || groupId.startsWith('p') || groupId.includes('cart') || groupId.includes('rhombus')) return 'practice';
+    return 'search';
+  }
+
+  // محاكاة طي الفراشة في مرحلة أكتشف
+  function foldButterfly(isFolded) {
+    const rightWing = document.getElementById('wing-right');
+    if (isFolded) {
+      rightWing.style.transform = 'scaleX(-1)';
+    } else {
+      rightWing.style.transform = 'scaleX(1)';
+    }
+  }
+
+  function showButterflyAxis() {
+    foldButterfly(false);
+    document.getElementById('butterfly-axis').classList.add('visible-line');
+  }
+
+  // دالة الأسئلة ذات الاختيار الواحد (محاولة واحدة فقط وتجميد السؤال)
+  function answerMCQ(groupId, btnEl, isCorrect, feedbackText, nextExId, nextSecId) {
+    const container = document.getElementById(groupId);
+    const buttons = container.querySelectorAll('button');
+    buttons.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById('fb-' + groupId);
+    const secKey = getSectionKey(groupId);
+
+    if (isCorrect) {
+      btnEl.classList.add('correct-ans');
+      fb.textContent = '✓ ' + feedbackText;
+      fb.className = 'feedback-msg show ok';
+      scores[secKey].ok++;
+    } else {
+      btnEl.classList.add('wrong-ans');
+      // إظهار الإجابة الصحيحة باللون الأخضر
+      buttons.forEach(b => {
+        if (b.getAttribute('onclick').includes('true')) {
+          b.classList.add('correct-ans');
+        }
+      });
+      fb.textContent = '✗ إِجَابَةٌ خَاطِئَةٌ! الصَّوَابُ هُوَ: ' + feedbackText;
+      fb.className = 'feedback-msg show err';
+      scores[secKey].err++;
+    }
+
+    if (groupId === 'q-disc-2') {
+      showButterflyAxis();
+    }
+
+    updateAllCounters();
+    unlockElement(nextExId);
+    if (nextSecId) {
+      unlockElement(nextSecId);
+      if (nextSecId === 'sec-learn') {
+        unlockElement('sec-practice');
+      }
+    }
+  }
+
+  // التحكم في رسم المحاور في الأشكال
+  function toggleAxis(lineId, btnEl) {
+    const prefix = lineId.split('-')[0];
+    const noneBtn = document.getElementById('btn-' + prefix + '-none');
+    if (noneBtn) noneBtn.classList.remove('selected');
+
+    btnEl.classList.toggle('selected');
+    const line = document.getElementById(lineId);
+    if (btnEl.classList.contains('selected')) {
+      line.classList.add('visible-line');
+    } else {
+      line.classList.remove('visible-line');
+    }
+  }
+
+  function toggleNoneAxis(prefix, btnEl) {
+    btnEl.classList.toggle('selected');
+    const card = btnEl.closest('.shape-card');
+    card.querySelectorAll('.btn-axis').forEach(b => {
+      if (b !== btnEl) b.classList.remove('selected');
+    });
+    card.querySelectorAll('line').forEach(l => l.classList.remove('visible-line'));
+  }
+
+  // تتبع إتمام الأشكال الثلاثة في أُنْجِزُ
+  let applyShapesDone = 0;
+  function checkApplyShapesCompletion() {
+    applyShapesDone++;
+    if (applyShapesDone === 3) {
+      unlockElement('ex-apply-2');
+    }
+  }
+
+  function checkShapeAxes(prefix, requiredIds, forbiddenIds) {
+    const chkBtn = document.getElementById('chk-' + prefix);
+    chkBtn.disabled = true;
+    const card = chkBtn.closest('.shape-card');
+    card.querySelectorAll('.btn-axis').forEach(b => b.disabled = true);
+
+    const allReqSelected = requiredIds.every(id => document.getElementById('btn-' + id).classList.contains('selected'));
+    const noForbiddenSelected = forbiddenIds.every(id => !document.getElementById('btn-' + id).classList.contains('selected'));
+    const noneBtn = document.getElementById('btn-' + prefix + '-none');
+    const noneNotSelected = !noneBtn || !noneBtn.classList.contains('selected');
+
+    const fb = document.getElementById('fb-' + prefix);
+    if (allReqSelected && noForbiddenSelected && noneNotSelected) {
+      fb.textContent = '✓ أَحْسَنْتَ! رَسْمُ الْمَحَاوِرِ صَحِيحٌ.';
+      fb.className = 'feedback-msg show ok';
+      scores.apply.ok++;
+    } else {
+      fb.textContent = '✗ خَطَأٌ! لَاحِظِ الْمَحَاوِرَ الصَّحِيحَةَ بِالْأَحْمَرِ.';
+      fb.className = 'feedback-msg show err';
+      scores.apply.err++;
+      // إظهار الصواب
+      requiredIds.forEach(id => document.getElementById(id).classList.add('visible-line'));
+      forbiddenIds.forEach(id => document.getElementById(id).classList.remove('visible-line'));
+    }
+
+    updateAllCounters();
+    checkApplyShapesCompletion();
+  }
+
+  function checkShapeNone(prefix) {
+    const chkBtn = document.getElementById('chk-' + prefix);
+    chkBtn.disabled = true;
+    const card = chkBtn.closest('.shape-card');
+    card.querySelectorAll('.btn-axis').forEach(b => b.disabled = true);
+
+    const noneSelected = document.getElementById('btn-' + prefix + '-none').classList.contains('selected');
+    const fb = document.getElementById('fb-' + prefix);
+
+    if (noneSelected) {
+      fb.textContent = '✓ صَحِيحٌ! هَذَا الشَّكْلُ لَا يَقْبَلُ أَيَّ مِحْوَرِ تَنَاظُرٍ.';
+      fb.className = 'feedback-msg show ok';
+      scores.apply.ok++;
+    } else {
+      fb.textContent = '✗ خَطَأٌ! هَذَا الشَّكْلُ لَيْسَ لَهُ مِحْوَرُ تَنَاظُرٍ.';
+      fb.className = 'feedback-msg show err';
+      scores.apply.err++;
+      card.querySelectorAll('line').forEach(l => l.classList.remove('visible-line'));
+    }
+
+    updateAllCounters();
+    checkApplyShapesCompletion();
+  }
+
+  // التحقق من القوائم المنسدلة في أُنْجِزُ (2)
+  function checkApplyDropdowns() {
+    const btn = document.getElementById('btn-chk-apply-2');
+    btn.disabled = true;
+
+    const s1 = document.getElementById('sel-apply-1'); // الصواب: 2
+    const s2 = document.getElementById('sel-apply-2'); // الصواب: 1
+    const s3 = document.getElementById('sel-apply-3'); // الصواب: 3
+
+    s1.disabled = true;
+    s2.disabled = true;
+    s3.disabled = true;
+
+    const ok1 = s1.value === '2';
+    const ok2 = s2.value === '1';
+    const ok3 = s3.value === '3';
+
+    s1.classList.add(ok1 ? 'correct-ans' : 'wrong-ans');
+    s2.classList.add(ok2 ? 'correct-ans' : 'wrong-ans');
+    s3.classList.add(ok3 ? 'correct-ans' : 'wrong-ans');
+
+    const fb = document.getElementById('fb-apply-2');
+    if (ok1 && ok2 && ok3) {
+      fb.textContent = '✓ مُمْتَازٌ! جَمِيعُ الْعِبَارَاتِ صَحِيحَةٌ: الشَّكْلُ 2 لَيْسَ لَهُ مِحْوَرٌ، الشَّكْلُ 1 لَهُ مِحْوَرَانِ، الشَّكْلُ 3 لَهُ مِحْوَرٌ وَاحِدٌ.';
+      fb.className = 'feedback-msg show ok';
+      scores.apply.ok++;
+    } else {
+      fb.textContent = '✗ هُنَاكَ خَطَأٌ! الصَّوَابُ: الشَّكْلُ (2) لَيْسَ لَهُ مِحْوَرُ تَنَاظُرٍ، الشَّكْلُ (1) لَهُ مِحْوَرَانِ، الشَّكْلُ (3) لَهُ مِحْوَرٌ وَاحِدٌ.';
+      fb.className = 'feedback-msg show err';
+      scores.apply.err++;
+    }
+
+    updateAllCounters();
+    unlockElement('sec-learn');
+    unlockElement('sec-practice');
+  }
+
+  // أَتَمَرَّنُ - التمرين 1
+  let prac1Done = 0;
+  function checkPrac1Done() {
+    prac1Done++;
+    if (prac1Done === 2) {
+      unlockElement('ex-prac-2');
+    }
+  }
+
+  function checkPractice1A() {
+    const chkBtn = document.getElementById('chk-p1');
+    chkBtn.disabled = true;
+    const card = chkBtn.closest('.shape-card');
+    card.querySelectorAll('.btn-axis').forEach(b => b.disabled = true);
+
+    const vSel = document.getElementById('btn-p1-v').classList.contains('selected');
+    const hSel = document.getElementById('btn-p1-h').classList.contains('selected');
+    const nSel = document.getElementById('btn-p1-none').classList.contains('selected');
+
+    const fb = document.getElementById('fb-p1');
+    if (vSel && !hSel && !nSel) {
+      fb.textContent = '✓ صَحِيحٌ! لِهَذَا الشَّكْلِ مِحْوَرُ تَنَاظُرٍ عَمُودِيٌّ وَاحِدٌ.';
+      fb.className = 'feedback-msg show ok';
+      scores.practice.ok++;
+    } else {
+      fb.textContent = '✗ خَطَأٌ! لِهَذَا الشَّكْلِ مِحْوَرُ تَنَاظُرٍ عَمُودِيٌّ وَاحِدٌ (بِالْأَحْمَرِ).';
+      fb.className = 'feedback-msg show err';
+      scores.practice.err++;
+      document.getElementById('p1-v').classList.add('visible-line');
+      document.getElementById('p1-h').classList.remove('visible-line');
+    }
+    updateAllCounters();
+    checkPrac1Done();
+  }
+
+  function checkPractice1B() {
+    const chkBtn = document.getElementById('chk-p2');
+    chkBtn.disabled = true;
+    const card = chkBtn.closest('.shape-card');
+    card.querySelectorAll('.btn-axis').forEach(b => b.disabled = true);
+
+    const all4 = ['p2-v', 'p2-h', 'p2-d1', 'p2-d2'].every(id => document.getElementById('btn-' + id).classList.contains('selected'));
+    const fb = document.getElementById('fb-p2');
+
+    if (all4) {
+      fb.textContent = '✓ رَائِعٌ! لِلْمُرَبَّعِ 4 مَحَاوِرِ تَنَاظُرٍ.';
+      fb.className = 'feedback-msg show ok';
+      scores.practice.ok++;
+    } else {
+      fb.textContent = '✗ خَطَأٌ! لِهَذَا الشَّكْلِ 4 مَحَاوِرِ تَنَاظُرٍ (مُوَضَّحَةٌ بِالْأَحْمَرِ).';
+      fb.className = 'feedback-msg show err';
+      scores.practice.err++;
+      ['p2-v', 'p2-h', 'p2-d1', 'p2-d2'].forEach(id => document.getElementById(id).classList.add('visible-line'));
+    }
+    updateAllCounters();
+    checkPrac1Done();
+  }
+
+  // أَتَمَرَّنُ - التمرين 2 (2) رسم محور العربة
+  function drawCartAxis() {
+    const btn = document.getElementById('btn-draw-cart');
+    btn.disabled = true;
+    document.getElementById('cart-axis').classList.add('visible-line');
+    const fb = document.getElementById('fb-cart-axis');
+    fb.textContent = '✓ أَحْسَنْتَ! هَذَا هُوَ مِحْوَرُ تَنَاظُرِ الْعَرَبَةِ (يَقْسِمُهَا إِلَى نِصْفَيْنِ مُتَطَابِقَيْنِ تَمَامًا).';
+    fb.className = 'feedback-msg show ok';
+    unlockElement('ex-prac-3');
+  }
+
+  // أَتَمَرَّنُ - التمرين 3 (2) رسم محور المعين
+  function drawRhombusAxis() {
+    const btn = document.getElementById('btn-draw-rhombus');
+    btn.disabled = true;
+    document.getElementById('rhombus-axis-2').classList.add('visible-line');
+    const fb = document.getElementById('fb-rhombus-axis');
+    fb.textContent = '✓ مُمْتَازٌ! رَسَمْتَ مِحْوَرَ تَنَاظُرٍ آخَرَ لِهَذَا الشَّكْلِ (بِالْأَخْضَرِ).';
+    fb.className = 'feedback-msg show ok';
+    unlockElement('sec-search');
+  }
+
+  // أَبْحَثُ - النجمة الخماسية
+  function answerStar(groupId, btnEl, isCorrect) {
+    const container = document.getElementById(groupId);
+    const buttons = container.querySelectorAll('button');
+    buttons.forEach(b => b.disabled = true);
+
+    document.getElementById('star-axes').classList.add('visible-line');
+    const fb = document.getElementById('fb-' + groupId);
+
+    if (isCorrect) {
+      btnEl.classList.add('correct-ans');
+      fb.innerHTML = '✓ عَبْقَرِيٌّ! عَدَدُ مَحَاوِرِ تَنَاظُرِ هَذِهِ النَّجْمَةِ هُوَ <span class="ltr-num" dir="ltr">5</span> مَحَاوِرَ.';
+      fb.className = 'feedback-msg show ok';
+      scores.search.ok++;
+    } else {
+      btnEl.classList.add('wrong-ans');
+      buttons.forEach(b => {
+        if (b.getAttribute('onclick').includes('true')) {
+          b.classList.add('correct-ans');
+        }
+      });
+      fb.innerHTML = '✗ إِجَابَةٌ خَاطِئَةٌ! عَدَدُ مَحَاوِرِ تَنَاظُرِ الشَّكْلِ هُوَ <span class="ltr-num" dir="ltr">5</span> مَحَاوِرَ (كَمَا هُوَ مُوَضَّحٌ بِالْأَحْمَرِ).';
+      fb.className = 'feedback-msg show err';
+      scores.search.err++;
+    }
+
+    updateAllCounters();
+  }
+
+  // تهيئة أولية
+  updateAllCounters();
+</script>
+</body>
+</html>
