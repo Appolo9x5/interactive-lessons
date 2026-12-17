@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عَلَاقَاتٌ حِسَابِيَّةٌ بَيْنَ الأَعْدَادِ (2) - الدَّرْسُ 36</title>
+  <!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- استيراد خط عربي واضح ومبهج للأطفال -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            primary: '#0ea5e9',
+            secondary: '#8b5cf6',
+            accent: '#f59e0b',
+            success: '#10b981',
+            danger: '#ef4444',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fdf4ff 100%);
+      min-height: 100vh;
+    }
+
+    /* عزل الاتجاه الرياضي بدقة من اليسار إلى اليمين */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .math-block-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* تنسيق حقول الإدخال الرقمية */
+    .num-input {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: center;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      border-radius: 0.75rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      transition: all 0.2s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+
+    .num-input.correct {
+      background-color: #dcfce7;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .num-input.wrong {
+      background-color: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    /* تنسيق القوائم المنسدلة */
+    .match-select {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: center;
+      font-weight: 700;
+      border: 2px solid #cbd5e1;
+      border-radius: 0.75rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      padding: 0.45rem 0.65rem;
+      transition: all 0.2s ease;
+    }
+
+    .match-select:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .match-select.correct {
+      background-color: #dcfce7;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .match-select.wrong {
+      background-color: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    /* إزالة أسهم الزيادة والنقصان في المتصفحات */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* تأثير الدائرة النسبية */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري (أُضيفت)
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* زر العودة إلى الفهرس (أُضيف) */
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto 10px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- ========================================
+       نافذة قفل الاشتراك الإجباري (أُضيفت)
+       ======================================== -->
+  <div id="sub-lock-screen">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+      <div class="lock-desc">
+        لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+      </div>
+      <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+        📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+      </a>
+      <button class="btn-check-sub" onclick="verifySubscription()">
+        ✅ تَأْكِيدُ الاِشْتِرَاكِ
+      </button>
+      <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+  </div>
+
+  <!-- الرأس الرئيسي -->
+  <header class="bg-gradient-to-l from-sky-600 via-blue-600 to-indigo-600 text-white shadow-xl rounded-b-3xl mb-8">
+    <div class="max-w-5xl mx-auto px-4 py-8 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 px-4 py-1.5 rounded-full text-sm sm:text-base font-bold mb-4">
+        <span>📚 السَّنَةُ الثَّالِثَةُ ابْتِدَائِي</span>
+        <span class="opacity-70">|</span>
+        <span>الرِّيَاضِيَّاتُ – الدَّرْسُ 36</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight drop-shadow-sm mb-2">
+        عَلَاقَاتٌ حِسَابِيَّةٌ بَيْنَ الأَعْدَادِ (2)
+      </h1>
+      <p class="text-sky-100 text-sm sm:text-base font-semibold">
+        كِتَابُ التِّلْمِيذِ ص <span dir="ltr" class="inline-block">57</span> • كُرَّاسُ الأَنْشِطَةِ ص <span dir="ltr" class="inline-block">38</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 space-y-8">
+
+    <!-- ==================== المحطة 1: أَكْتَشِفُ ==================== -->
+    <section id="station-1" class="bg-white rounded-3xl shadow-lg border-2 border-sky-100 overflow-hidden">
+      <div class="bg-gradient-to-l from-sky-500 to-cyan-500 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+        <div class="flex items-center gap-3">
+          <span class="bg-white text-sky-600 font-black w-9 h-9 rounded-2xl flex items-center justify-center shadow-sm">1</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">أَكْتَشِفُ</h2>
+        </div>
+        <span class="bg-white/20 px-3 py-1 rounded-full text-xs sm:text-sm font-bold">كِتَابُ التِّلْمِيذِ ص 57</span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-7">
+        <!-- نص المسألة -->
+        <div class="bg-sky-50 border-r-4 border-sky-500 p-4 sm:p-5 rounded-2xl leading-relaxed text-base sm:text-lg font-semibold text-slate-800">
+          يَتَّسِعُ مَلْعَبٌ لِـ <span class="math-ltr font-black text-sky-700 bg-white px-2 py-0.5 rounded-lg border border-sky-200">6480</span> مُتَفَرِّجًا. بِيعَتْ نِصْفُ التَّذَاكِرِ لِلْفَرِيقِ (أ)، وَبِيعَ النِّصْفُ الْمُتَبَقِّي لِلْفَرِيقِ (ب).<br />
+          لِلْبَحْثِ عَنِ التَّذَاكِرِ الْمُبَاعَةِ لِمُنَاصِرِي كُلِّ فَرِيقٍ اقْتَرَحَ أَنِيسٌ وَأَمِينَةُ هَذَيْنِ الْحَلَّيْنِ:
+        </div>
+
+        <!-- 1. عمل أمينة -->
+        <div id="ex-s1-amina" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-6">
+          <h3 class="text-lg font-extrabold text-indigo-700 mb-4 flex items-center gap-2">
+            <span class="text-xl">👧</span> 1. عَمَلُ أَمِينَةَ (جَدْوَلُ الْمَرَاتِبِ)
+          </h3>
+          <div class="overflow-x-auto pb-2">
+            <table class="w-full max-w-xl mx-auto border-collapse math-block-ltr text-center rounded-xl overflow-hidden shadow-sm">
+              <thead>
+                <tr class="bg-indigo-600 text-white text-sm sm:text-base">
+                  <th class="p-3 border border-indigo-500 font-bold">آ (الآلاف)</th>
+                  <th class="p-3 border border-indigo-500 font-bold">م (المئات)</th>
+                  <th class="p-3 border border-indigo-500 font-bold">ع (العشرات)</th>
+                  <th class="p-3 border border-indigo-500 font-bold">و (الوحدات)</th>
+                  <th class="p-3 border border-indigo-500 font-bold bg-indigo-700" dir="rtl">الْمَرَاتِبُ</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white">
+                <tr class="text-xl font-black text-slate-800">
+                  <td class="p-3 border border-slate-200">6</td>
+                  <td class="p-3 border border-slate-200">4</td>
+                  <td class="p-3 border border-slate-200">8</td>
+                  <td class="p-3 border border-slate-200">0</td>
+                  <td class="p-3 border border-slate-200 bg-slate-100 text-sm sm:text-base font-bold" dir="rtl">الْعَدَدُ</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border border-slate-200">
+                    <input type="number" id="amina-k" class="num-input w-14 h-12 text-xl" aria-label="الآلاف" />
+                  </td>
+                  <td class="p-2 border border-slate-200">
+                    <input type="number" id="amina-h" class="num-input w-14 h-12 text-xl" aria-label="المئات" />
+                  </td>
+                  <td class="p-2 border border-slate-200">
+                    <input type="number" id="amina-t" class="num-input w-14 h-12 text-xl" aria-label="العشرات" />
+                  </td>
+                  <td class="p-2 border border-slate-200">
+                    <input type="number" id="amina-u" class="num-input w-14 h-12 text-xl" aria-label="الوحدات" />
+                  </td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50 text-indigo-800 text-sm sm:text-base font-bold" dir="rtl">نِصْفُهُ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-check-amina" onclick="checkAmina()" class="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-400 text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+              ✔ تَحَقَّقْ
+            </button>
+            <div id="fb-amina" class="text-sm sm:text-base font-bold"></div>
+          </div>
+        </div>
+
+        <!-- 2. عمل أنيس -->
+        <div id="ex-s1-anis" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-6">
+          <h3 class="text-lg font-extrabold text-teal-700 mb-4 flex items-center gap-2">
+            <span class="text-xl">👦</span> 2. عَمَلُ أَنِيسٍ (نِصْفُ كُلِّ مَرْتَبَةٍ)
+          </h3>
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 overflow-x-auto text-center space-y-3">
+            <div class="math-ltr text-lg sm:text-2xl font-black text-slate-800 whitespace-nowrap">
+              <span>6480</span>
+              <span>=</span>
+              <span>(6 × 1000)</span>
+              <span>+</span>
+              <span>(4 × 100)</span>
+              <span>+</span>
+              <span>(8 × 10)</span>
+            </div>
+            <div class="text-2xl text-teal-600 font-black">↓</div>
+            <div class="math-ltr text-base sm:text-xl font-bold text-slate-800 whitespace-nowrap">
+              <input type="number" id="anis-total" class="num-input w-20 sm:w-24 h-11 text-lg sm:text-xl" aria-label="الناتج الكلي" />
+              <span>=</span>
+              <span>(<input type="number" id="anis-k" class="num-input w-12 h-10 text-lg" aria-label="نصف الآلاف" /> × 1000)</span>
+              <span>+</span>
+              <span>(<input type="number" id="anis-h" class="num-input w-12 h-10 text-lg" aria-label="نصف المئات" /> × 100)</span>
+              <span>+</span>
+              <span>(<input type="number" id="anis-t" class="num-input w-12 h-10 text-lg" aria-label="نصف العشرات" /> × 10)</span>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-check-anis" onclick="checkAnis()" class="bg-teal-600 hover:bg-teal-700 disabled:bg-slate-400 text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+              ✔ تَحَقَّقْ
+            </button>
+            <div id="fb-anis" class="text-sm sm:text-base font-bold"></div>
+          </div>
+        </div>
+
+        <!-- 3. ربع عدد المتفرجين -->
+        <div id="ex-s1-quarter" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-6">
+          <h3 class="text-lg font-extrabold text-amber-700 mb-3 flex items-center gap-2">
+            <span class="text-xl">🎯</span> 3. رُبُعُ عَدَدِ الْمُتَفَرِّجِينَ
+          </h3>
+          <p class="text-slate-700 font-semibold mb-4 text-sm sm:text-base">
+            اتَّبِعْ طَرِيقَةَ أَمِينَةَ ثُمَّ طَرِيقَةَ أَنِيسٍ لإِيجَادِ رُبُعِ عَدَدِ الْمُتَفَرِّجِينَ إِنْ أَمْكَنَ.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 bg-white p-4 rounded-xl border border-slate-200">
+            <span class="font-bold text-slate-700">رُبُعُ عَدَدِ الْمُتَفَرِّجِينَ هُوَ:</span>
+            <input type="number" id="quarter-val" class="num-input w-28 h-12 text-xl" aria-label="ربع عدد المتفرجين" />
+            <span class="font-bold text-slate-700">مُتَفَرِّجًا</span>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-check-quarter" onclick="checkQuarter()" class="bg-amber-600 hover:bg-amber-700 disabled:bg-slate-400 text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+              ✔ تَحَقَّقْ
+            </button>
+            <div id="fb-quarter" class="text-sm sm:text-base font-bold"></div>
+          </div>
+        </div>
+
+        <!-- عداد المحطة 1 -->
+        <div class="bg-slate-100 rounded-2xl p-3 px-5 flex items-center justify-center gap-6 font-extrabold text-base sm:text-lg border border-slate-200">
+          <span class="text-emerald-700">✓ الصَّوَابُ: <span id="s1-correct">0</span></span>
+          <span class="text-slate-400">|</span>
+          <span class="text-rose-700">✗ الْخَطَأُ: <span id="s1-wrong">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== المحطة 2: أُنْجِزُ ==================== -->
+    <section id="station-2" class="bg-white rounded-3xl shadow-lg border-2 border-emerald-100 overflow-hidden">
+      <div class="bg-gradient-to-l from-emerald-500 to-teal-500 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+        <div class="flex items-center gap-3">
+          <span class="bg-white text-emerald-600 font-black w-9 h-9 rounded-2xl flex items-center justify-center shadow-sm">2</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">أُنْجِزُ</h2>
+        </div>
+        <span class="bg-white/20 px-3 py-1 rounded-full text-xs sm:text-sm font-bold">كِتَابُ التِّلْمِيذِ ص 57</span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <!-- السؤال 1 -->
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-6">
+          <h3 class="text-lg font-extrabold text-emerald-800 mb-3">
+            1. الْكِيلُوغْرَامُ الْوَاحِدُ يُسَاوِي <span class="math-ltr font-black bg-white px-2 py-0.5 rounded border border-emerald-200">1000 g</span>.
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+              <span class="font-bold text-slate-700 text-sm sm:text-base">كَمْ يُسَاوِي نِصْفُ كِيلُوغْرَامٍ؟</span>
+              <div class="math-ltr shrink-0">
+                <input type="number" id="kg-half" class="num-input w-20 h-11 text-lg" aria-label="نصف كيلوغرام" />
+                <span class="font-black text-slate-600">g</span>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+              <span class="font-bold text-slate-700 text-sm sm:text-base">كَمْ يُسَاوِي رُبُعُ كِيلُوغْرَامٍ؟</span>
+              <div class="math-ltr shrink-0">
+                <input type="number" id="kg-quarter" class="num-input w-20 h-11 text-lg" aria-label="ربع كيلوغرام" />
+                <span class="font-black text-slate-600">g</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-check-kg" onclick="checkKg()" class="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+              ✔ تَحَقَّقْ
+            </button>
+            <div id="fb-kg" class="text-sm sm:text-base font-bold"></div>
+          </div>
+        </div>
+
+        <!-- السؤال 2 -->
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-6">
+          <h3 class="text-lg font-extrabold text-emerald-800 mb-3 leading-relaxed">
+            2. ثَمَنُ تَذْكِرَةِ السِّرْكِ لِلْكِبَارِ <span class="math-ltr font-black bg-white px-2 py-0.5 rounded border border-emerald-200">760 DA</span>، وَثَمَنُ تَذْكِرَةِ الأَطْفَالِ نِصْفُ هَذَا الْمَبْلَغِ. مَا هُوَ الْمَبْلَغُ الَّذِي سَيَدْفَعُهُ رَائِدٌ وَأَبُوهُ لِدُخُولِ السِّرْكِ؟
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+              <span class="font-bold text-slate-700 text-sm sm:text-base">ثَمَنُ تَذْكِرَةِ الأَطْفَالِ (رَائِدٌ):</span>
+              <div class="math-ltr shrink-0">
+                <input type="number" id="circus-child" class="num-input w-20 h-11 text-lg" aria-label="ثمن تذكرة الأطفال" />
+                <span class="font-black text-slate-600">DA</span>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+              <span class="font-bold text-slate-700 text-sm sm:text-base">الْمَبْلَغُ الإِجْمَالِيُّ (رَائِدٌ وَأَبُوهُ):</span>
+              <div class="math-ltr shrink-0">
+                <input type="number" id="circus-total" class="num-input w-24 h-11 text-lg" aria-label="المبلغ الإجمالي" />
+                <span class="font-black text-slate-600">DA</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-check-circus" onclick="checkCircus()" class="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+              ✔ تَحَقَّقْ
+            </button>
+            <div id="fb-circus" class="text-sm sm:text-base font-bold"></div>
+          </div>
+        </div>
+
+        <!-- عداد المحطة 2 -->
+        <div class="bg-slate-100 rounded-2xl p-3 px-5 flex items-center justify-center gap-6 font-extrabold text-base sm:text-lg border border-slate-200">
+          <span class="text-emerald-700">✓ الصَّوَابُ: <span id="s2-correct">0</span></span>
+          <span class="text-slate-400">|</span>
+          <span class="text-rose-700">✗ الْخَطَأُ: <span id="s2-wrong">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== المحطة 3: تَعَلَّمْتُ ==================== -->
+    <section id="station-3" class="bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 rounded-3xl shadow-lg border-2 border-amber-300 overflow-hidden">
+      <div class="bg-gradient-to-l from-amber-500 to-orange-500 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+        <div class="flex items-center gap-3">
+          <span class="bg-white text-amber-600 font-black w-9 h-9 rounded-2xl flex items-center justify-center shadow-sm">💡</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">تَعَلَّمْتُ</h2>
+        </div>
+        <span class="bg-white/20 px-3 py-1 rounded-full text-xs sm:text-sm font-bold">قَاعِدَةُ الدَّرْسِ</span>
+      </div>
+
+      <div class="p-6 sm:p-8 text-center space-y-5">
+        <p class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed max-w-3xl mx-auto">
+          لأَبْحَثَ عَنْ نِصْفِ عَدَدٍ يَتَكَوَّنُ مِنْ أَرْبَعَةِ أَرْقَامٍ، أُفَكِّكُ هَذَا الْعَدَدَ وَأَبْحَثُ عَنْ نِصْفِ كُلِّ حَدٍّ فِيهِ، ثُمَّ أَجْمَعُ النَّاتِجَ. مِثَالٌ:
+        </p>
+        <div class="inline-block bg-white border-2 border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <p class="text-lg font-extrabold text-amber-700 mb-3">
+            نِصْفُ الْعَدَدِ <span class="math-ltr font-black">2644</span> هُوَ: <span class="math-ltr font-black text-emerald-600">1322</span>
+          </p>
+          <div class="space-y-2 overflow-x-auto">
+            <div class="math-ltr text-lg sm:text-2xl font-black text-slate-800 whitespace-nowrap">
+              <span>2644</span><span>=</span><span>(2 × 1000)</span><span>+</span><span>(6 × 100)</span><span>+</span><span>(4 × 10)</span><span>+</span><span>4</span>
+            </div>
+            <div class="text-2xl text-amber-500 font-black">↓</div>
+            <div class="math-ltr text-lg sm:text-2xl font-black text-emerald-700 whitespace-nowrap">
+              <span>1322</span><span>=</span><span>(1 × 1000)</span><span>+</span><span>(3 × 100)</span><span>+</span><span>(2 × 10)</span><span>+</span><span>2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== المحطة 4: أَتَمَرَّنُ ==================== -->
+    <section id="station-4" class="bg-white rounded-3xl shadow-lg border-2 border-purple-100 overflow-hidden">
+      <div class="bg-gradient-to-l from-purple-600 to-violet-600 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+        <div class="flex items-center gap-3">
+          <span class="bg-white text-purple-600 font-black w-9 h-9 rounded-2xl flex items-center justify-center shadow-sm">4</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">أَتَمَرَّنُ</h2>
+        </div>
+        <span class="bg-white/20 px-3 py-1 rounded-full text-xs sm:text-sm font-bold">كُرَّاسُ الأَنْشِطَةِ ص 38</span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-7">
+        <!-- التمرين 1: الربط -->
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-6">
+          <h3 class="text-lg font-extrabold text-purple-800 mb-4">
+            1. ارْبُطْ بَيْنَ الْعَدَدِ وَنِصْفِهِ وَضِعْفِهِ:
+          </h3>
+          <div class="overflow-x-auto pb-2">
+            <table class="w-full max-w-2xl mx-auto border-collapse text-center rounded-xl overflow-hidden shadow-sm">
+              <thead>
+                <tr class="bg-purple-600 text-white text-sm sm:text-base">
+                  <th class="p-3 border border-purple-500">الْعَدَدُ</th>
+                  <th class="p-3 border border-purple-500">نِصْفُهُ</th>
+                  <th class="p-3 border border-purple-500">ضِعْفُهُ</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3 font-black text-xl text-purple-800 bg-purple-50"><span class="math-ltr">2004</span></td>
+                  <td class="p-3"><select id="m-half-2004" class="match-select w-28"></select></td>
+                  <td class="p-3"><select id="m-dbl-2004" class="match-select w-28"></select></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-black text-xl text-purple-800 bg-purple-50"><span class="math-ltr">2204</span></td>
+                  <td class="p-3"><select id="m-half-2204" class="match-select w-28"></select></td>
+                  <td class="p-3"><select id="m-dbl-2204" class="match-select w-28"></select></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-black text-xl text-purple-800 bg-purple-50"><span class="math-ltr">4040</span></td>
+                  <td class="p-3"><select id="m-half-4040" class="match-select w-28"></select></td>
+                  <td class="p-3"><select id="m-dbl-4040" class="match-select w-28"></select></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-black text-xl text-purple-800 bg-purple-50"><span class="math-ltr">4002</span></td>
+                  <td class="p-3"><select id="m-half-4002" class="match-select w-28"></select></td>
+                  <td class="p-3"><select id="m-dbl-4002" class="match-select w-28"></select></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-check-match" onclick="checkMatch()" class="bg-purple-600 hover:bg-purple-700 disabled:bg-slate-400 text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+              ✔ تَحَقَّقْ
+            </button>
+            <div id="fb-match" class="text-sm sm:text-base font-bold"></div>
+          </div>
+        </div>
+
+        <!-- التمرين 2: جداول المراتب -->
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-6 space-y-6">
+          <h3 class="text-lg font-extrabold text-purple-800">
+            2. اسْتَعْمِلْ جَدْوَلَ الْمَرَاتِبِ لِلْبَحْثِ عَنْ نِصْفِ الْعَدَدِ وَضِعْفِهِ:
+          </h3>
+
+          <!-- الجدول الأول: 2444 -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200">
+            <div class="overflow-x-auto pb-2">
+              <table class="w-full max-w-xl mx-auto border-collapse math-block-ltr text-center rounded-xl overflow-hidden shadow-sm">
+                <thead>
+                  <tr class="bg-violet-600 text-white text-sm sm:text-base">
+                    <th class="p-2.5 border border-violet-500">آ</th>
+                    <th class="p-2.5 border border-violet-500">م</th>
+                    <th class="p-2.5 border border-violet-500">ع</th>
+                    <th class="p-2.5 border border-violet-500">و</th>
+                    <th class="p-2.5 border border-violet-500 bg-violet-700" dir="rtl">الْمَرْتَبَةُ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t1-dbl-k" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t1-dbl-h" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t1-dbl-t" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t1-dbl-u" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200 bg-violet-50 font-bold text-violet-900" dir="rtl">ضِعْفُهُ</td>
+                  </tr>
+                  <tr class="text-xl font-black text-slate-800 bg-slate-50">
+                    <td class="p-2.5 border border-slate-200">2</td>
+                    <td class="p-2.5 border border-slate-200">4</td>
+                    <td class="p-2.5 border border-slate-200">4</td>
+                    <td class="p-2.5 border border-slate-200">4</td>
+                    <td class="p-2.5 border border-slate-200 text-sm sm:text-base font-bold" dir="rtl">الْعَدَدُ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t1-hlf-k" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t1-hlf-h" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t1-hlf-t" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t1-hlf-u" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200 bg-violet-50 font-bold text-violet-900" dir="rtl">نِصْفُهُ</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <button id="btn-check-t1" onclick="checkTable1()" class="bg-violet-600 hover:bg-violet-700 disabled:bg-slate-400 text-white font-bold px-5 py-2 rounded-xl shadow transition cursor-pointer">
+                ✔ تَحَقَّقْ (الْجَدْوَلُ 1)
+              </button>
+              <div id="fb-t1" class="text-sm sm:text-base font-bold"></div>
+            </div>
+          </div>
+
+          <!-- الجدول الثاني: 4242 -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200">
+            <div class="overflow-x-auto pb-2">
+              <table class="w-full max-w-xl mx-auto border-collapse math-block-ltr text-center rounded-xl overflow-hidden shadow-sm">
+                <thead>
+                  <tr class="bg-fuchsia-600 text-white text-sm sm:text-base">
+                    <th class="p-2.5 border border-fuchsia-500">آ</th>
+                    <th class="p-2.5 border border-fuchsia-500">م</th>
+                    <th class="p-2.5 border border-fuchsia-500">ع</th>
+                    <th class="p-2.5 border border-fuchsia-500">و</th>
+                    <th class="p-2.5 border border-fuchsia-500 bg-fuchsia-700" dir="rtl">الْمَرْتَبَةُ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t2-dbl-k" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t2-dbl-h" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t2-dbl-t" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t2-dbl-u" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200 bg-fuchsia-50 font-bold text-fuchsia-900" dir="rtl">ضِعْفُهُ</td>
+                  </tr>
+                  <tr class="text-xl font-black text-slate-800 bg-slate-50">
+                    <td class="p-2.5 border border-slate-200">4</td>
+                    <td class="p-2.5 border border-slate-200">2</td>
+                    <td class="p-2.5 border border-slate-200">4</td>
+                    <td class="p-2.5 border border-slate-200">2</td>
+                    <td class="p-2.5 border border-slate-200 text-sm sm:text-base font-bold" dir="rtl">الْعَدَدُ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t2-hlf-k" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t2-hlf-h" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t2-hlf-t" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200"><input type="number" id="t2-hlf-u" class="num-input w-12 h-11 text-lg" /></td>
+                    <td class="p-2 border border-slate-200 bg-fuchsia-50 font-bold text-fuchsia-900" dir="rtl">نِصْفُهُ</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <button id="btn-check-t2" onclick="checkTable2()" class="bg-fuchsia-600 hover:bg-fuchsia-700 disabled:bg-slate-400 text-white font-bold px-5 py-2 rounded-xl shadow transition cursor-pointer">
+                ✔ تَحَقَّقْ (الْجَدْوَلُ 2)
+              </button>
+              <div id="fb-t2" class="text-sm sm:text-base font-bold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- عداد المحطة 4 -->
+        <div class="bg-slate-100 rounded-2xl p-3 px-5 flex items-center justify-center gap-6 font-extrabold text-base sm:text-lg border border-slate-200">
+          <span class="text-emerald-700">✓ الصَّوَابُ: <span id="s4-correct">0</span></span>
+          <span class="text-slate-400">|</span>
+          <span class="text-rose-700">✗ الْخَطَأُ: <span id="s4-wrong">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== المحطة 5: أَبْحَثُ ==================== -->
+    <section id="station-5" class="bg-white rounded-3xl shadow-lg border-2 border-rose-100 overflow-hidden">
+      <div class="bg-gradient-to-l from-rose-500 to-pink-500 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+        <div class="flex items-center gap-3">
+          <span class="bg-white text-rose-600 font-black w-9 h-9 rounded-2xl flex items-center justify-center shadow-sm">5</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">أَبْحَثُ</h2>
+        </div>
+        <span class="bg-white/20 px-3 py-1 rounded-full text-xs sm:text-sm font-bold">كُرَّاسُ الأَنْشِطَةِ ص 38</span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <div class="bg-rose-50 border-r-4 border-rose-500 p-4 sm:p-5 rounded-2xl leading-relaxed text-base sm:text-lg font-semibold text-slate-800">
+          «الْجَمِيلَةُ»، «تِيمْقَادُ» وَ«تِيبَازَةُ» مَوَاقِعُ أَثَرِيَّةٌ يَذْهَبُ إِلَيْهَا الْكَثِيرُ مِنَ الزُّوَّارِ فِي الْعُطَلِ. عَدَدُ زُوَّارِ «الْجَمِيلَةِ» هُوَ نِصْفُ عَدَدِ زُوَّارِ «تِيمْقَادَ»، وَزُوَّارُ «تِيبَازَةَ» هُوَ ضِعْفُ زُوَّارِ «تِيمْقَادَ». أَكْمِلِ الْجَدْوَلَ لِتَعْرِفَ عَدَدَ زُوَّارِ كُلِّ مَوْقِعٍ.
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <table class="w-full max-w-2xl mx-auto border-collapse text-center rounded-xl overflow-hidden shadow-sm border border-slate-200">
+            <thead>
+              <tr class="bg-rose-600 text-white text-base sm:text-lg">
+                <th class="p-3 border border-rose-500">تِيبَازَةُ</th>
+                <th class="p-3 border border-rose-500">تِيمْقَادُ</th>
+                <th class="p-3 border border-rose-500">الْجَمِيلَةُ</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white">
+              <tr>
+                <td class="p-4 border border-slate-200">
+                  <div class="flex flex-col items-center gap-2">
+                    <input type="number" id="site-tipaza" class="num-input w-28 h-12 text-xl" aria-label="زوار تيبازة" />
+                    <span class="text-xs sm:text-sm font-bold text-slate-600">زَائِرًا أُسْبُوعِيًّا</span>
+                  </div>
+                </td>
+                <td class="p-4 border border-slate-200">
+                  <div class="flex flex-col items-center gap-2">
+                    <input type="number" id="site-timgad" class="num-input w-28 h-12 text-xl" aria-label="زوار تيمقاد" />
+                    <span class="text-xs sm:text-sm font-bold text-slate-600">زَائِرًا أُسْبُوعِيًّا</span>
+                  </div>
+                </td>
+                <td class="p-4 border border-slate-200 bg-rose-50">
+                  <div class="flex flex-col items-center gap-2">
+                    <span class="math-ltr font-black text-2xl text-rose-700">2210</span>
+                    <span class="text-xs sm:text-sm font-bold text-slate-600">زَائِرًا أُسْبُوعِيًّا</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-check-sites" onclick="checkSites()" class="bg-rose-600 hover:bg-rose-700 disabled:bg-slate-400 text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+            ✔ تَحَقَّقْ
+          </button>
+          <div id="fb-sites" class="text-sm sm:text-base font-bold"></div>
+        </div>
+
+        <!-- عداد المحطة 5 -->
+        <div class="bg-slate-100 rounded-2xl p-3 px-5 flex items-center justify-center gap-6 font-extrabold text-base sm:text-lg border border-slate-200">
+          <span class="text-emerald-700">✓ الصَّوَابُ: <span id="s5-correct">0</span></span>
+          <span class="text-slate-400">|</span>
+          <span class="text-rose-700">✗ الْخَطَأُ: <span id="s5-wrong">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== التقييم النهائي العام ==================== -->
+    <section id="final-report" class="bg-white rounded-3xl shadow-xl border-2 border-indigo-200 overflow-hidden">
+      <div class="bg-gradient-to-l from-indigo-600 via-blue-600 to-sky-600 px-6 py-5 text-white text-center">
+        <h2 class="text-2xl sm:text-3xl font-black">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col md:flex-row items-center justify-around gap-8">
+        <!-- الدائرة النسبية SVG -->
+        <div class="relative w-48 h-48 flex items-center justify-center shrink-0">
+          <svg class="w-48 h-48" viewBox="0 0 180 180">
+            <!-- الدائرة الخلفية -->
+            <circle
+              cx="90" cy="90" r="76"
+              fill="none" stroke="#e2e8f0" stroke-width="16"
+            />
+            <!-- الدائرة الملونة حسب النسبة -->
+            <circle
+              id="progress-circle"
+              class="progress-ring-circle"
+              cx="90" cy="90" r="76"
+              fill="none" stroke="#0ea5e9" stroke-width="16"
+              stroke-linecap="round"
+              stroke-dasharray="477.52"
+              stroke-dashoffset="477.52"
+            />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="final-percent" class="text-4xl font-black text-slate-800 math-ltr">0%</span>
+            <span class="text-xs font-bold text-slate-500 mt-1">نِسْبَةُ النَّجَاحِ</span>
+          </div>
+        </div>
+
+        <!-- تفاصيل النتائج -->
+        <div class="flex-1 w-full max-w-md space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+              <div class="text-sm font-bold text-emerald-700 mb-1">الإِجَابَاتُ الصَّحِيحَةُ</div>
+              <div id="total-correct" class="text-3xl font-black text-emerald-600 math-ltr">0</div>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center">
+              <div class="text-sm font-bold text-rose-700 mb-1">الإِجَابَاتُ الْخَاطِئَةُ</div>
+              <div id="total-wrong" class="text-3xl font-black text-rose-600 math-ltr">0</div>
+            </div>
+          </div>
+
+          <div id="encouragement-msg" class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-center font-bold text-sky-900 text-base sm:text-lg">
+            أَجِبْ عَنِ التَّمَارِينِ أَعْلَاهُ لِتَرَى نَتِيجَتَكَ النِّهَائِيَّةَ! 🌟
+          </div>
+
+          <button onclick="resetAll()" class="w-full bg-gradient-to-l from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white font-black text-lg py-3.5 rounded-2xl shadow-lg transition cursor-pointer">
+            🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         زر العودة إلى الفهرس (أُضيف)
+         ======================================== -->
+    <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+
+  </main>
+
+  <!-- ========================================
+       سكريبت الحماية (أُضيف)
+       ======================================== -->
+  <script>
+    // إعدادات القناة - السنة الثالثة
+    const CHANNEL_ID = "-1003910412986";
+
+    // تهيئة Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    async function verifySubscription() {
+      const statusMsg = document.getElementById('sub-status-msg');
+      statusMsg.style.color = "#0288d1";
+      statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+      let userId = null;
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        userId = tg.initDataUnsafe.user.id;
+      }
+
+      if (!userId) {
+        statusMsg.style.color = "#e65100";
+        statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+        return;
+      }
+
+      try {
+        const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.isSubscribed) {
+          statusMsg.style.color = "#2e7d32";
+          statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+          setTimeout(() => {
+            document.getElementById('sub-lock-screen').style.display = 'none';
+          }, 600);
+        } else {
+          statusMsg.style.color = "#c62828";
+          statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+        }
+      } catch (error) {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+      }
+    }
+
+    window.addEventListener('load', () => {
+      verifySubscription();
+    });
+  </script>
+
+  <!-- ========================================
+       سكريبت الدرس الأصلي (كما هو دون تغيير)
+       ======================================== -->
+  <script>
+    // إحصائيات كل محطة
+    const scores = {
+      s1: { correct: 0, wrong: 0 },
+      s2: { correct: 0, wrong: 0 },
+      s4: { correct: 0, wrong: 0 },
+      s5: { correct: 0, wrong: 0 }
+    };
+
+    // دالة مساعدة لتحديث عداد المحطة والدائرة النسبية النهائية
+    function updateStats() {
+      let totalCorrect = 0;
+      let totalWrong = 0;
+
+      for (const key of Object.keys(scores)) {
+        document.getElementById(`${key}-correct`).textContent = scores[key].correct;
+        document.getElementById(`${key}-wrong`).textContent = scores[key].wrong;
+        totalCorrect += scores[key].correct;
+        totalWrong += scores[key].wrong;
+      }
+
+      document.getElementById('total-correct').textContent = totalCorrect;
+      document.getElementById('total-wrong').textContent = totalWrong;
+
+      const answered = totalCorrect + totalWrong;
+      // حساب النسبة المئوية بحيث لا تتجاوز 100% أبداً
+      let percent = 0;
+      if (answered > 0) {
+        percent = Math.min(100, Math.round((totalCorrect / answered) * 100));
+      }
+
+      document.getElementById('final-percent').textContent = percent + '%';
+
+      // تحديث الدائرة النسبية SVG
+      const circle = document.getElementById('progress-circle');
+      const circumference = 2 * Math.PI * 76; // ≈ 477.52
+      const offset = circumference - (percent / 100) * circumference;
+      circle.style.strokeDashoffset = offset;
+
+      // تلوين الدائرة والرسالة التشجيعية حسب النسبة
+      const msgEl = document.getElementById('encouragement-msg');
+      if (answered === 0) {
+        circle.style.stroke = '#0ea5e9';
+        msgEl.textContent = 'أَجِبْ عَنِ التَّمَارِينِ أَعْلَاهُ لِتَرَى نَتِيجَتَكَ النِّهَائِيَّةَ! 🌟';
+      } else if (percent === 100) {
+        circle.style.stroke = '#10b981';
+        msgEl.textContent = 'مُمْتَازٌ جِدًّا! أَنْتَ بَطَلٌ فِي الرِّيَاضِيَّاتِ! 🏆🎉';
+      } else if (percent >= 75) {
+        circle.style.stroke = '#22c55e';
+        msgEl.textContent = 'أَحْسَنْتَ! نَتِيجَةٌ رَائِعَةٌ، وَاصلِ التَّأَلُّقَ! 👏✨';
+      } else if (percent >= 50) {
+        circle.style.stroke = '#f59e0b';
+        msgEl.textContent = 'عَمَلٌ جَيِّدٌ! رَاجِعِ الأَخْطَاءَ لِتَتَحَسَّنَ أَكْثَرَ! 💪';
+      } else {
+        circle.style.stroke = '#ef4444';
+        msgEl.textContent = 'لَا بَأْسَ! حَاوِلْ مَرَّةً أُخْرَى وَسَتَنْجَحُ بِإِذْنِ اللهِ! ❤️';
+      }
+    }
+
+    // دالة مساعدة لتصحيح حقل رقمي واحد وتعطيله
+    function gradeInput(inputId, expected, stationKey) {
+      const el = document.getElementById(inputId);
+      const val = el.value.trim();
+      const isOk = val !== '' && Number(val) === expected;
+      el.classList.remove('correct', 'wrong');
+      if (isOk) {
+        el.classList.add('correct');
+        scores[stationKey].correct++;
+      } else {
+        el.classList.add('wrong');
+        scores[stationKey].wrong++;
+      }
+      el.disabled = true;
+      return isOk;
+    }
+
+    // 1. التحقق من عمل أمينة
+    function checkAmina() {
+      const ok1 = gradeInput('amina-k', 3, 's1');
+      const ok2 = gradeInput('amina-h', 2, 's1');
+      const ok3 = gradeInput('amina-t', 4, 's1');
+      const ok4 = gradeInput('amina-u', 0, 's1');
+      document.getElementById('btn-check-amina').disabled = true;
+      const fb = document.getElementById('fb-amina');
+      if (ok1 && ok2 && ok3 && ok4) {
+        fb.innerHTML = '<span class="text-emerald-700">✓ إِجَابَةٌ صَحِيحَةٌ! نِصْفُ 6480 هُوَ 3240.</span>';
+      } else {
+        fb.innerHTML = '<span class="text-rose-700">✗ الصَّوَابُ: <span class="math-ltr">3 | 2 | 4 | 0</span> (أَيْ 3240).</span>';
+      }
+      updateStats();
+    }
+
+    // 2. التحقق من عمل أنيس
+    function checkAnis() {
+      const okT = gradeInput('anis-total', 3240, 's1');
+      const okK = gradeInput('anis-k', 3, 's1');
+      const okH = gradeInput('anis-h', 2, 's1');
+      const okTen = gradeInput('anis-t', 4, 's1');
+      document.getElementById('btn-check-anis').disabled = true;
+      const fb = document.getElementById('fb-anis');
+      if (okT && okK && okH && okTen) {
+        fb.innerHTML = '<span class="text-emerald-700">✓ أَحْسَنْتَ! التَّفْكِيكُ وَالنَّاتِجُ صَحِيحَانِ.</span>';
+      } else {
+        fb.innerHTML = '<span class="text-rose-700">✗ الصَّوَابُ: <span class="math-ltr">3240 = (3 × 1000) + (2 × 100) + (4 × 10)</span></span>';
+      }
+      updateStats();
+    }
+
+    // 3. التحقق من ربع عدد المتفرجين
+    function checkQuarter() {
+      const ok = gradeInput('quarter-val', 1620, 's1');
+      document.getElementById('btn-check-quarter').disabled = true;
+      const fb = document.getElementById('fb-quarter');
+      if (ok) {
+        fb.innerHTML = '<span class="text-emerald-700">✓ رَائِعٌ! نِصْفُ 3240 هُوَ 1620.</span>';
+      } else {
+        fb.innerHTML = '<span class="text-rose-700">✗ الصَّوَابُ: <span class="math-ltr">1620</span> (لأَنَّ رُبُعَ 6480 هُوَ نِصْفُ 3240).</span>';
+      }
+      updateStats();
+    }
+
+    // 4. المحطة 2 - الكيلوغرام
+    function checkKg() {
+      const ok1 = gradeInput('kg-half', 500, 's2');
+      const ok2 = gradeInput('kg-quarter', 250, 's2');
+      document.getElementById('btn-check-kg').disabled = true;
+      const fb = document.getElementById('fb-kg');
+      if (ok1 && ok2) {
+        fb.innerHTML = '<span class="text-emerald-700">✓ صَحِيحٌ! نِصْفُ الكيلوغرام 500 g وَرُبُعُهُ 250 g.</span>';
+      } else {
+        fb.innerHTML = '<span class="text-rose-700">✗ الصَّوَابُ: النِّصْفُ <span class="math-ltr">500 g</span> | الرُّبُعُ <span class="math-ltr">250 g</span>.</span>';
+      }
+      updateStats();
+    }
+
+    // 5. المحطة 2 - تذكرة السرك
+    function checkCircus() {
+      const ok1 = gradeInput('circus-child', 380, 's2');
+      const ok2 = gradeInput('circus-total', 1140, 's2');
+      document.getElementById('btn-check-circus').disabled = true;
+      const fb = document.getElementById('fb-circus');
+      if (ok1 && ok2) {
+        fb.innerHTML = '<span class="text-emerald-700">✓ مُمْتَازٌ! <span class="math-ltr">760 + 380 = 1140 DA</span>.</span>';
+      } else {
+        fb.innerHTML = '<span class="text-rose-700">✗ الصَّوَابُ: تَذْكِرَةُ الأَطْفَالِ <span class="math-ltr">380 DA</span> | الْمَجْمُوعُ <span class="math-ltr">1140 DA</span>.</span>';
+      }
+      updateStats();
+    }
+
+    // خلط مصفوفة عشوائياً
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // تهيئة قوائم الاختيار لتمرين الربط
+    const matchData = [
+      { num: 2004, half: 1002, dbl: 4008 },
+      { num: 2204, half: 1102, dbl: 4408 },
+      { num: 4040, half: 2020, dbl: 8080 },
+      { num: 4002, half: 2001, dbl: 8004 }
+    ];
+
+    function populateMatchSelects() {
+      const halfOptions = shuffleArray([1002, 1102, 2020, 2001]);
+      const dblOptions = shuffleArray([4008, 4408, 8080, 8004]);
+
+      matchData.forEach(item => {
+        const hSel = document.getElementById(`m-half-${item.num}`);
+        hSel.innerHTML = '<option value="">-- اخْتَرْ --</option>' +
+          halfOptions.map(v => `<option value="${v}">${v}</option>`).join('');
+
+        const dSel = document.getElementById(`m-dbl-${item.num}`);
+        dSel.innerHTML = '<option value="">-- اخْتَرْ --</option>' +
+          dblOptions.map(v => `<option value="${v}">${v}</option>`).join('');
+      });
+    }
+
+    function checkMatch() {
+      let allOk = true;
+      matchData.forEach(item => {
+        const hSel = document.getElementById(`m-half-${item.num}`);
+        const dSel = document.getElementById(`m-dbl-${item.num}`);
+
+        if (Number(hSel.value) === item.half) {
+          hSel.classList.add('correct');
+          scores.s4.correct++;
+        } else {
+          hSel.classList.add('wrong');
+          scores.s4.wrong++;
+          allOk = false;
+        }
+        hSel.disabled = true;
+
+        if (Number(dSel.value) === item.dbl) {
+          dSel.classList.add('correct');
+          scores.s4.correct++;
+        } else {
+          dSel.classList.add('wrong');
+          scores.s4.wrong++;
+          allOk = false;
+        }
+        dSel.disabled = true;
+      });
+
+      document.getElementById('btn-check-match').disabled = true;
+      const fb = document.getElementById('fb-match');
+      if (allOk) {
+        fb.innerHTML = '<span class="text-emerald-700">✓ رَابِطٌ صَحِيحٌ لِجَمِيعِ الأَعْدَادِ!</span>';
+      } else {
+        fb.innerHTML = '<span class="text-rose-700">✗ رَاجِعِ الأَجْزَاءَ الْحَمْرَاءَ (2004: 1002/4008 • 2204: 1102/4408 • 4040: 2020/8080 • 4002: 2001/8004).</span>';
+      }
+      updateStats();
+    }
+
+    // المحطة 4 - الجدول الأول (2444)
+    function checkTable1() {
+      const ok = [
+        gradeInput('t1-dbl-k', 4, 's4'),
+        gradeInput('t1-dbl-h', 8, 's4'),
+        gradeInput('t1-dbl-t', 8, 's4'),
+        gradeInput('t1-dbl-u', 8, 's4'),
+        gradeInput('t1-hlf-k', 1, 's4'),
+        gradeInput('t1-hlf-h', 2, 's4'),
+        gradeInput('t1-hlf-t', 2, 's4'),
+        gradeInput('t1-hlf-u', 2, 's4')
+      ].every(Boolean);
+
+      document.getElementById('btn-check-t1').disabled = true;
+      const fb = document.getElementById('fb-t1');
+      if (ok) {
+        fb.innerHTML = '<span class="text-emerald-700">✓ جَدْوَلٌ صَحِيحٌ! الضِّعْفُ 4888 وَالنِّصْفُ 1222.</span>';
+      } else {
+        fb.innerHTML = '<span class="text-rose-700">✗ الصَّوَابُ: الضِّعْفُ <span class="math-ltr">4888</span> | النِّصْفُ <span class="math-ltr">1222</span>.</span>';
+      }
+      updateStats();
+    }
+
+    // المحطة 4 - الجدول الثاني (4242)
+    function checkTable2() {
+      const ok = [
+        gradeInput('t2-dbl-k', 8, 's4'),
+        gradeInput('t2-dbl-h', 4, 's4'),
+        gradeInput('t2-dbl-t', 8, 's4'),
+        gradeInput('t2-dbl-u', 4, 's4'),
+        gradeInput('t2-hlf-k', 2, 's4'),
+        gradeInput('t2-hlf-h', 1, 's4'),
+        gradeInput('t2-hlf-t', 2, 's4'),
+        gradeInput('t2-hlf-u', 1, 's4')
+      ].every(Boolean);
+
+      document.getElementById('btn-check-t2').disabled = true;
+      const fb = document.getElementById('fb-t2');
+      if (ok) {
+        fb.innerHTML = '<span class="text-emerald-700">✓ جَدْوَلٌ صَحِيحٌ! الضِّعْفُ 8484 وَالنِّصْفُ 2121.</span>';
+      } else {
+        fb.innerHTML = '<span class="text-rose-700">✗ الصَّوَابُ: الضِّعْفُ <span class="math-ltr">8484</span> | النِّصْفُ <span class="math-ltr">2121</span>.</span>';
+      }
+      updateStats();
+    }
+
+    // المحطة 5 - المواقع الأثرية
+    function checkSites() {
+      const ok1 = gradeInput('site-timgad', 4420, 's5');
+      const ok2 = gradeInput('site-tipaza', 8840, 's5');
+      document.getElementById('btn-check-sites').disabled = true;
+      const fb = document.getElementById('fb-sites');
+      if (ok1 && ok2) {
+        fb.innerHTML = '<span class="text-emerald-700">✓ أَحْسَنْتَ! تِيمْقَادُ 4420 وَتِيبَازَةُ 8840 زَائِرًا.</span>';
+      } else {
+        fb.innerHTML = '<span class="text-rose-700">✗ الصَّوَابُ: تِيمْقَادُ <span class="math-ltr">4420</span> | تِيبَازَةُ <span class="math-ltr">8840</span>.</span>';
+      }
+      updateStats();
+    }
+
+    // إعادة المحاولة من جديد
+    function resetAll() {
+      for (const key of Object.keys(scores)) {
+        scores[key].correct = 0;
+        scores[key].wrong = 0;
+      }
+
+      document.querySelectorAll('input[type="number"]').forEach(el => {
+        el.value = '';
+        el.disabled = false;
+        el.classList.remove('correct', 'wrong');
+      });
+
+      document.querySelectorAll('select').forEach(el => {
+        el.value = '';
+        el.disabled = false;
+        el.classList.remove('correct', 'wrong');
+      });
+
+      populateMatchSelects();
+
+      document.querySelectorAll('button[id^="btn-check-"]').forEach(btn => {
+        btn.disabled = false;
+      });
+
+      document.querySelectorAll('div[id^="fb-"]').forEach(fb => {
+        fb.innerHTML = '';
+      });
+
+      updateStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // تشغيل التهيئة عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      populateMatchSelects();
+      updateStats();
+    });
+  </script>
+</body>
+</html>
+```[cite: 4, 5]
