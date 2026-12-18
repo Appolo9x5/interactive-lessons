@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اسْتِخْرَاجُ مُعْطَيَاتٍ (الجزء 2) - رياضيات السنة الثانية</title>
+<!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --primary: #2E7D32;
+    --primary-light: #E8F5E9;
+    --secondary: #1565C0;
+    --secondary-light: #E3F2FD;
+    --accent: #F57C00;
+    --accent-light: #FFF3E0;
+    --correct: #2E7D32;
+    --correct-bg: #E8F5E9;
+    --wrong: #C62828;
+    --wrong-bg: #FFEBEE;
+    --bg: #F4F7F6;
+    --card: #FFFFFF;
+    --text: #1F2937;
+    --border: #CBD5E1;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  header {
+    background: linear-gradient(135deg, #2E7D32, #43A047);
+    color: white;
+    padding: 20px 15px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    margin: 5px 0;
+    font-size: 1.7rem;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px 40px;
+  }
+
+  .section-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    border-top: 5px solid var(--primary);
+  }
+
+  .section-card.discover { border-top-color: #E65100; }
+  .section-card.apply { border-top-color: #1565C0; }
+  .section-card.learn { border-top-color: #2E7D32; background: var(--primary-light); }
+  .section-card.practice { border-top-color: #6A1B9A; }
+  .section-card.search { border-top-color: #00838F; }
+
+  .section-title {
+    display: inline-block;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 25px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+
+  .discover .section-title { background: #E65100; }
+  .apply .section-title { background: #1565C0; }
+  .learn .section-title { background: #2E7D32; }
+  .practice .section-title { background: #6A1B9A; }
+  .search .section-title { background: #00838F; }
+
+  .ltr {
+    direction: ltr;
+    display: inline-block;
+    unicode-bidi: isolate;
+    font-weight: bold;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 1.05rem;
+  }
+
+  th {
+    background: #F1F5F9;
+    font-weight: bold;
+    color: #0F172A;
+  }
+
+  .grid-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+  }
+
+  .item-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+    background: #FAFAFA;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .item-card .emoji {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .item-card .label {
+    font-weight: bold;
+    font-size: 1.05rem;
+    display: block;
+  }
+
+  .item-card.selected-red {
+    border: 3px solid #D32F2F;
+    background: #FFEBEE;
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+  }
+
+  .item-card.selected-green {
+    border: 3px solid #2E7D32;
+    background: #E8F5E9;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+  }
+
+  .item-card.correct-box {
+    border: 3px solid var(--correct) !important;
+    background: var(--correct-bg) !important;
+  }
+
+  .item-card.wrong-box {
+    border: 3px solid var(--wrong) !important;
+    background: var(--wrong-bg) !important;
+  }
+
+  .price-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  input[type="number"], input[type="text"], select {
+    padding: 8px 10px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+    background: white;
+    transition: 0.2s;
+  }
+
+  input[type="number"] {
+    width: 85px;
+    direction: ltr;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--secondary);
+  }
+
+  input.correct, select.correct {
+    border-color: var(--correct);
+    background-color: var(--correct-bg);
+    color: var(--correct);
+    font-weight: bold;
+  }
+
+  input.wrong, select.wrong {
+    border-color: var(--wrong);
+    background-color: var(--wrong-bg);
+    color: var(--wrong);
+    font-weight: bold;
+  }
+
+  .question-row {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 10px 0;
+    font-size: 1.08rem;
+  }
+
+  .btn-check {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.2s;
+  }
+
+  .btn-check:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .btn-check:disabled {
+    background: #94A3B8;
+    cursor: not-allowed;
+  }
+
+  .feedback {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 0.98rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: none;
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.ok {
+    background: var(--correct-bg);
+    color: var(--correct);
+  }
+
+  .feedback.err {
+    background: var(--wrong-bg);
+    color: var(--wrong);
+  }
+
+  .stage-counter {
+    margin-top: 15px;
+    padding: 8px 14px;
+    background: #F1F5F9;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.98rem;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .stage-counter .c-ok { color: var(--correct); }
+  .stage-counter .c-err { color: var(--wrong); }
+
+  .learn-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #1B5E20;
+    text-align: center;
+    padding: 15px;
+    background: white;
+    border: 2px dashed #2E7D32;
+    border-radius: 12px;
+  }
+
+  .order-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  /* Summary Card & Circular Gauge */
+  .summary-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+    border: 2px solid var(--primary);
+  }
+
+  .gauge-wrapper {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 20px auto;
+  }
+
+  .gauge-svg {
+    transform: rotate(-90deg);
+    width: 170px;
+    height: 170px;
+  }
+
+  .gauge-bg {
+    fill: none;
+    stroke: #E2E8F0;
+    stroke-width: 14;
+  }
+
+  .gauge-progress {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 14;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transition: stroke-dashoffset 0.8s ease, stroke 0.4s ease;
+  }
+
+  .gauge-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary);
+  }
+
+  .summary-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+    font-size: 1.15rem;
+    font-weight: bold;
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    max-width: 450px;
+    height: 14px;
+    background: #E2E8F0;
+    border-radius: 10px;
+    margin: 10px auto 20px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.6s ease;
+  }
+
+  .btn-reset {
+    background: #E65100;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn-reset:hover {
+    background: #BF360C;
+  }
+
+  /* ========================================
+     نافذة قفل الاشتراك الإجباري (أُضيفت)
+     ======================================== */
+  #sub-lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .lock-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+    border: 2px solid #e1f5fe;
+    max-width: 380px;
+    width: 100%;
+  }
+  .lock-icon { font-size: 50px; margin-bottom: 12px; }
+  .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+  .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+  .btn-channel {
+    display: block;
+    width: 100%;
+    background: #0288d1;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px;
+    font-weight: 800;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+  }
+  .btn-check-sub {
+    width: 100%;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 2px solid #2e7d32;
+    padding: 13px;
+    font-weight: 800;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .sub-status-msg {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    min-height: 24px;
+  }
+
+  /* زر العودة إلى الفهرس (أُضيف) */
+  .btn-back-home {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 20px auto 10px auto;
+    background: #0d47a1;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري (أُضيفت)
+     ======================================== -->
+<div id="sub-lock-screen">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+    <div class="lock-desc">
+      لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+    </div>
+    <a href="https://t.me/c/4461185731" target="_blank" class="btn-channel" id="channel-link">
+      📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+    </a>
+    <button class="btn-check-sub" onclick="verifySubscription()">
+      ✅ تَأْكِيدُ الاِشْتِرَاكِ
+    </button>
+    <div id="sub-status-msg" class="sub-status-msg"></div>
+  </div>
+</div>
+
+<header>
+  <div class="badge">الرِّيَاضِيَّاتُ – السَّنَةُ الثَّانِيَةُ ابْتِدَائِيٌّ – الدَّرْسُ <span class="ltr">36</span></div>
+  <h1>اسْتِخْرَاجُ مُعْطَيَاتٍ (<span class="ltr">2</span>)</h1>
+</header>
+
+<div class="container">
+
+  <!-- أَكْتَشِفُ -->
+  <section class="section-card discover" id="sec-discover">
+    <h2 class="section-title">أَكْتَشِفُ</h2>
+    <p>ذَهَبَ أَمِينٌ مَعَ أَبِيهِ إِلَى الْمَكْتَبَةِ لِشِرَاءِ الْأَدَوَاتِ الْمَدْرَسِيَّةِ، فَوَجَدَ جَدْوَلَ الْأَسْعَارِ:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th colspan="2">جَدْوَلُ الْأَسْعَارِ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>الْمِسْطَرَةُ</td><td><span class="ltr">20</span> دِينَارًا</td></tr>
+        <tr><td>الْكُرَّاسُ</td><td><span class="ltr">30</span> دِينَارًا</td></tr>
+        <tr><td>الْمِبْرَاةُ</td><td><span class="ltr">30</span> دِينَارًا</td></tr>
+        <tr><td>الْمَمْحَاةُ</td><td><span class="ltr">20</span> دِينَارًا</td></tr>
+        <tr><td>الْقَلَمُ</td><td><span class="ltr">20</span> دِينَارًا</td></tr>
+      </tbody>
+    </table>
+
+    <!-- السؤال 1 -->
+    <div class="question-row">
+      <strong>1. أَحِطْ بِالْأَحْمَرِ الْأَدَوَاتِ الَّتِي سِعْرُهَا <span class="ltr">20</span> دِينَارًا:</strong> (انْقُرْ عَلَى الْأَدَوَاتِ الْمُنَاسِبَةِ)
+      <div class="grid-items" id="q1-items">
+        <div class="item-card" data-item="ruler" onclick="toggleSelect(this, 'selected-red')">
+          <span class="emoji">📏</span><span class="label">مِسْطَرَةٌ</span>
+        </div>
+        <div class="item-card" data-item="notebook" onclick="toggleSelect(this, 'selected-red')">
+          <span class="emoji">📓</span><span class="label">كُرَّاسٌ</span>
+        </div>
+        <div class="item-card" data-item="sharpener" onclick="toggleSelect(this, 'selected-red')">
+          <span class="emoji">✏️</span><span class="label">مِبْرَاةٌ</span>
+        </div>
+        <div class="item-card" data-item="eraser" onclick="toggleSelect(this, 'selected-red')">
+          <span class="emoji">🧼</span><span class="label">مَمْحَاةٌ</span>
+        </div>
+        <div class="item-card" data-item="pen" onclick="toggleSelect(this, 'selected-red')">
+          <span class="emoji">🖊️</span><span class="label">قَلَمٌ</span>
+        </div>
+      </div>
+      <button class="btn-check" onclick="checkQ1()">تَحَقَّقْ</button>
+      <div class="feedback" id="fb-q1"></div>
+    </div>
+
+    <!-- السؤال 2 -->
+    <div class="question-row">
+      <strong>2. أَحِطْ بِالْأَخْضَرِ الْأَدَوَاتِ الَّتِي سِعْرُهَا أَكْبَرُ مِنْ <span class="ltr">20</span> دِينَارًا:</strong> (انْقُرْ عَلَى الْأَدَوَاتِ الْمُنَاسِبَةِ)
+      <div class="grid-items" id="q2-items">
+        <div class="item-card" data-item="ruler" onclick="toggleSelect(this, 'selected-green')">
+          <span class="emoji">📏</span><span class="label">مِسْطَرَةٌ</span>
+        </div>
+        <div class="item-card" data-item="notebook" onclick="toggleSelect(this, 'selected-green')">
+          <span class="emoji">📓</span><span class="label">كُرَّاسٌ</span>
+        </div>
+        <div class="item-card" data-item="sharpener" onclick="toggleSelect(this, 'selected-green')">
+          <span class="emoji">✏️</span><span class="label">مِبْرَاةٌ</span>
+        </div>
+        <div class="item-card" data-item="eraser" onclick="toggleSelect(this, 'selected-green')">
+          <span class="emoji">🧼</span><span class="label">مَمْحَاةٌ</span>
+        </div>
+        <div class="item-card" data-item="pen" onclick="toggleSelect(this, 'selected-green')">
+          <span class="emoji">🖊️</span><span class="label">قَلَمٌ</span>
+        </div>
+      </div>
+      <button class="btn-check" onclick="checkQ2()">تَحَقَّقْ</button>
+      <div class="feedback" id="fb-q2"></div>
+    </div>
+
+    <!-- السؤال 3 -->
+    <div class="question-row">
+      <strong>3. اكْتُبْ سِعْرَ كُلِّ أَدَاةٍ مِنَ الْأَدَوَاتِ عَلَى بِطَاقَتِهِ:</strong>
+      <div class="grid-items">
+        <div class="item-card" style="cursor:default;">
+          <span class="emoji">🧼</span><span class="label">مَمْحَاةٌ</span>
+          <div class="price-tag"><input type="number" id="d-eraser" placeholder=""> دج</div>
+        </div>
+        <div class="item-card" style="cursor:default;">
+          <span class="emoji">✏️</span><span class="label">مِبْرَاةٌ</span>
+          <div class="price-tag"><input type="number" id="d-sharpener" placeholder=""> دج</div>
+        </div>
+        <div class="item-card" style="cursor:default;">
+          <span class="emoji">🖊️</span><span class="label">قَلَمٌ</span>
+          <div class="price-tag"><input type="number" id="d-pen" placeholder=""> دج</div>
+        </div>
+        <div class="item-card" style="cursor:default;">
+          <span class="emoji">📓</span><span class="label">كُرَّاسٌ</span>
+          <div class="price-tag"><input type="number" id="d-notebook" placeholder=""> دج</div>
+        </div>
+        <div class="item-card" style="cursor:default;">
+          <span class="emoji">📏</span><span class="label">مِسْطَرَةٌ</span>
+          <div class="price-tag"><input type="number" id="d-ruler" placeholder=""> دج</div>
+        </div>
+      </div>
+      <button class="btn-check" onclick="checkQ3()">تَحَقَّقْ</button>
+      <div class="feedback" id="fb-q3"></div>
+    </div>
+
+    <div class="stage-counter">
+      <span class="c-ok">✓ الصَّوَابُ: <span id="ok-discover">0</span></span>
+      <span class="c-err">✗ الْخَطَأُ: <span id="err-discover">0</span></span>
+    </div>
+  </section>
+
+  <!-- أُنْجِزُ -->
+  <section class="section-card apply" id="sec-apply">
+    <h2 class="section-title">أُنْجِزُ</h2>
+    <p><strong>انْقُلْ سِعْرَ كُلِّ مَادَّةٍ فِي الْبِطَاقَةِ الْمُنَاسِبَةِ:</strong></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th colspan="2">جَدْوَلُ الْأَسْعَارِ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>كِيسُ حَلِيبٍ</td><td><span class="ltr">25</span> دِينَارًا</td></tr>
+        <tr><td>عُلْبَةُ مُرَبَّى</td><td><span class="ltr">180</span> دِينَارًا</td></tr>
+        <tr><td>صَفِيحَةُ شُوكُولَاطَةَ</td><td><span class="ltr">110</span> دَنَانِيرَ</td></tr>
+        <tr><td>عُلْبَةُ عَصِيرٍ</td><td><span class="ltr">80</span> دِينَارًا</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-items">
+      <div class="item-card" style="cursor:default;">
+        <span class="emoji">🥛</span><span class="label">كِيسُ حَلِيبٍ</span>
+        <div class="price-tag"><input type="number" id="a-milk" placeholder=""> دج</div>
+      </div>
+      <div class="item-card" style="cursor:default;">
+        <span class="emoji">🍓</span><span class="label">عُلْبَةُ مُرَبَّى</span>
+        <div class="price-tag"><input type="number" id="a-jam" placeholder=""> دج</div>
+      </div>
+      <div class="item-card" style="cursor:default;">
+        <span class="emoji">🍫</span><span class="label">صَفِيحَةُ شُوكُولَاطَةَ</span>
+        <div class="price-tag"><input type="number" id="a-choco" placeholder=""> دج</div>
+      </div>
+      <div class="item-card" style="cursor:default;">
+        <span class="emoji">🧃</span><span class="label">عُلْبَةُ عَصِيرٍ</span>
+        <div class="price-tag"><input type="number" id="a-juice" placeholder=""> دج</div>
+      </div>
+    </div>
+
+    <button class="btn-check" onclick="checkApply()">تَحَقَّقْ</button>
+    <div class="feedback" id="fb-apply"></div>
+
+    <div class="stage-counter">
+      <span class="c-ok">✓ الصَّوَابُ: <span id="ok-apply">0</span></span>
+      <span class="c-err">✗ الْخَطَأُ: <span id="err-apply">0</span></span>
+    </div>
+  </section>
+
+  <!-- تَعَلَّمْتُ -->
+  <section class="section-card learn">
+    <h2 class="section-title">تَعَلَّمْتُ</h2>
+    <div class="learn-text">
+      عِنْدَمَا أَقْرَأُ الْجَدْوَلَ سَطْرًا سَطْرًا، أَحْصُلُ عَلَى مَعْلُومَاتٍ جَدِيدَةٍ.
+    </div>
+  </section>
+
+  <!-- أَتَمَرَّنُ -->
+  <section class="section-card practice" id="sec-practice">
+    <h2 class="section-title">أَتَمَرَّنُ</h2>
+    <p><strong>1. أَكْمِلْ مَا يَأْتِي مُسْتَعْمِلًا الْجَدْوَلَ أَعْلَاهُ:</strong></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الْعُمْرُ بِالسَّنَوَاتِ / الْمَعْلُومَاتُ</th>
+          <th>الْبَقَرَةُ</th>
+          <th>النَّعْجَةُ</th>
+          <th>الْعَنْزَةُ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>الْعُمْرُ بِالسَّنَوَاتِ</td>
+          <td>حَوَالِي <span class="ltr">7</span></td>
+          <td>حَوَالِي <span class="ltr">12</span></td>
+          <td>حَوَالِي <span class="ltr">14</span></td>
+        </tr>
+        <tr>
+          <td>الْوَزْنُ بِالْكِيلُوغْرَامِ</td>
+          <td>حَوَالِي <span class="ltr">700</span></td>
+          <td>حَوَالِي <span class="ltr">90</span></td>
+          <td>حَوَالِي <span class="ltr">75</span></td>
+        </tr>
+        <tr>
+          <td>عَدَدُ الصِّغَارِ فِي السَّنَةِ</td>
+          <td><span class="ltr">1</span></td>
+          <td>مِنْ <span class="ltr">1</span> إِلَى <span class="ltr">2</span></td>
+          <td>مِنْ <span class="ltr">1</span> إِلَى <span class="ltr">2</span></td>
+        </tr>
+        <tr>
+          <td>إِنْتَاجُ الْحَلِيبِ فِي الْيَوْمِ</td>
+          <td><span class="ltr">25</span> لِتْرًا</td>
+          <td><span class="ltr">2</span> لِتْر</td>
+          <td><span class="ltr">4</span> لِتْرَاتٍ</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="question-row">
+      <p>يُمْكِنُ لِلنَّعْجَةِ أَنْ تَعِيشَ حَتَّى <input type="number" id="p-ewe" placeholder=""> سَنَوَاتٍ.</p>
+      <p>تَزِنُ الْبَقَرَةُ حَوَالِي <input type="number" id="p-cow" placeholder=""> كِيلُوغْرَام.</p>
+      <p>عَدَدُ صِغَارِ الْعَنْزَةِ فِي السَّنَةِ:
+        <select id="p-goat">
+          <option value="">-- اخْتَرْ --</option>
+          <option value="1">1</option>
+          <option value="1-2">مِنْ 1 إِلَى 2</option>
+          <option value="3">3</option>
+        </select>
+      </p>
+    </div>
+
+    <div class="question-row">
+      <strong>رَتِّبِ الْحَيَوَانَاتِ الْمَذْكُورَةِ فِي الْجَدْوَلِ مِنَ الْأَقَلِّ إِلَى الْأَكْثَرِ إِنْتَاجًا لِلْحَلِيبِ:</strong>
+      <div class="order-group">
+        <span><span class="ltr">1.</span></span>
+        <select id="p-ord1">
+          <option value="">-- الْأَقَلُّ --</option>
+          <option value="النَّعْجَةُ">النَّعْجَةُ</option>
+          <option value="الْعَنْزَةُ">الْعَنْزَةُ</option>
+          <option value="الْبَقَرَةُ">الْبَقَرَةُ</option>
+        </select>
+        <span>← <span class="ltr">2.</span></span>
+        <select id="p-ord2">
+          <option value="">-- الْمُتَوَسِّطُ --</option>
+          <option value="النَّعْجَةُ">النَّعْجَةُ</option>
+          <option value="الْعَنْزَةُ">الْعَنْزَةُ</option>
+          <option value="الْبَقَرَةُ">الْبَقَرَةُ</option>
+        </select>
+        <span>← <span class="ltr">3.</span></span>
+        <select id="p-ord3">
+          <option value="">-- الْأَكْثَرُ --</option>
+          <option value="النَّعْجَةُ">النَّعْجَةُ</option>
+          <option value="الْعَنْزَةُ">الْعَنْزَةُ</option>
+          <option value="الْبَقَرَةُ">الْبَقَرَةُ</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-check" onclick="checkPractice()">تَحَقَّقْ</button>
+    <div class="feedback" id="fb-practice"></div>
+
+    <div class="stage-counter">
+      <span class="c-ok">✓ الصَّوَابُ: <span id="ok-practice">0</span></span>
+      <span class="c-err">✗ الْخَطَأُ: <span id="err-practice">0</span></span>
+    </div>
+  </section>
+
+  <!-- أَبْحَثُ -->
+  <section class="section-card search" id="sec-search">
+    <h2 class="section-title">أَبْحَثُ</h2>
+    <p><strong>أَكْمِلْ مُسْتَعْمِلًا الْجَدْوَلَ:</strong> عَدَدُ الْمَوَالِيدِ فِي عِيَادَةِ مَدِينَتِنَا خِلَالَ <span class="ltr">6</span> أَشْهُرِ الْأُولَى مِنْ سَنَةِ <span class="ltr">2016</span></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الشَّهْرُ</th>
+          <th>إِنَاثٌ</th>
+          <th>ذُكُورٌ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>جَانْفِي</td><td><span class="ltr">17</span></td><td><span class="ltr">21</span></td></tr>
+        <tr><td>فِيفْرِي</td><td><span class="ltr">18</span></td><td><span class="ltr">22</span></td></tr>
+        <tr><td>مَارْس</td><td><span class="ltr">29</span></td><td><span class="ltr">33</span></td></tr>
+        <tr><td>أَفْرِيل</td><td><span class="ltr">52</span></td><td><span class="ltr">43</span></td></tr>
+        <tr><td>مَاي</td><td><span class="ltr">15</span></td><td><span class="ltr">32</span></td></tr>
+        <tr><td>جْوَان</td><td><span class="ltr">25</span></td><td><span class="ltr">16</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="question-row">
+      <p>عَدَدُ الْمَوَالِيدِ الذُّكُورِ فِي جَانْفِي هُوَ: <input type="number" id="s-jan-boys" placeholder=""></p>
+      <p>عَدَدُ الْمَوَالِيدِ الْإِنَاثِ فِي مَارْس هُوَ: <input type="number" id="s-mar-girls" placeholder=""></p>
+      <p>عَدَدُ الْمَوَالِيدِ الْإِنَاثِ خِلَالَ أَشْهُرِ جَانْفِي وَفِيفْرِي وَمَارْس هُوَ: <input type="number" id="s-sum-girls" placeholder=""></p>
+      <p>فِي أَيِّ شَهْرٍ كَانَ عَدَدُ الْمَوَالِيدِ الذُّكُورِ أَكْبَرَ؟
+        <select id="s-max-month">
+          <option value="">-- اخْتَرِ الشَّهْرَ --</option>
+          <option value="جَانْفِي">جَانْفِي</option>
+          <option value="فِيفْرِي">فِيفْرِي</option>
+          <option value="مَارْس">مَارْس</option>
+          <option value="أَفْرِيل">أَفْرِيل</option>
+          <option value="مَاي">مَاي</option>
+          <option value="جْوَان">جْوَان</option>
+        </select>
+      </p>
+    </div>
+
+    <button class="btn-check" onclick="checkSearch()">تَحَقَّقْ</button>
+    <div class="feedback" id="fb-search"></div>
+
+    <div class="stage-counter">
+      <span class="c-ok">✓ الصَّوَابُ: <span id="ok-search">0</span></span>
+      <span class="c-err">✗ الْخَطَأُ: <span id="err-search">0</span></span>
+    </div>
+  </section>
+
+  <!-- التقييم النهائي -->
+  <section class="summary-card">
+    <h2>📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+    <div class="gauge-wrapper">
+      <svg class="gauge-svg" viewBox="0 0 160 160">
+        <circle class="gauge-bg" cx="80" cy="80" r="70"></circle>
+        <circle class="gauge-progress" id="gauge-circle" cx="80" cy="80" r="70"></circle>
+      </svg>
+      <div class="gauge-text" id="gauge-percent"><span class="ltr">0%</span></div>
+    </div>
+
+    <div class="summary-stats">
+      <span style="color: var(--correct);">✓ مَجْمُوعُ الصَّوَابِ: <span id="total-ok" class="ltr">0</span></span>
+      <span style="color: var(--wrong);">✗ مَجْمُوعُ الْأَخْطَاءِ: <span id="total-err" class="ltr">0</span></span>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+
+    <button class="btn-reset" onclick="resetAll()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+  </section>
+
+  <!-- ========================================
+       زر العودة إلى الفهرس (أُضيف)
+       ======================================== -->
+  <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+
+</div>
+
+<!-- ========================================
+     سكريبت الحماية (أُضيف)
+     ======================================== -->
+<script>
+  const CHANNEL_ID = "-1004461185731";
+
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  async function verifySubscription() {
+    const statusMsg = document.getElementById('sub-status-msg');
+    statusMsg.style.color = "#0288d1";
+    statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+    let userId = null;
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      userId = tg.initDataUnsafe.user.id;
+    }
+
+    if (!userId) {
+      statusMsg.style.color = "#e65100";
+      statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+      return;
+    }
+
+    try {
+      const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.isSubscribed) {
+        statusMsg.style.color = "#2e7d32";
+        statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+        setTimeout(() => {
+          document.getElementById('sub-lock-screen').style.display = 'none';
+        }, 600);
+      } else {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+      }
+    } catch (error) {
+      statusMsg.style.color = "#c62828";
+      statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+    }
+  }
+
+  window.addEventListener('load', () => {
+    verifySubscription();
+  });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي (كما هو دون تغيير)
+     ======================================== -->
+<script>
+  const state = {
+    discover: { q1Done: false, q2Done: false, q3Done: false, ok: 0, err: 0 },
+    apply: { done: false, ok: 0, err: 0 },
+    practice: { done: false, ok: 0, err: 0 },
+    search: { done: false, ok: 0, err: 0 }
+  };
+
+  function toggleSelect(el, cls) {
+    if (el.classList.contains('locked')) return;
+    el.classList.toggle(cls);
+  }
+
+  function setFeedback(id, isOk, msg) {
+    const fb = document.getElementById(id);
+    fb.textContent = msg;
+    fb.className = 'feedback show ' + (isOk ? 'ok' : 'err');
+  }
+
+  function updateCounters() {
+    document.getElementById('ok-discover').textContent = state.discover.ok;
+    document.getElementById('err-discover').textContent = state.discover.err;
+    document.getElementById('ok-apply').textContent = state.apply.ok;
+    document.getElementById('err-apply').textContent = state.apply.err;
+    document.getElementById('ok-practice').textContent = state.practice.ok;
+    document.getElementById('err-practice').textContent = state.practice.err;
+    document.getElementById('ok-search').textContent = state.search.ok;
+    document.getElementById('err-search').textContent = state.search.err;
+
+    const totalOk = state.discover.ok + state.apply.ok + state.practice.ok + state.search.ok;
+    const totalErr = state.discover.err + state.apply.err + state.practice.err + state.search.err;
+    const total = totalOk + totalErr;
+
+    let pct = 0;
+    if (total > 0) {
+      pct = Math.round((totalOk / total) * 100);
+      if (pct > 100) pct = 100;
+    }
+
+    document.getElementById('total-ok').textContent = totalOk;
+    document.getElementById('total-err').textContent = totalErr;
+    document.getElementById('gauge-percent').innerHTML = `<span class="ltr">${pct}%</span>`;
+
+    const circle = document.getElementById('gauge-circle');
+    const circumference = 2 * Math.PI * 70; // ~440
+    const offset = circumference - (pct / 100) * circumference;
+    circle.style.strokeDashoffset = offset;
+
+    if (pct >= 80) circle.style.stroke = '#2E7D32';
+    else if (pct >= 50) circle.style.stroke = '#F57C00';
+    else circle.style.stroke = '#C62828';
+
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  function checkQ1() {
+    if (state.discover.q1Done) return;
+    const correctSet = ['ruler', 'eraser', 'pen'];
+    const cards = document.querySelectorAll('#q1-items .item-card');
+    let ok = 0, err = 0;
+    cards.forEach(c => {
+      const id = c.dataset.item;
+      const selected = c.classList.contains('selected-red');
+      const shouldSelect = correctSet.includes(id);
+      if (shouldSelect && selected) { ok++; c.classList.add('correct-box'); }
+      else if (shouldSelect && !selected) { err++; c.classList.add('wrong-box'); }
+      else if (!shouldSelect && selected) { err++; c.classList.add('wrong-box'); }
+      c.classList.add('locked');
+    });
+    state.discover.ok += ok;
+    state.discover.err += err;
+    state.discover.q1Done = true;
+    setFeedback('fb-q1', err === 0, err === 0
+      ? 'أَحْسَنْتَ! الْأَدَوَاتُ الَّتِي سِعْرُهَا 20 دِينَارًا هِيَ: الْمِسْطَرَةُ، الْمَمْحَاةُ، الْقَلَمُ.'
+      : 'الصَّوَابُ هُوَ إِحَاطَةُ: الْمِسْطَرَةُ، الْمَمْحَاةُ، وَالْقَلَمُ.');
+    updateCounters();
+  }
+
+  function checkQ2() {
+    if (state.discover.q2Done) return;
+    const correctSet = ['notebook', 'sharpener'];
+    const cards = document.querySelectorAll('#q2-items .item-card');
+    let ok = 0, err = 0;
+    cards.forEach(c => {
+      const id = c.dataset.item;
+      const selected = c.classList.contains('selected-green');
+      const shouldSelect = correctSet.includes(id);
+      if (shouldSelect && selected) { ok++; c.classList.add('correct-box'); }
+      else if (shouldSelect && !selected) { err++; c.classList.add('wrong-box'); }
+      else if (!shouldSelect && selected) { err++; c.classList.add('wrong-box'); }
+      c.classList.add('locked');
+    });
+    state.discover.ok += ok;
+    state.discover.err += err;
+    state.discover.q2Done = true;
+    setFeedback('fb-q2', err === 0, err === 0
+      ? 'مُمْتَازٌ! الْأَدَوَاتُ الَّتِي سِعْرُهَا أَكْبَرُ مِنْ 20 دِينَارًا هِيَ: الْكُرَّاسُ وَالْمِبْرَاةُ.'
+      : 'الصَّوَابُ هُوَ إِحَاطَةُ: الْكُرَّاسُ (30 دج) وَالْمِبْرَاةُ (30 دج).');
+    updateCounters();
+  }
+
+  function checkInputs(pairs, sectionKey, fbId, successMsg, failMsg) {
+    let ok = 0, err = 0;
+    pairs.forEach(p => {
+      const el = document.getElementById(p.id);
+      const val = el.value.trim();
+      if (val === String(p.ans)) {
+        el.classList.add('correct');
+        ok++;
+      } else {
+        el.classList.add('wrong');
+        err++;
+      }
+      el.disabled = true;
+    });
+    state[sectionKey].ok += ok;
+    state[sectionKey].err += err;
+    setFeedback(fbId, err === 0, err === 0 ? successMsg : failMsg);
+    updateCounters();
+  }
+
+  function checkQ3() {
+    if (state.discover.q3Done) return;
+    state.discover.q3Done = true;
+    checkInputs([
+      { id: 'd-eraser', ans: 20 },
+      { id: 'd-sharpener', ans: 30 },
+      { id: 'd-pen', ans: 20 },
+      { id: 'd-notebook', ans: 30 },
+      { id: 'd-ruler', ans: 20 }
+    ], 'discover', 'fb-q3',
+    'رَائِعٌ! كُلُّ الْأَسْعَارِ صَحِيحَةٌ.',
+    'الصَّوَابُ: مَمْحَاةٌ 20، مِبْرَاةٌ 30، قَلَمٌ 20، كُرَّاسٌ 30، مِسْطَرَةٌ 20.');
+  }
+
+  function checkApply() {
+    if (state.apply.done) return;
+    state.apply.done = true;
+    checkInputs([
+      { id: 'a-milk', ans: 25 },
+      { id: 'a-jam', ans: 180 },
+      { id: 'a-choco', ans: 110 },
+      { id: 'a-juice', ans: 80 }
+    ], 'apply', 'fb-apply',
+    'أَحْسَنْتَ! نَقَلْتَ جَمِيعَ الْأَسْعَارِ بِشَكْلٍ صَحِيحٍ.',
+    'الصَّوَابُ: حَلِيبٌ 25، مُرَبَّى 180، شُوكُولَاطَة 110، عَصِيرٌ 80.');
+  }
+
+  function checkPractice() {
+    if (state.practice.done) return;
+    state.practice.done = true;
+    checkInputs([
+      { id: 'p-ewe', ans: 12 },
+      { id: 'p-cow', ans: 700 },
+      { id: 'p-goat', ans: '1-2' },
+      { id: 'p-ord1', ans: 'النَّعْجَةُ' },
+      { id: 'p-ord2', ans: 'الْعَنْزَةُ' },
+      { id: 'p-ord3', ans: 'الْبَقَرَةُ' }
+    ], 'practice', 'fb-practice',
+    'مُمْتَازٌ! اسْتَخْرَجْتَ جَمِيعَ الْمَعْلُومَاتِ وَرَتَّبْتَ الْحَيَوَانَاتِ بِدِقَّةٍ.',
+    'الصَّوَابُ: النَّعْجَةُ 12 سَنَةً، الْبَقَرَةُ 700 كغ، الْعَنْزَةُ مِنْ 1 إِلَى 2، التَّرْتِيبُ: النَّعْجَةُ ← الْعَنْزَةُ ← الْبَقَرَةُ.');
+  }
+
+  function checkSearch() {
+    if (state.search.done) return;
+    state.search.done = true;
+    checkInputs([
+      { id: 's-jan-boys', ans: 21 },
+      { id: 's-mar-girls', ans: 29 },
+      { id: 's-sum-girls', ans: 64 },
+      { id: 's-max-month', ans: 'أَفْرِيل' }
+    ], 'search', 'fb-search',
+    'بَطَلٌ! جَمِيعُ إِجَابَاتِكَ صَحِيحَةٌ.',
+    'الصَّوَابُ: ذُكُورُ جَانْفِي 21، إِنَاثُ مَارْس 29، الْمَجْمُوعُ (17 + 18 + 29 = 64)، أَكْبَرُ شَهْرٍ لِلذُّكُورِ: أَفْرِيل (43).');
+  }
+
+  function resetAll() {
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
+```[cite: 4, 5]
