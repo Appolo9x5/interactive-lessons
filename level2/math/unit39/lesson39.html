@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدَّرْسُ 38: السَّاعَةُ (تَحْدِيدُ الْأَوْقَاتِ) - السَّنَةُ الثَّانِيَةُ</title>
+  <!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary: #0f766e;
+      --secondary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .ltr {
+      direction: ltr;
+      display: inline-block;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    header.lesson-header {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 6px 0 8px;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.95;
+      font-size: 1rem;
+    }
+
+    section.card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--border);
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+
+    .section-title.teal { color: var(--secondary); }
+    .section-title.amber { color: var(--accent); }
+
+    .exercise-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 18px 0 12px;
+      color: #0f172a;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-right: 5px solid var(--primary);
+      border-radius: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
+
+    .item-box {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fcfdff;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .item-box.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+
+    .item-box.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .emoji-art {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--primary);
+    }
+
+    input.correct, select.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+      color: #14532d;
+    }
+
+    input.wrong, select.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+      color: #7f1d1d;
+    }
+
+    .time-input-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      margin-top: 8px;
+    }
+
+    .time-input-group input {
+      width: 60px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .time-colon {
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    /* Clock styling */
+    .clock-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    svg.clock {
+      width: 150px;
+      height: 150px;
+      display: block;
+    }
+
+    .clock-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      direction: ltr;
+    }
+
+    .btn-mini {
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    th, td {
+      border: 2px solid #cbd5e1;
+      padding: 10px 8px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Learned Box */
+    .learned-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .learned-box h2 {
+      margin: 0 0 10px;
+      color: #b45309;
+      font-size: 1.4rem;
+    }
+
+    .learned-box p {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #78350f;
+    }
+
+    /* Colorable Cards */
+    .color-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .time-card {
+      min-width: 105px;
+      padding: 12px 18px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      border-radius: 12px;
+      border: 3px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      user-select: none;
+    }
+
+    .time-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .time-card.selected {
+      background: #fde68a;
+      border-color: #d97706;
+      color: #78350f;
+    }
+
+    .time-card.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: #14532d;
+    }
+
+    .time-card.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: #7f1d1d;
+    }
+
+    /* Buttons & Counters */
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-check:hover {
+      background: #1e40af;
+    }
+
+    .btn-reset {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #0d9488;
+    }
+
+    .stage-counter {
+      font-weight: 800;
+      font-size: 0.98rem;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .ok-txt { color: var(--correct); }
+    .err-txt { color: var(--wrong); }
+
+    .feedback-note {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+
+    /* Final Summary with Circular Gauge */
+    .summary-card {
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      border: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin: 18px 0;
+    }
+
+    .gauge-container {
+      position: relative;
+      width: 170px;
+      height: 170px;
+    }
+
+    .gauge-container svg {
+      width: 170px;
+      height: 170px;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .gauge-percent {
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+
+    .stats-list {
+      text-align: right;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      max-width: 520px;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      margin: 0 auto 16px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #2563eb);
+      transition: width 0.5s ease;
+    }
+
+    .tv-scene {
+      background: #e0f2fe;
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري (أُضيفت)
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* زر العودة إلى الفهرس (أُضيف) */
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto 10px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================
+       نافذة قفل الاشتراك الإجباري (أُضيفت)
+       ======================================== -->
+  <div id="sub-lock-screen">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+      <div class="lock-desc">
+        لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+      </div>
+      <a href="https://t.me/c/4461185731" target="_blank" class="btn-channel" id="channel-link">
+        📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+      </a>
+      <button class="btn-check-sub" onclick="verifySubscription()">
+        ✅ تَأْكِيدُ الاِشْتِرَاكِ
+      </button>
+      <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="lesson-header">
+      <div class="badge">الرِّيَاضِيَّاتُ • السَّنَةُ الثَّانِيَةُ ابْتِدَائِيٌّ • الدَّرْسُ 38</div>
+      <h1>السَّاعَةُ ( تَحْدِيدُ الْأَوْقَاتِ )</h1>
+      <p>دَرْسٌ رَقْمِيٌّ تَفَاعُلِيٌّ مُطَابِقٌ لِكِتَابِ التِّلْمِيذِ (ص 64) وَكُرَّاسِ الْأَنْشِطَةِ (ص 43)</p>
+    </header>
+
+    <!-- ==================== أكتشف ==================== -->
+    <section class="card" id="stage-discover">
+      <h2 class="section-title">🔍 أَكْتَشِفُ</h2>
+
+      <!-- التمرين 1 -->
+      <div class="exercise-title">1 - أَرْبُطُ كُلَّ صُورَةٍ بِالتَّوْقِيتِ الْمُنَاسِبِ :</div>
+      <div class="grid-4" id="ex1-grid">
+        <div class="item-box" id="d1-box-0">
+          <div class="emoji-art">🏃‍♂️</div>
+          <div><strong>أُمَارِسُ الرِّيَاضَةَ</strong></div>
+          <select id="d1-sel-0" style="width:100%; margin-top:8px;">
+            <option value="">-- اخْتَرِ التَّوْقِيتَ --</option>
+          </select>
+          <div class="feedback-note" id="d1-fb-0"></div>
+        </div>
+        <div class="item-box" id="d1-box-1">
+          <div class="emoji-art">🧼</div>
+          <div><strong>أَغْسِلُ وَجْهِي وَأَطْرَافِي</strong></div>
+          <select id="d1-sel-1" style="width:100%; margin-top:8px;">
+            <option value="">-- اخْتَرِ التَّوْقِيتَ --</option>
+          </select>
+          <div class="feedback-note" id="d1-fb-1"></div>
+        </div>
+        <div class="item-box" id="d1-box-2">
+          <div class="emoji-art">🥣</div>
+          <div><strong>أَتَنَاوَلُ الْفَطُورَ</strong></div>
+          <select id="d1-sel-2" style="width:100%; margin-top:8px;">
+            <option value="">-- اخْتَرِ التَّوْقِيتَ --</option>
+          </select>
+          <div class="feedback-note" id="d1-fb-2"></div>
+        </div>
+        <div class="item-box" id="d1-box-3">
+          <div class="emoji-art">🎒</div>
+          <div><strong>أَذْهَبُ إِلَى الْمَدْرَسَةِ</strong></div>
+          <select id="d1-sel-3" style="width:100%; margin-top:8px;">
+            <option value="">-- اخْتَرِ التَّوْقِيتَ --</option>
+          </select>
+          <div class="feedback-note" id="d1-fb-3"></div>
+        </div>
+      </div>
+
+      <!-- التمرين 2 -->
+      <div class="exercise-title">2 - أُكْمِلُ كِتَابَةَ التَّوْقِيتِ بِالْأَرْقَامِ :</div>
+      <div class="grid-4">
+        <div class="item-box" id="d2-box-0">
+          <div><strong>أَغْسِلُ وَجْهِي وَأَطْرَافِي</strong></div>
+          <div class="muted" style="font-size:0.9rem;">مِثَالُ الْكِتَابِ</div>
+          <div class="time-input-group">
+            <input type="text" value="6" disabled style="background:#e2e8f0;">
+            <span class="time-colon">:</span>
+            <input type="text" value="30" disabled style="background:#e2e8f0;">
+          </div>
+          <div class="feedback-note ok-txt"><span class="ltr">6:30</span></div>
+        </div>
+        <div class="item-box" id="d2-box-1">
+          <div><strong>أَتَنَاوَلُ الْفَطُورَ</strong></div>
+          <div class="time-input-group">
+            <input type="number" id="d2-h-1" placeholder="س">
+            <span class="time-colon">:</span>
+            <input type="number" id="d2-m-1" placeholder="د">
+          </div>
+          <div class="feedback-note" id="d2-fb-1"></div>
+        </div>
+        <div class="item-box" id="d2-box-2">
+          <div><strong>أَذْهَبُ إِلَى الْمَدْرَسَةِ</strong></div>
+          <div class="time-input-group">
+            <input type="number" id="d2-h-2" placeholder="س">
+            <span class="time-colon">:</span>
+            <input type="number" id="d2-m-2" placeholder="د">
+          </div>
+          <div class="feedback-note" id="d2-fb-2"></div>
+        </div>
+        <div class="item-box" id="d2-box-3">
+          <div><strong>أُمَارِسُ الرِّيَاضَةَ</strong></div>
+          <div class="time-input-group">
+            <input type="number" id="d2-h-3" placeholder="س">
+            <span class="time-colon">:</span>
+            <input type="number" id="d2-m-3" placeholder="د">
+          </div>
+          <div class="feedback-note" id="d2-fb-3"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkDiscover()">✅ تَحَقَّقْ مِنْ أَكْتَشِفُ</button>
+        <div class="stage-counter" id="cnt-discover">✓ الصَّوَابُ: <span class="ok-txt">0</span> | ✗ الْخَطَأُ: <span class="err-txt">0</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== أنجز ==================== -->
+    <section class="card" id="stage-apply">
+      <h2 class="section-title teal">🛠️ أُنْجِزُ</h2>
+      <div class="exercise-title">أُلَاحِظُ بَرْنَامَجَ نَشَاطَاتِ أَمِينٍ الْيَوْمِيَّةِ، وَأَرْسُمُ عَقْرَبَيِ السَّاعَةِ لِتُشِيرَ إِلَى تَوْقِيتِ كُلِّ نَشَاطٍ :</div>
+
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th colspan="2">الثُّلَاثَاءُ فَبْرَايِرُ <span class="ltr">2017</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>الذَّهَابُ إِلَى الْمَدْرَسَةِ</td>
+              <td><span class="ltr"><strong>7:30</strong></span></td>
+            </tr>
+            <tr>
+              <td>الْعَوْدَةُ إِلَى الْمَنْزِلِ</td>
+              <td><span class="ltr"><strong>12:00</strong></span></td>
+            </tr>
+            <tr>
+              <td>زِيَارَةُ مَتْحَفِ الْمُجَاهِدِ</td>
+              <td><span class="ltr"><strong>14:00</strong></span></td>
+            </tr>
+            <tr>
+              <td>الذَّهَابُ إِلَى قَاعَةِ الرِّيَاضَةِ</td>
+              <td><span class="ltr"><strong>17:00</strong></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-4" id="apply-clocks"></div>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkApply()">✅ تَحَقَّقْ مِنْ أُنْجِزُ</button>
+        <div class="stage-counter" id="cnt-apply">✓ الصَّوَابُ: <span class="ok-txt">0</span> | ✗ الْخَطَأُ: <span class="err-txt">0</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== تعلمت ==================== -->
+    <div class="learned-box">
+      <h2>💡 تَعَلَّمْتُ</h2>
+      <p>أَوْقَاتُ بَعْدَ الظُّهْرِ أُمَثِّلُهَا بِأَعْدَادٍ أَكْبَرَ مِنْ <span class="ltr">12</span> .</p>
+    </div>
+
+    <!-- ==================== أتمرن ==================== -->
+    <section class="card" id="stage-practice">
+      <h2 class="section-title amber">✏️ أَتَمَرَّنُ</h2>
+
+      <!-- 1. أكمل ملء الجدول -->
+      <div class="exercise-title">1 . أُكْمِلُ مَلْءَ الْجَدْوَلِ كَمَا فِي الْمِثَالِ :</div>
+      <div class="table-wrap">
+        <table dir="ltr">
+          <thead>
+            <tr>
+              <th><span class="ltr">12 +</span></th>
+              <th><span class="ltr">6:00</span></th>
+              <th><span class="ltr">10:00</span></th>
+              <th><span class="ltr">9:30</span></th>
+              <th><span class="ltr">8:00</span></th>
+              <th>الصَّبَاحُ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>←</strong></td>
+              <td>
+                <div class="time-input-group" style="margin:0;">
+                  <input type="number" id="p1-h-0" placeholder="س">
+                  <span class="time-colon">:</span>
+                  <input type="number" id="p1-m-0" placeholder="د">
+                </div>
+                <div class="feedback-note" id="p1-fb-0"></div>
+              </td>
+              <td>
+                <div class="time-input-group" style="margin:0;">
+                  <input type="number" id="p1-h-1" placeholder="س">
+                  <span class="time-colon">:</span>
+                  <input type="number" id="p1-m-1" placeholder="د">
+                </div>
+                <div class="feedback-note" id="p1-fb-1"></div>
+              </td>
+              <td>
+                <div class="ltr" style="font-weight:900; font-size:1.1rem; color:var(--secondary);">21:30</div>
+                <div style="font-size:0.8rem; color:var(--muted);">مِثَالٌ</div>
+              </td>
+              <td>
+                <div class="time-input-group" style="margin:0;">
+                  <input type="number" id="p1-h-2" placeholder="س">
+                  <span class="time-colon">:</span>
+                  <input type="number" id="p1-m-2" placeholder="د">
+                </div>
+                <div class="feedback-note" id="p1-fb-2"></div>
+              </td>
+              <th>الْمَسَاءُ</th>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 2. لون البطاقات التي تشير إلى توقيت المساء -->
+      <div class="exercise-title">2 . أُلَوِّنُ الْبِطَاقَاتِ الَّتِي تُشِيرُ إِلَى تَوْقِيتِ الْمَسَاءِ :</div>
+      <div class="color-cards" id="p2-cards"></div>
+      <div class="feedback-note" id="p2-fb" style="text-align:center;"></div>
+
+      <!-- 3. أرسم عقربي الساعة -->
+      <div class="exercise-title">3 . أَرْسُمُ عَقْرَبَيِ السَّاعَةِ :</div>
+      <div class="grid-2" id="p3-clocks"></div>
+
+      <!-- 4. أكتب الوقت بالأرقام -->
+      <div class="exercise-title">4 . أَكْتُبُ الْوَقْتَ بِالْأَرْقَامِ :</div>
+      <div class="grid-2" id="p4-clocks"></div>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkPractice()">✅ تَحَقَّقْ مِنْ أَتَمَرَّنُ</button>
+        <div class="stage-counter" id="cnt-practice">✓ الصَّوَابُ: <span class="ok-txt">0</span> | ✗ الْخَطَأُ: <span class="err-txt">0</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== أبحث ==================== -->
+    <section class="card" id="stage-search">
+      <h2 class="section-title">🔎 أَبْحَثُ</h2>
+      <div class="exercise-title">أَكْتُبُ بِالْأَرْقَامِ وَقْتَ بِدَايَةِ الرُّسُومِ الْمُتَحَرِّكَةِ وَوَقْتَ نِهَايَتِهَا :</div>
+      <div class="tv-scene">📺 يُشَاهِدُ الْوَلَدُ وَالْبِنْتُ الرُّسُومَ الْمُتَحَرِّكَةَ عَلَى التِّلْفَازِ</div>
+      <div class="grid-2" id="s1-clocks"></div>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkSearch()">✅ تَحَقَّقْ مِنْ أَبْحَثُ</button>
+        <div class="stage-counter" id="cnt-search">✓ الصَّوَابُ: <span class="ok-txt">0</span> | ✗ الْخَطَأُ: <span class="err-txt">0</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== التقييم النهائي ==================== -->
+    <section class="summary-card">
+      <h2 style="margin:0; color:var(--primary); font-size:1.5rem;">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+      <div class="summary-grid">
+        <div class="gauge-container">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="12" />
+            <circle id="gauge-arc" cx="60" cy="60" r="52" fill="none" stroke="#16a34a" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+          </svg>
+          <div class="gauge-text">
+            <span class="gauge-percent" id="total-percent"><span class="ltr">0%</span></span>
+            <span style="font-size:0.85rem; color:var(--muted);">النِّسْبَةُ</span>
+          </div>
+        </div>
+
+        <div class="stats-list">
+          <div><span class="ok-txt">✓ مَجْمُوعُ الْإِجَابَاتِ الصَّحِيحَةِ:</span> <span id="total-ok" class="ltr">0</span></div>
+          <div><span class="err-txt">✗ مَجْمُوعُ الْإِجَابَاتِ الْخَاطِئَةِ:</span> <span id="total-err" class="ltr">0</span></div>
+        </div>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+
+      <button class="btn-reset" onclick="resetAll()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+    </section>
+
+    <!-- ========================================
+         زر العودة إلى الفهرس (أُضيف)
+         ======================================== -->
+    <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+  </div>
+
+  <!-- ========================================
+       سكريبت الحماية (أُضيف)
+       ======================================== -->
+  <script>
+    const CHANNEL_ID = "-1004461185731";
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    async function verifySubscription() {
+      const statusMsg = document.getElementById('sub-status-msg');
+      statusMsg.style.color = "#0288d1";
+      statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+      let userId = null;
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        userId = tg.initDataUnsafe.user.id;
+      }
+
+      if (!userId) {
+        statusMsg.style.color = "#e65100";
+        statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+        return;
+      }
+
+      try {
+        const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.isSubscribed) {
+          statusMsg.style.color = "#2e7d32";
+          statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+          setTimeout(() => {
+            document.getElementById('sub-lock-screen').style.display = 'none';
+          }, 600);
+        } else {
+          statusMsg.style.color = "#c62828";
+          statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+        }
+      } catch (error) {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+      }
+    }
+
+    window.addEventListener('load', () => {
+      verifySubscription();
+    });
+  </script>
+
+  <!-- ========================================
+       سكريبت الدرس الأصلي (كما هو دون تغيير)
+       ======================================== -->
+  <script>
+    // ---------- Randomization Helper ----------
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ---------- Score Tracking ----------
+    const stageScores = {
+      discover: { ok: 0, err: 0 },
+      apply: { ok: 0, err: 0 },
+      practice: { ok: 0, err: 0 },
+      search: { ok: 0, err: 0 }
+    };
+
+    function updateCounters(stage) {
+      const s = stageScores[stage];
+      const el = document.getElementById(`cnt-${stage}`);
+      el.innerHTML = `✓ الصَّوَابُ: <span class="ok-txt">${s.ok}</span> | ✗ الْخَطَأُ: <span class="err-txt">${s.err}</span>`;
+
+      let totalOk = 0;
+      let totalErr = 0;
+      Object.values(stageScores).forEach(st => {
+        totalOk += st.ok;
+        totalErr += st.err;
+      });
+      const total = totalOk + totalErr;
+      const pct = total > 0 ? Math.min(100, Math.round((totalOk / total) * 100)) : 0;
+
+      document.getElementById("total-ok").textContent = totalOk;
+      document.getElementById("total-err").textContent = totalErr;
+      document.getElementById("total-percent").innerHTML = `<span class="ltr">${pct}%</span>`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const circ = 2 * Math.PI * 52;
+      const offset = circ - (pct / 100) * circ;
+      const arc = document.getElementById("gauge-arc");
+      arc.setAttribute("stroke-dashoffset", offset.toFixed(2));
+      arc.setAttribute("stroke", pct >= 70 ? "#16a34a" : pct >= 40 ? "#d97706" : "#dc2626");
+    }
+
+    // ---------- SVG Clock Builder ----------
+    function createClockSVG(id, hour, minute, show24 = false) {
+      const hAngle = ((hour % 12) + minute / 60) * 30;
+      const mAngle = minute * 6;
+      let nums = "";
+      for (let i = 1; i <= 12; i++) {
+        const ang = (i * 30 - 90) * (Math.PI / 180);
+        const x = 75 + 48 * Math.cos(ang);
+        const y = 75 + 48 * Math.sin(ang);
+        nums += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#1e293b">${i}</text>`;
+        if (show24) {
+          const x2 = 75 + 63 * Math.cos(ang);
+          const y2 = 75 + 63 * Math.sin(ang);
+          const n24 = i + 12 === 24 ? 24 : i + 12;
+          nums += `<text x="${x2.toFixed(1)}" y="${y2.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#0f766e">${n24}</text>`;
+        }
+      }
+      return `
+        <svg class="clock" id="svg-${id}" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="70" fill="#ffffff" stroke="#1d4ed8" stroke-width="3.5"/>
+          <circle cx="75" cy="75" r="57" fill="none" stroke="${show24 ? '#cbd5e1' : 'transparent'}" stroke-width="1"/>
+          ${nums}
+          <line id="hr-${id}" x1="75" y1="75" x2="75" y2="42" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" transform="rotate(${hAngle} 75 75)"/>
+          <line id="mn-${id}" x1="75" y1="75" x2="75" y2="26" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" transform="rotate(${mAngle} 75 75)"/>
+          <circle cx="75" cy="75" r="4.5" fill="#1d4ed8"/>
+        </svg>
+      `;
+    }
+
+    function setClockHands(id, hour, minute) {
+      const hAngle = ((hour % 12) + minute / 60) * 30;
+      const mAngle = minute * 6;
+      const hr = document.getElementById(`hr-${id}`);
+      const mn = document.getElementById(`mn-${id}`);
+      if (hr) hr.setAttribute("transform", `rotate(${hAngle} 75 75)`);
+      if (mn) mn.setAttribute("transform", `rotate(${mAngle} 75 75)`);
+    }
+
+    // ---------- Data ----------
+    const d1Options = [
+      { value: "sport", label: "عَلَى السَّاعَةِ الثَّانِيَةِ بَعْدَ الظُّهْرِ" },
+      { value: "wash", label: "عَلَى السَّاعَةِ 6 وَنِصْفٍ" },
+      { value: "breakfast", label: "عَلَى السَّاعَةِ 7" },
+      { value: "school", label: "عَلَى السَّاعَةِ 7 وَنِصْفٍ" }
+    ];
+    const d1Answers = ["sport", "wash", "breakfast", "school"];
+
+    const applyData = [
+      { id: "ap0", title: "الذَّهَابُ إِلَى الْمَدْرَسَةِ", timeText: "7:30", targetH: 7, targetM: 30, curH: 12, curM: 0 },
+      { id: "ap1", title: "الْعَوْدَةُ إِلَى الْمَنْزِلِ", timeText: "12:00", targetH: 0, targetM: 0, curH: 3, curM: 0 },
+      { id: "ap2", title: "زِيَارَةُ مَتْحَفِ الْمُجَاهِدِ", timeText: "14:00", targetH: 2, targetM: 0, curH: 12, curM: 0 },
+      { id: "ap3", title: "الذَّهَابُ إِلَى قَاعَةِ الرِّيَاضَةِ", timeText: "17:00", targetH: 5, targetM: 0, curH: 12, curM: 0 }
+    ];
+
+    const p2CardsData = [
+      { time: "15:00", evening: true },
+      { time: "18:00", evening: true },
+      { time: "16:30", evening: true },
+      { time: "21:30", evening: true },
+      { time: "9:30", evening: false },
+      { time: "11:30", evening: false }
+    ];
+
+    const p3Data = [
+      { id: "p3c0", title: "الرَّابِعَةُ بَعْدَ الظُّهْرِ (16:00)", targetH: 4, targetM: 0, curH: 12, curM: 0 },
+      { id: "p3c1", title: "الثَّامِنَةُ مَسَاءً (20:00)", targetH: 8, targetM: 0, curH: 12, curM: 0 }
+    ];
+
+    const p4Data = [
+      { id: "p4c0", title: "تَوْقِيتُ الْمَسَاءِ", h: 17, m: 30 },
+      { id: "p4c1", title: "تَوْقِيتُ الصَّبَاحِ", h: 9, m: 0 }
+    ];
+
+    const searchData = [
+      { id: "sc0", title: "وَقْتُ بِدَايَةِ الرُّسُومِ الْمُتَحَرِّكَةِ", h: 16, m: 0 },
+      { id: "sc1", title: "وَقْتُ نِهَايَةِ الرُّسُومِ الْمُتَحَرِّكَةِ", h: 17, m: 30 }
+    ];
+
+    // ---------- Render Dynamic Elements ----------
+    function initApp() {
+      // Discover Q1 randomized dropdowns
+      for (let i = 0; i < 4; i++) {
+        const sel = document.getElementById(`d1-sel-${i}`);
+        sel.innerHTML = `<option value="">-- اخْتَرِ التَّوْقِيتَ --</option>`;
+        shuffle(d1Options).forEach(opt => {
+          const o = document.createElement("option");
+          o.value = opt.value;
+          o.textContent = opt.label;
+          sel.appendChild(o);
+        });
+      }
+
+      // Apply Clocks
+      const applyWrap = document.getElementById("apply-clocks");
+      applyWrap.innerHTML = applyData.map(item => `
+        <div class="item-box" id="box-${item.id}">
+          <div><strong>${item.title}</strong></div>
+          <div style="margin:4px 0; color:var(--primary); font-weight:900;"><span class="ltr">${item.timeText}</span></div>
+          <div class="clock-wrap">
+            ${createClockSVG(item.id, item.curH, item.curM, false)}
+            <div class="clock-controls">
+              <button class="btn-mini" onclick="adjustClock('apply','${item.id}',1,0)">س +1</button>
+              <button class="btn-mini" onclick="adjustClock('apply','${item.id}',-1,0)">س -1</button>
+              <button class="btn-mini" onclick="adjustClock('apply','${item.id}',0,30)">د +30</button>
+            </div>
+          </div>
+          <div class="feedback-note" id="fb-${item.id}"></div>
+        </div>
+      `).join("");
+
+      // Practice Q2 Cards
+      const cardsWrap = document.getElementById("p2-cards");
+      cardsWrap.innerHTML = shuffle(p2CardsData).map((c, idx) => `
+        <div class="time-card" data-evening="${c.evening}" id="p2-card-${idx}" onclick="toggleCard(this)">
+          <span class="ltr">${c.time}</span>
+        </div>
+      `).join("");
+
+      // Practice Q3 Clocks
+      const p3Wrap = document.getElementById("p3-clocks");
+      p3Wrap.innerHTML = p3Data.map(item => `
+        <div class="item-box" id="box-${item.id}">
+          <div><strong>${item.title}</strong></div>
+          <div class="clock-wrap" style="margin-top:8px;">
+            ${createClockSVG(item.id, item.curH, item.curM, true)}
+            <div class="clock-controls">
+              <button class="btn-mini" onclick="adjustClock('p3','${item.id}',1,0)">س +1</button>
+              <button class="btn-mini" onclick="adjustClock('p3','${item.id}',-1,0)">س -1</button>
+              <button class="btn-mini" onclick="adjustClock('p3','${item.id}',0,30)">د +30</button>
+            </div>
+          </div>
+          <div class="feedback-note" id="fb-${item.id}"></div>
+        </div>
+      `).join("");
+
+      // Practice Q4 Clocks (read time)
+      const p4Wrap = document.getElementById("p4-clocks");
+      p4Wrap.innerHTML = p4Data.map(item => `
+        <div class="item-box" id="box-${item.id}">
+          <div><strong>${item.title}</strong></div>
+          <div class="clock-wrap" style="margin-top:8px;">
+            ${createClockSVG(item.id, item.h, item.m, true)}
+            <div class="time-input-group">
+              <input type="number" id="in-h-${item.id}" placeholder="س">
+              <span class="time-colon">:</span>
+              <input type="number" id="in-m-${item.id}" placeholder="د">
+            </div>
+          </div>
+          <div class="feedback-note" id="fb-${item.id}"></div>
+        </div>
+      `).join("");
+
+      // Search Clocks
+      const sWrap = document.getElementById("s1-clocks");
+      sWrap.innerHTML = searchData.map(item => `
+        <div class="item-box" id="box-${item.id}">
+          <div><strong>${item.title}</strong></div>
+          <div class="clock-wrap" style="margin-top:8px;">
+            ${createClockSVG(item.id, item.h, item.m, true)}
+            <div class="time-input-group">
+              <input type="number" id="in-h-${item.id}" placeholder="س">
+              <span class="time-colon">:</span>
+              <input type="number" id="in-m-${item.id}" placeholder="د">
+            </div>
+          </div>
+          <div class="feedback-note" id="fb-${item.id}"></div>
+        </div>
+      `).join("");
+    }
+
+    function adjustClock(group, id, dh, dm) {
+      const list = group === "apply" ? applyData : p3Data;
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      item.curH = (item.curH + dh + 12) % 12;
+      item.curM = (item.curM + dm + 60) % 60;
+      setClockHands(id, item.curH, item.curM);
+    }
+
+    function toggleCard(el) {
+      el.classList.remove("correct", "wrong");
+      el.classList.toggle("selected");
+    }
+
+    // ---------- Check Functions ----------
+    function checkDiscover() {
+      let ok = 0, err = 0;
+
+      // Q1
+      for (let i = 0; i < 4; i++) {
+        const sel = document.getElementById(`d1-sel-${i}`);
+        const box = document.getElementById(`d1-box-${i}`);
+        const fb = document.getElementById(`d1-fb-${i}`);
+        box.classList.remove("correct", "wrong");
+        if (sel.value === d1Answers[i]) {
+          ok++;
+          box.classList.add("correct");
+          fb.innerHTML = `<span class="ok-txt">✓ أَحْسَنْتَ</span>`;
+        } else {
+          err++;
+          box.classList.add("wrong");
+          const rightOpt = d1Options.find(o => o.value === d1Answers[i]);
+          fb.innerHTML = `<span class="err-txt">✗ الصَّوَابُ: ${rightOpt.label}</span>`;
+        }
+      }
+
+      // Q2
+      const d2Targets = [
+        { idx: 1, h: 7, m: 0, text: "7:00" },
+        { idx: 2, h: 7, m: 30, text: "7:30" },
+        { idx: 3, h: 14, m: 0, text: "14:00" }
+      ];
+      d2Targets.forEach(t => {
+        const hVal = parseInt(document.getElementById(`d2-h-${t.idx}`).value, 10);
+        const mVal = parseInt(document.getElementById(`d2-m-${t.idx}`).value, 10);
+        const box = document.getElementById(`d2-box-${t.idx}`);
+        const fb = document.getElementById(`d2-fb-${t.idx}`);
+        box.classList.remove("correct", "wrong");
+        if (hVal === t.h && mVal === t.m) {
+          ok++;
+          box.classList.add("correct");
+          fb.innerHTML = `<span class="ok-txt">✓ صَحِيحٌ (<span class="ltr">${t.text}</span>)</span>`;
+        } else {
+          err++;
+          box.classList.add("wrong");
+          fb.innerHTML = `<span class="err-txt">✗ الصَّوَابُ: <span class="ltr">${t.text}</span></span>`;
+        }
+      });
+
+      stageScores.discover = { ok, err };
+      updateCounters("discover");
+    }
+
+    function checkApply() {
+      let ok = 0, err = 0;
+      applyData.forEach(item => {
+        const box = document.getElementById(`box-${item.id}`);
+        const fb = document.getElementById(`fb-${item.id}`);
+        box.classList.remove("correct", "wrong");
+        if (item.curH === item.targetH && item.curM === item.targetM) {
+          ok++;
+          box.classList.add("correct");
+          fb.innerHTML = `<span class="ok-txt">✓ مُمْتَازٌ!</span>`;
+        } else {
+          err++;
+          box.classList.add("wrong");
+          fb.innerHTML = `<span class="err-txt">✗ اضْبِطِ السَّاعَةَ عَلَى <span class="ltr">${item.timeText}</span></span>`;
+        }
+      });
+      stageScores.apply = { ok, err };
+      updateCounters("apply");
+    }
+
+    function checkPractice() {
+      let ok = 0, err = 0;
+
+      // Q1 Table
+      const p1Targets = [
+        { idx: 0, h: 18, m: 0, text: "18:00" },
+        { idx: 1, h: 22, m: 0, text: "22:00" },
+        { idx: 2, h: 20, m: 0, text: "20:00" }
+      ];
+      p1Targets.forEach(t => {
+        const hIn = document.getElementById(`p1-h-${t.idx}`);
+        const mIn = document.getElementById(`p1-m-${t.idx}`);
+        const fb = document.getElementById(`p1-fb-${t.idx}`);
+        hIn.classList.remove("correct", "wrong");
+        mIn.classList.remove("correct", "wrong");
+        if (parseInt(hIn.value, 10) === t.h && parseInt(mIn.value, 10) === t.m) {
+          ok++;
+          hIn.classList.add("correct");
+          mIn.classList.add("correct");
+          fb.innerHTML = `<span class="ok-txt">✓</span>`;
+        } else {
+          err++;
+          hIn.classList.add("wrong");
+          mIn.classList.add("wrong");
+          fb.innerHTML = `<span class="err-txt"><span class="ltr">${t.text}</span></span>`;
+        }
+      });
+
+      // Q2 Evening Cards
+      const cards = document.querySelectorAll("#p2-cards .time-card");
+      let cardsAllRight = true;
+      cards.forEach(c => {
+        const isEv = c.getAttribute("data-evening") === "true";
+        const isSel = c.classList.contains("selected");
+        c.classList.remove("correct", "wrong");
+        if ((isEv && isSel) || (!isEv && !isSel)) {
+          ok++;
+          if (isSel) c.classList.add("correct");
+        } else {
+          err++;
+          cardsAllRight = false;
+          c.classList.add("wrong");
+        }
+      });
+      document.getElementById("p2-fb").innerHTML = cardsAllRight
+        ? `<span class="ok-txt">✓ أَحْسَنْتَ! أَوْقَاتُ الْمَسَاءِ هِيَ <span class="ltr">15:00, 16:30, 18:00, 21:30</span></span>`
+        : `<span class="err-txt">✗ تَذَكَّرْ: أَوْقَاتُ الْمَسَاءِ أَكْبَرُ مِنْ <span class="ltr">12</span></span>`;
+
+      // Q3 Clocks
+      p3Data.forEach(item => {
+        const box = document.getElementById(`box-${item.id}`);
+        const fb = document.getElementById(`fb-${item.id}`);
+        box.classList.remove("correct", "wrong");
+        if (item.curH === item.targetH && item.curM === item.targetM) {
+          ok++;
+          box.classList.add("correct");
+          fb.innerHTML = `<span class="ok-txt">✓ صَحِيحٌ</span>`;
+        } else {
+          err++;
+          box.classList.add("wrong");
+          fb.innerHTML = `<span class="err-txt">✗ أَعِدْ ضَبْطَ الْعَقَارِبِ</span>`;
+        }
+      });
+
+      // Q4 Read Clocks
+      p4Data.forEach(item => {
+        const hIn = document.getElementById(`in-h-${item.id}`);
+        const mIn = document.getElementById(`in-m-${item.id}`);
+        const box = document.getElementById(`box-${item.id}`);
+        const fb = document.getElementById(`fb-${item.id}`);
+        box.classList.remove("correct", "wrong");
+        const rightStr = `${item.h}:${item.m === 0 ? "00" : item.m}`;
+        if (parseInt(hIn.value, 10) === item.h && parseInt(mIn.value, 10) === item.m) {
+          ok++;
+          box.classList.add("correct");
+          fb.innerHTML = `<span class="ok-txt">✓ صَحِيحٌ (<span class="ltr">${rightStr}</span>)</span>`;
+        } else {
+          err++;
+          box.classList.add("wrong");
+          fb.innerHTML = `<span class="err-txt">✗ الصَّوَابُ: <span class="ltr">${rightStr}</span></span>`;
+        }
+      });
+
+      stageScores.practice = { ok, err };
+      updateCounters("practice");
+    }
+
+    function checkSearch() {
+      let ok = 0, err = 0;
+      searchData.forEach(item => {
+        const hIn = document.getElementById(`in-h-${item.id}`);
+        const mIn = document.getElementById(`in-m-${item.id}`);
+        const box = document.getElementById(`box-${item.id}`);
+        const fb = document.getElementById(`fb-${item.id}`);
+        box.classList.remove("correct", "wrong");
+        const rightStr = `${item.h}:${item.m === 0 ? "00" : item.m}`;
+        if (parseInt(hIn.value, 10) === item.h && parseInt(mIn.value, 10) === item.m) {
+          ok++;
+          box.classList.add("correct");
+          fb.innerHTML = `<span class="ok-txt">✓ أَحْسَنْتَ (<span class="ltr">${rightStr}</span>)</span>`;
+        } else {
+          err++;
+          box.classList.add("wrong");
+          fb.innerHTML = `<span class="err-txt">✗ الصَّوَابُ: <span class="ltr">${rightStr}</span></span>`;
+        }
+      });
+      stageScores.search = { ok, err };
+      updateCounters("search");
+    }
+
+    function resetAll() {
+      location.reload();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
+```[cite: 4, 5]
