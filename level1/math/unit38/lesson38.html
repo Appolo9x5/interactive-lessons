@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التَّجْمِيعُ وَالاسْتِبْدَالُ – الدرس 38</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+    --border: #cbd5e1;
+    --accent: #f59e0b;
+    --ten-color: #ef4444;
+    --unit-color: #3b82f6;
+  }
+
+  * { box-sizing: border-box; font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif; }
+
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+    margin-bottom: 20px;
+  }
+
+  header h1 { margin: 0 0 6px; font-size: 1.8rem; }
+  header p { margin: 0; font-size: 1rem; opacity: 0.95; }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    border: 2px solid #e2e8f0;
+  }
+
+  .section-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+  .badge-orange { background: #ea580c; }
+  .badge-green { background: #059669; }
+  .badge-purple { background: #7c3aed; }
+  .badge-teal { background: #0d9488; }
+
+  .question-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 10px 0 14px;
+    color: #0f172a;
+  }
+
+  .visual-box {
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .egg-group, .choc-group {
+    background: #fff;
+    border: 2px solid #f59e0b;
+    border-radius: 10px;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(5, 20px);
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .egg-loose {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 6px 10px;
+    background: #fef9c3;
+    border-radius: 10px;
+    border: 1px dashed #eab308;
+  }
+
+  .pv-table {
+    border-collapse: collapse;
+    margin: 12px auto;
+    direction: ltr;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .pv-table th, .pv-table td {
+    border: 2px solid #334155;
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    min-width: 70px;
+  }
+  .pv-table th.tens-h { background: #fee2e2; color: #b91c1c; }
+  .pv-table th.units-h { background: #dbeafe; color: #1d4ed8; }
+
+  input[type="number"] {
+    width: 66px;
+    height: 44px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: bold;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    direction: ltr;
+    unicode-bidi: isolate;
+    transition: all 0.2s;
+  }
+  input[type="number"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+  input.correct {
+    border-color: var(--success) !important;
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+  }
+  input.wrong {
+    border-color: var(--error) !important;
+    background: var(--error-bg) !important;
+    color: var(--error) !important;
+  }
+
+  .inline-equation {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ltr-span {
+    direction: ltr;
+    display: inline-block;
+    unicode-bidi: isolate;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 12px 0;
+  }
+
+  .sub-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .blocks-wrap {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    min-height: 110px;
+    padding: 10px;
+    direction: ltr;
+  }
+  .rods { display: flex; gap: 6px; align-items: flex-end; }
+  .units-col { display: grid; grid-template-columns: repeat(2, 14px); gap: 3px; align-items: end; }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn:active { transform: scale(0.97); }
+  .btn-reset { background: #475569; margin-top: 12px; }
+  .btn-reset:hover { background: #334155; }
+
+  .feedback {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1rem;
+    min-height: 24px;
+    text-align: center;
+  }
+  .feedback.ok { color: var(--success); }
+  .feedback.bad { color: var(--error); }
+
+  .stage-counter {
+    margin-top: 14px;
+    padding: 8px 14px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.98rem;
+    color: #334155;
+  }
+
+  .learned-card {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 3px solid #f59e0b;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  .learned-card h2 {
+    margin: 0 0 8px;
+    color: #b45309;
+    font-size: 1.4rem;
+  }
+  .learned-card p {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #78350f;
+  }
+
+  .rule-box {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 12px auto;
+    max-width: 420px;
+    text-align: center;
+    font-weight: bold;
+    color: #1e40af;
+  }
+
+  /* Final Summary */
+  .summary-card {
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    border: 3px solid #2563eb;
+  }
+  .summary-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .stat-pill {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 1.15rem;
+    font-weight: bold;
+  }
+  .stat-correct { background: var(--success-bg); color: var(--success); border: 2px solid var(--success); }
+  .stat-wrong { background: var(--error-bg); color: var(--error); border: 2px solid var(--error); }
+
+  .circle-wrap {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 14px auto;
+  }
+  .circle-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: #1e293b;
+  }
+  .progress-bar-bg {
+    width: 100%;
+    max-width: 460px;
+    height: 16px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px auto;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--success);
+    transition: width 0.5s ease;
+  }
+  .final-note {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #1d4ed8;
+  }
+
+  /* ========================================
+     نافذة قفل الاشتراك الإجباري
+     ======================================== */
+  #sub-lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .lock-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+    border: 2px solid #e1f5fe;
+    max-width: 380px;
+    width: 100%;
+  }
+  .lock-icon { font-size: 50px; margin-bottom: 12px; }
+  .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+  .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+  .btn-channel {
+    display: block;
+    width: 100%;
+    background: #0288d1;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px;
+    font-weight: 800;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    font-family: 'Cairo', sans-serif;
+  }
+  .btn-check-sub {
+    width: 100%;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 2px solid #2e7d32;
+    padding: 13px;
+    font-weight: 800;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+  }
+  .sub-status-msg {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    min-height: 24px;
+  }
+  .btn-back-home {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 20px auto 30px auto;
+    background: #0d47a1;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    font-family: 'Cairo', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري
+     ======================================== -->
+<div id="sub-lock-screen">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+    <div class="lock-desc">
+      لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+    </div>
+    <a href="https://t.me/c/4456852024" target="_blank" class="btn-channel">
+      📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+    </a>
+    <button class="btn-check-sub" onclick="verifySubscription()">
+      ✅ تَأْكِيدُ الاِشْتِرَاكِ
+    </button>
+    <div id="sub-status-msg" class="sub-status-msg"></div>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <h1>التَّجْمِيعُ وَالاسْتِبْدَالُ</h1>
+    <p>رِيَاضِيَّاتُ – السَّنَةُ الأُولَى ابْتِدَائِي – الدَّرْسُ 38 (كتاب التلميذ ص 56 | كراس الأنشطة ص 40)</p>
+  </header>
+
+  <!-- أَكْتَشِفُ -->
+  <section class="card" id="sec-discover">
+    <span class="section-badge">أَكْتَشِفُ</span>
+    <p class="question-text">1. مَا هُوَ عَدَدُ البَيْضَاتِ الَّتِي جَمَعَهَا أَمِينُ؟ شَرَعَ أَمِينُ فِي وَضْعِهَا فِي عُلَبٍ ذَاتِ عَشْرِ بَيْضَاتٍ. أَكْمِلِ العَمَلِيَّةَ.</p>
+
+    <div class="visual-box" id="discover-eggs"></div>
+
+    <div class="rule-box">
+      قَاعِدَةُ الاسْتِبْدَالِ: عَشْرُ وَحَدَاتٍ = عَشَرَةٌ وَاحِدَةٌ (<span class="ltr-span">10 و = 1 ع</span>)
+    </div>
+
+    <p class="question-text">2. أَتَمَّمِ الإِجَابَةَ وَالجَدْوَلَ.</p>
+    <div class="inline-equation">
+      عِنْدَ أَمِينُ <input type="number" id="d-total" min="0" max="99"> بَيْضَةً.
+    </div>
+
+    <table class="pv-table">
+      <thead>
+        <tr>
+          <th class="tens-h">ع (عَشَرَاتٌ)</th>
+          <th class="units-h">و (وَحَدَاتٌ)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="number" id="d-t" min="0" max="9"></td>
+          <td><input type="number" id="d-u" min="0" max="9"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="question-text">3. أَكْتُبُ عَدَدَ البَيْضَاتِ بِاسْتِعْمَالِ الوَحَدَاتِ وَالعَشَرَاتِ.</p>
+    <div class="inline-equation">
+      عَدَدُ البَيْضَاتِ هُوَ :
+      <input type="number" id="d-t2" min="0" max="9"> ع وَ
+      <input type="number" id="d-u2" min="0" max="9"> و.
+    </div>
+
+    <div style="text-align:center; margin-top:12px;">
+      <button class="btn" onclick="checkDiscover()">تَحَقَّقْ</button>
+    </div>
+    <div class="feedback" id="fb-discover"></div>
+    <div class="stage-counter" id="cnt-discover">✓ الصَّوَابُ: 0 | ✗ الخَطَأُ: 0</div>
+  </section>
+
+  <!-- أُنْجِزُ -->
+  <section class="card" id="sec-do">
+    <span class="section-badge badge-orange">أُنْجِزُ</span>
+    <p class="question-text">مَا هُوَ عَدَدُ النُّجُومِ؟ (جَمِّعْ كُلَّ 10 نُجُومٍ فِي عَشَرَةٍ وَاحِدَةٍ)</p>
+
+    <div class="visual-box" id="do-stars"></div>
+
+    <table class="pv-table">
+      <thead>
+        <tr>
+          <th class="tens-h">ع (عَشَرَاتٌ)</th>
+          <th class="units-h">و (وَحَدَاتٌ)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="number" id="do-t" min="0" max="9"></td>
+          <td><input type="number" id="do-u" min="0" max="9"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="inline-equation">
+      عَدَدُ النُّجُومِ هُوَ : <input type="number" id="do-total" min="0" max="99">
+    </div>
+
+    <div style="text-align:center; margin-top:12px;">
+      <button class="btn" onclick="checkDo()">تَحَقَّقْ</button>
+    </div>
+    <div class="feedback" id="fb-do"></div>
+    <div class="stage-counter" id="cnt-do">✓ الصَّوَابُ: 0 | ✗ الخَطَأُ: 0</div>
+  </section>
+
+  <!-- تَعَلَّمْتُ -->
+  <section class="learned-card">
+    <h2>تَعَلَّمْتُ</h2>
+    <p>لِكَيْ أَعُدَّ أَشْيَاءَ، أَسْتَعْمِلُ التَّجْمِيعَ وَالاسْتِبْدَالَ بِالعَشَرَاتِ.</p>
+  </section>
+
+  <!-- أَتَمَرَّنُ 1 -->
+  <section class="card" id="sec-ex1">
+    <span class="section-badge badge-green">أَتَمَرَّنُ – 1</span>
+    <p class="question-text">اكْتُبِ العَدَدَيْنِ ثُمَّ امْلَأِ الفَرَاغَاتِ فِي كُلِّ جَدْوَلٍ.</p>
+    <div class="grid-2" id="ex1-grid"></div>
+    <div style="text-align:center; margin-top:12px;">
+      <button class="btn" onclick="checkExGroup('ex1', [{t:1,u:6},{t:2,u:3}])">تَحَقَّقْ</button>
+    </div>
+    <div class="feedback" id="fb-ex1"></div>
+    <div class="stage-counter" id="cnt-ex1">✓ الصَّوَابُ: 0 | ✗ الخَطَأُ: 0</div>
+  </section>
+
+  <!-- أَتَمَرَّنُ 2 -->
+  <section class="card" id="sec-ex2">
+    <span class="section-badge badge-green">أَتَمَرَّنُ – 2</span>
+    <p class="question-text">أُكْتُبِ العَدَدَيْنِ ثُمَّ امْلَأِ الفَرَاغَاتِ فِي كُلِّ جَدْوَلٍ.</p>
+    <div class="grid-2" id="ex2-grid"></div>
+    <div style="text-align:center; margin-top:12px;">
+      <button class="btn" onclick="checkExGroup('ex2', [{t:3,u:1},{t:2,u:8}])">تَحَقَّقْ</button>
+    </div>
+    <div class="feedback" id="fb-ex2"></div>
+    <div class="stage-counter" id="cnt-ex2">✓ الصَّوَابُ: 0 | ✗ الخَطَأُ: 0</div>
+  </section>
+
+  <!-- أَتَمَرَّنُ 3 -->
+  <section class="card" id="sec-ex3">
+    <span class="section-badge badge-purple">أَتَمَرَّنُ – 3</span>
+    <p class="question-text">اكْتُبِ الأَعْدَادَ المُمَثَّلَةَ بِالأَعْمِدَةِ وَالوَحَدَاتِ فِي كُلِّ حَالَةٍ.</p>
+    <div class="grid-2" id="ex3-grid"></div>
+    <div style="text-align:center; margin-top:12px;">
+      <button class="btn" onclick="checkExGroup('ex3', [{t:1,u:4},{t:2,u:0},{t:3,u:5},{t:2,u:7}])">تَحَقَّقْ</button>
+    </div>
+    <div class="feedback" id="fb-ex3"></div>
+    <div class="stage-counter" id="cnt-ex3">✓ الصَّوَابُ: 0 | ✗ الخَطَأُ: 0</div>
+  </section>
+
+  <!-- أَبْحَثُ -->
+  <section class="card" id="sec-search">
+    <span class="section-badge badge-teal">أَبْحَثُ</span>
+    <p class="question-text">يَضَعُ البَائِعُ قِطَعَ الشُّوكُولَاطَةِ فِي عُلَبٍ ذَاتِ 10 قِطَعٍ. مَا هُوَ عَدَدُ العُلَبِ وَكَمْ قِطْعَةً تَبْقَى؟</p>
+
+    <div class="visual-box" id="search-choc"></div>
+
+    <div class="inline-equation">
+      - عَدَدُ العُلَبِ هُوَ : <input type="number" id="s-boxes" min="0" max="9">
+    </div>
+    <div class="inline-equation">
+      - يَبْقَى : <input type="number" id="s-rem" min="0" max="9"> قِطْعَةً.
+    </div>
+
+    <div style="text-align:center; margin-top:12px;">
+      <button class="btn" onclick="checkSearch()">تَحَقَّقْ</button>
+    </div>
+    <div class="feedback" id="fb-search"></div>
+    <div class="stage-counter" id="cnt-search">✓ الصَّوَابُ: 0 | ✗ الخَطَأُ: 0</div>
+  </section>
+
+  <!-- التقييم العام -->
+  <section class="card summary-card">
+    <h2 style="margin-top:0; color:#1d4ed8;">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ العَامُّ</h2>
+    <div class="summary-stats">
+      <div class="stat-pill stat-correct">✓ الصَّحِيحَةُ: <span id="sum-correct">0</span></div>
+      <div class="stat-pill stat-wrong">✗ الخَاطِئَةُ: <span id="sum-wrong">0</span></div>
+    </div>
+
+    <div class="circle-wrap">
+      <svg width="150" height="150" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+        <circle id="sum-ring" cx="60" cy="60" r="52" fill="none" stroke="#16a34a" stroke-width="12"
+                stroke-linecap="round" stroke-dasharray="326.72" stroke-dashoffset="326.72"
+                transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.6s ease;"/>
+      </svg>
+      <div class="circle-text" id="sum-percent">0%</div>
+    </div>
+
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="sum-bar"></div>
+    </div>
+    <div class="final-note" id="sum-note">أَجِبْ عَنِ التَّمَارِينِ ثُمَّ اضْغَطْ عَلَى «تَحَقَّقْ» لِرُؤْيَةِ نَتِيجَتِكَ!</div>
+
+    <button class="btn btn-reset" onclick="resetAll()">🔄 إِعَادَةُ المُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+  </section>
+
+  <!-- زر العودة إلى الفهرس -->
+  <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+</div>
+
+<!-- ========================================
+     سكريبت الحماية — قفل الاشتراك الإجباري
+     ======================================== -->
+<script>
+  const CHANNEL_ID = "-1004456852024";
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  async function verifySubscription() {
+    const statusMsg = document.getElementById('sub-status-msg');
+    statusMsg.style.color = "#0288d1";
+    statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+    let userId = null;
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      userId = tg.initDataUnsafe.user.id;
+    }
+
+    if (!userId) {
+      statusMsg.style.color = "#e65100";
+      statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+      return;
+    }
+
+    try {
+      const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.isSubscribed) {
+        statusMsg.style.color = "#2e7d32";
+        statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+        setTimeout(() => {
+          document.getElementById('sub-lock-screen').style.display = 'none';
+        }, 600);
+      } else {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+      }
+    } catch (error) {
+      statusMsg.style.color = "#c62828";
+      statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+    }
+  }
+
+  window.addEventListener('load', () => {
+    verifySubscription();
+  });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي
+     ======================================== -->
+<script>
+  const state = {
+    discover: { c: 0, w: 0 },
+    do: { c: 0, w: 0 },
+    ex1: { c: 0, w: 0 },
+    ex2: { c: 0, w: 0 },
+    ex3: { c: 0, w: 0 },
+    search: { c: 0, w: 0 }
+  };
+
+  function eggSVG() {
+    return `<svg width="18" height="22" viewBox="0 0 18 22">
+      <ellipse cx="9" cy="11.5" rx="7" ry="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    </svg>`;
+  }
+
+  function starSVG() {
+    return `<svg width="24" height="24" viewBox="0 0 24 24">
+      <polygon points="12,2 15,9 22,9.5 16.5,14 18,21 12,17.2 6,21 7.5,14 2,9.5 9,9"
+               fill="#facc15" stroke="#ca8a04" stroke-width="1.4"/>
+    </svg>`;
+  }
+
+  function chocSVG() {
+    return `<svg width="20" height="20" viewBox="0 0 20 20">
+      <rect x="2" y="2" width="16" height="16" rx="3" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+      <rect x="5" y="5" width="4" height="4" rx="1" fill="#92400e"/>
+      <rect x="11" y="5" width="4" height="4" rx="1" fill="#92400e"/>
+      <rect x="5" y="11" width="4" height="4" rx="1" fill="#92400e"/>
+      <rect x="11" y="11" width="4" height="4" rx="1" fill="#92400e"/>
+    </svg>`;
+  }
+
+  function rodSVG() {
+    let rects = '';
+    for (let i = 0; i < 10; i++) {
+      rects += `<rect x="2" y="${2 + i * 10}" width="16" height="9" rx="1" fill="#ef4444" stroke="#991b1b" stroke-width="1"/>`;
+    }
+    return `<svg width="20" height="104" viewBox="0 0 20 104">${rects}</svg>`;
+  }
+
+  function unitSquareSVG() {
+    return `<svg width="14" height="14" viewBox="0 0 14 14">
+      <rect x="1" y="1" width="12" height="12" rx="1.5" fill="#3b82f6" stroke="#1e40af" stroke-width="1"/>
+    </svg>`;
+  }
+
+  function buildDiscover() {
+    const wrap = document.getElementById('discover-eggs');
+    for (let b = 0; b < 2; b++) {
+      const box = document.createElement('div');
+      box.className = 'egg-group';
+      box.title = 'عُلْبَةٌ ذَاتُ 10 بَيْضَاتٍ';
+      for (let i = 0; i < 10; i++) box.innerHTML += eggSVG();
+      wrap.appendChild(box);
+    }
+    const loose = document.createElement('div');
+    loose.className = 'egg-loose';
+    for (let i = 0; i < 4; i++) loose.innerHTML += eggSVG();
+    wrap.appendChild(loose);
+  }
+
+  function buildDo() {
+    const wrap = document.getElementById('do-stars');
+    for (let b = 0; b < 2; b++) {
+      const box = document.createElement('div');
+      box.className = 'egg-group';
+      box.style.borderColor = '#eab308';
+      box.style.gridTemplateColumns = 'repeat(5, 24px)';
+      for (let i = 0; i < 10; i++) box.innerHTML += starSVG();
+      wrap.appendChild(box);
+    }
+    const loose = document.createElement('div');
+    loose.className = 'egg-loose';
+    for (let i = 0; i < 7; i++) loose.innerHTML += starSVG();
+    wrap.appendChild(loose);
+  }
+
+  function buildSearch() {
+    const wrap = document.getElementById('search-choc');
+    for (let b = 0; b < 3; b++) {
+      const box = document.createElement('div');
+      box.className = 'choc-group';
+      box.style.borderColor = '#78350f';
+      for (let i = 0; i < 10; i++) box.innerHTML += chocSVG();
+      wrap.appendChild(box);
+    }
+    const loose = document.createElement('div');
+    loose.className = 'egg-loose';
+    for (let i = 0; i < 4; i++) loose.innerHTML += chocSVG();
+    wrap.appendChild(loose);
+  }
+
+  function buildExGrid(gridId, items) {
+    const grid = document.getElementById(gridId);
+    grid.innerHTML = '';
+    items.forEach((item, idx) => {
+      let rodsHtml = '';
+      for (let r = 0; r < item.t; r++) rodsHtml += rodSVG();
+      let unitsHtml = '';
+      for (let u = 0; u < item.u; u++) unitsHtml += unitSquareSVG();
+
+      grid.innerHTML += `
+        <div class="sub-card">
+          <div class="blocks-wrap">
+            <div class="rods">${rodsHtml}</div>
+            <div class="units-col">${unitsHtml}</div>
+          </div>
+          <table class="pv-table">
+            <thead>
+              <tr>
+                <th class="tens-h">ع</th>
+                <th class="units-h">و</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="number" id="${gridId}-t-${idx}" min="0" max="9"></td>
+                <td><input type="number" id="${gridId}-u-${idx}" min="0" max="9"></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="inline-equation">
+            العَدَدُ : <input type="number" id="${gridId}-n-${idx}" min="0" max="99">
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function markInput(id, expected) {
+    const el = document.getElementById(id);
+    const val = el.value.trim();
+    el.classList.remove('correct', 'wrong');
+    if (val !== '' && parseInt(val, 10) === expected) {
+      el.classList.add('correct');
+      return true;
+    } else {
+      el.classList.add('wrong');
+      return false;
+    }
+  }
+
+  function updateStage(key, c, w, fbMsg, ok) {
+    state[key] = { c, w };
+    document.getElementById(`cnt-${key}`).textContent = `✓ الصَّوَابُ: ${c} | ✗ الخَطَأُ: ${w}`;
+    const fb = document.getElementById(`fb-${key}`);
+    fb.textContent = fbMsg;
+    fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+    updateSummary();
+  }
+
+  function checkDiscover() {
+    let c = 0, w = 0;
+    const checks = [
+      ['d-total', 24],
+      ['d-t', 2],
+      ['d-u', 4],
+      ['d-t2', 2],
+      ['d-u2', 4]
+    ];
+    checks.forEach(([id, ans]) => markInput(id, ans) ? c++ : w++);
+    updateStage('discover', c, w,
+      w === 0 ? 'مُمْتَازٌ! عِنْدَ أَمِينُ 24 بَيْضَةً (2 ع وَ 4 و).' : 'رَاجِعِ العَدَدَ وَحَاوِلْ مَرَّةً أُخْرَى.',
+      w === 0
+    );
+  }
+
+  function checkDo() {
+    let c = 0, w = 0;
+    [['do-t', 2], ['do-u', 7], ['do-total', 27]].forEach(([id, ans]) => markInput(id, ans) ? c++ : w++);
+    updateStage('do', c, w,
+      w === 0 ? 'أَحْسَنْتَ! عَدَدُ النُّجُومِ هُوَ 27 (2 ع وَ 7 و).' : 'تَأَكَّدْ مِنْ عَدِّ العَشَرَاتِ وَالوَحَدَاتِ.',
+      w === 0
+    );
+  }
+
+  function checkExGroup(key, items) {
+    let c = 0, w = 0;
+    items.forEach((item, idx) => {
+      const total = item.t * 10 + item.u;
+      markInput(`${key}-grid-t-${idx}`, item.t) ? c++ : w++;
+      markInput(`${key}-grid-u-${idx}`, item.u) ? c++ : w++;
+      markInput(`${key}-grid-n-${idx}`, total) ? c++ : w++;
+    });
+    updateStage(key, c, w,
+      w === 0 ? 'رَائِعٌ! جَمِيعُ إِجَابَاتِكَ صَحِيحَةٌ.' : 'يُوجَدُ أَخْطَاءٌ بِاللَّوْنِ الأَحْمَرِ، صَحِّحْهَا.',
+      w === 0
+    );
+  }
+
+  function checkSearch() {
+    let c = 0, w = 0;
+    [['s-boxes', 3], ['s-rem', 4]].forEach(([id, ans]) => markInput(id, ans) ? c++ : w++);
+    updateStage('search', c, w,
+      w === 0 ? 'أَحْسَنْتَ! عَدَدُ العُلَبِ 3 وَيَبْقَى 4 قِطَعٍ.' : 'حَاوِلْ مَرَّةً أُخْرَى، تَأَكَّدْ مِنْ عَدَدِ العُلَبِ وَالبَاقِي.',
+      w === 0
+    );
+  }
+
+  function updateSummary() {
+    let totalC = 0, totalW = 0;
+    Object.values(state).forEach(s => { totalC += s.c; totalW += s.w; });
+    const total = totalC + totalW;
+    const pct = total === 0 ? 0 : Math.min(100, Math.round((totalC / total) * 100));
+
+    document.getElementById('sum-correct').textContent = totalC;
+    document.getElementById('sum-wrong').textContent = totalW;
+    document.getElementById('sum-percent').textContent = `${pct}%`;
+    document.getElementById('sum-bar').style.width = `${pct}%`;
+
+    const circ = 2 * Math.PI * 52;
+    const offset = circ - (pct / 100) * circ;
+    const ring = document.getElementById('sum-ring');
+    ring.style.strokeDashoffset = offset;
+    ring.style.stroke = pct >= 80 ? '#16a34a' : (pct >= 50 ? '#f59e0b' : '#dc2626');
+    document.getElementById('sum-bar').style.background = ring.style.stroke;
+
+    let note = '';
+    if (total === 0) note = 'أَجِبْ عَنِ التَّمَارِينِ ثُمَّ اضْغَطْ عَلَى «تَحَقَّقْ» لِرُؤْيَةِ نَتِيجَتِكَ!';
+    else if (pct === 100) note = '🌟 مُمْتَازٌ جِدًّا! أَنْتَ بَطَلٌ فِي التَّجْمِيعِ وَالاسْتِبْدَالِ!';
+    else if (pct >= 80) note = '👏 أَحْسَنْتَ! نَتِيجَةٌ جَيِّدَةٌ جِدًّا، وَاصلْ التَّفَوُّقَ!';
+    else if (pct >= 50) note = '👍 عَمَلٌ جَيِّدٌ! رَاجِعِ الأَخْطَاءَ لِتَتَحَسَّنَ أَكْثَرَ.';
+    else note = '💪 لَا بَأْسَ، أَعِدِ المُحَاوَلَةَ وَسَتَنْجَحُ بِإِذْنِ اللهِ!';
+    document.getElementById('sum-note').textContent = note;
+  }
+
+  function resetAll() {
+    document.querySelectorAll('input[type="number"]').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('correct', 'wrong');
+    });
+    Object.keys(state).forEach(key => {
+      state[key] = { c: 0, w: 0 };
+      document.getElementById(`cnt-${key}`).textContent = '✓ الصَّوَابُ: 0 | ✗ الخَطَأُ: 0';
+      document.getElementById(`fb-${key}`).textContent = '';
+    });
+    updateSummary();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Initialize visuals
+  buildDiscover();
+  buildDo();
+  buildSearch();
+  buildExGrid('ex1-grid', [{ t: 1, u: 6 }, { t: 2, u: 3 }]);
+  buildExGrid('ex2-grid', [{ t: 3, u: 1 }, { t: 2, u: 8 }]);
+  buildExGrid('ex3-grid', [{ t: 1, u: 4 }, { t: 2, u: 0 }, { t: 3, u: 5 }, { t: 2, u: 7 }]);
+</script>
+</body>
+</html>
