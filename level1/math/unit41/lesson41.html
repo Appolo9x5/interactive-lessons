@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إِضَافَةُ أَوْ طَرْحُ أَعْدَادٍ صَغِيرَةٍ (1) - السنة الأولى ابتدائي</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-light: #dbeafe;
+    --secondary: #0f766e;
+    --secondary-light: #ccfbf1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 16px;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1d4ed8, #0284c7);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+    margin-bottom: 24px;
+  }
+
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+  }
+
+  header p {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.95;
+  }
+
+  .section-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 22px;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .badge-discover { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+  .badge-practice { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+  .badge-learn { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+  .badge-workbook { background: #f3e8ff; color: #7e22ce; border: 2px solid #a855f7; }
+  .badge-search { background: #ffe4e6; color: #be123c; border: 2px solid #f43f5e; }
+
+  .instruction {
+    font-weight: 700;
+    font-size: 1.08rem;
+    margin: 8px 0 14px;
+    color: #0f172a;
+  }
+
+  /* Strict LTR Isolation for Math */
+  .math-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.25rem;
+    font-family: 'Courier New', monospace, sans-serif;
+  }
+
+  .math-input {
+    width: 62px;
+    height: 44px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    direction: ltr;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  .math-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+  }
+
+  .math-input.correct {
+    border-color: var(--success);
+    background-color: var(--success-bg);
+    color: #14532d;
+  }
+
+  .math-input.wrong {
+    border-color: var(--danger);
+    background-color: var(--danger-bg);
+    color: #7f1d1d;
+  }
+
+  .eq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  .eq-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    transition: 0.2s;
+  }
+
+  .eq-box.correct-box { border-color: var(--success); background: var(--success-bg); }
+  .eq-box.wrong-box { border-color: var(--danger); background: var(--danger-bg); }
+
+  /* Interactive Number Line */
+  .num-line-wrap {
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    overflow-x: auto;
+    text-align: center;
+    direction: ltr;
+  }
+
+  .num-line-svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .nl-controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    direction: rtl;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn-check { background: var(--primary); color: #fff; margin-top: 12px; }
+  .btn-check:hover { opacity: 0.92; }
+  .btn-small { padding: 6px 12px; font-size: 0.88rem; background: #e2e8f0; color: #1e293b; }
+  .btn-reset { background: var(--secondary); color: #fff; font-size: 1.05rem; padding: 12px 28px; }
+
+  .section-counter {
+    margin-top: 12px;
+    padding: 8px 14px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .c-ok { color: var(--success); }
+  .c-err { color: var(--danger); }
+
+  /* Learn Card */
+  .learn-card {
+    background: #f0fdf4;
+    border: 3px solid #22c55e;
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .learn-text {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #14532d;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  /* Interactive Counters (قريصات) */
+  .counters-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+
+  .counter-disc {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #3b82f6;
+    border: 3px solid #1d4ed8;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    user-select: none;
+  }
+
+  .counter-disc.crossed {
+    background: #cbd5e1;
+    border-color: #64748b;
+  }
+
+  .counter-disc.crossed::after {
+    content: "✕";
+    position: absolute;
+    color: #dc2626;
+    font-size: 1.9rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  /* Dots group */
+  .dots-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 90px;
+    padding: 8px;
+    background: #fff;
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    justify-content: center;
+    align-items: center;
+    margin: 0 6px;
+  }
+
+  .dot-item {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #0f172a;
+  }
+
+  /* Final Summary & Circular Gauge */
+  .summary-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    border: 3px solid var(--primary);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    margin-top: 28px;
+  }
+
+  .gauge-wrap {
+    width: 160px;
+    height: 160px;
+    margin: 16px auto;
+    position: relative;
+  }
+
+  .gauge-svg {
+    transform: rotate(-90deg);
+    width: 160px;
+    height: 160px;
+  }
+
+  .gauge-bg { fill: none; stroke: #e2e8f0; stroke-width: 14; }
+  .gauge-fill {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 14;
+    stroke-linecap: round;
+    stroke-dasharray: 408;
+    stroke-dashoffset: 408;
+    transition: stroke-dashoffset 0.7s ease, stroke 0.4s ease;
+  }
+
+  .gauge-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.8rem;
+    color: var(--text);
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+
+  .stat-pill {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  .stat-ok { background: var(--success-bg); color: #15803d; border: 2px solid #22c55e; }
+  .stat-err { background: var(--danger-bg); color: #b91c1c; border: 2px solid #ef4444; }
+
+  .final-note {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin: 12px 0 18px;
+  }
+
+  .feedback-msg {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 6px;
+    min-height: 20px;
+  }
+
+  /* ========================================
+     نافذة قفل الاشتراك الإجباري
+     ======================================== */
+  #sub-lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .lock-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+    border: 2px solid #e1f5fe;
+    max-width: 380px;
+    width: 100%;
+  }
+  .lock-icon { font-size: 50px; margin-bottom: 12px; }
+  .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+  .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+  .btn-channel {
+    display: block;
+    width: 100%;
+    background: #0288d1;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px;
+    font-weight: 800;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    font-family: 'Cairo', sans-serif;
+  }
+  .btn-check-sub {
+    width: 100%;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 2px solid #2e7d32;
+    padding: 13px;
+    font-weight: 800;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+  }
+  .sub-status-msg {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    min-height: 24px;
+  }
+  .btn-back-home {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 20px auto 30px auto;
+    background: #0d47a1;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    font-family: 'Cairo', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري
+     ======================================== -->
+<div id="sub-lock-screen">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+    <div class="lock-desc">
+      لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+    </div>
+    <a href="https://t.me/c/4456852024" target="_blank" class="btn-channel">
+      📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+    </a>
+    <button class="btn-check-sub" onclick="verifySubscription()">
+      ✅ تَأْكِيدُ الاِشْتِرَاكِ
+    </button>
+    <div id="sub-status-msg" class="sub-status-msg"></div>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <h1>إِضَافَةُ أَوْ طَرْحُ أَعْدَادٍ صَغِيرَةٍ (1)</h1>
+    <p>الرِّيَاضِيَّاتُ – السَّنَةُ الْأُولَى ابْتِدَائِيٌّ – الدَّرْسُ 41 (كِتَابُ التِّلْمِيذِ ص 59 &amp; كُرَّاسُ الْأَنْشِطَةِ ص 43)</p>
+  </header>
+
+  <!-- أكتشف -->
+  <section class="section-card" id="sec-discover">
+    <span class="section-badge badge-discover">أَكْتَشِفُ</span>
+    <p class="instruction">1. مَا هِيَ نَتِيجَةُ كُلٍّ مِنْ : <span class="math-ltr">13 + 5</span> وَ <span class="math-ltr">9 - 6</span> ؟ يَسْتَعْمِلُ أَمِينُ التَّنَقُّلَ عَلَى الشَّرِيطِ الْعَدَدِيِّ :</p>
+
+    <!-- Number line 0..10 for 9 - 6 -->
+    <div class="num-line-wrap">
+      <div style="font-weight:800; margin-bottom:6px; color:#b91c1c;" dir="ltr">9 - 6 = ?</div>
+      <svg class="num-line-svg" width="560" height="75" viewBox="0 0 560 75" id="nl-discover-sub"></svg>
+      <div class="nl-controls">
+        <button class="btn btn-small" onclick="animateJump('nl-discover-sub', 0, 10, 9, -6, '#dc2626')">▶ أَظْهِرِ التَّنَقُّلَ (-6)</button>
+        <button class="btn btn-small" onclick="drawNumberLine('nl-discover-sub', 0, 10)">↺ إِعَادَةُ الضَّبْطِ</button>
+      </div>
+    </div>
+
+    <!-- Number line 12..20 for 13 + 5 -->
+    <div class="num-line-wrap">
+      <div style="font-weight:800; margin-bottom:6px; color:#15803d;" dir="ltr">13 + 5 = ?</div>
+      <svg class="num-line-svg" width="560" height="75" viewBox="0 0 560 75" id="nl-discover-add"></svg>
+      <div class="nl-controls">
+        <button class="btn btn-small" onclick="animateJump('nl-discover-add', 12, 20, 13, 5, '#16a34a')">▶ أَظْهِرِ التَّنَقُّلَ (+5)</button>
+        <button class="btn btn-small" onclick="drawNumberLine('nl-discover-add', 12, 20)">↺ إِعَادَةُ الضَّبْطِ</button>
+      </div>
+    </div>
+
+    <p class="instruction">2. أَكْمِلِ الْحِسَابَ :</p>
+    <div class="eq-grid">
+      <div class="eq-box" id="box-disc1">
+        <span class="math-ltr">9 - 6 = <input type="number" class="math-input" id="ans-disc1" data-correct="3"></span>
+        <div class="feedback-msg" id="fb-disc1"></div>
+      </div>
+      <div class="eq-box" id="box-disc2">
+        <span class="math-ltr">13 + 5 = <input type="number" class="math-input" id="ans-disc2" data-correct="18"></span>
+        <div class="feedback-msg" id="fb-disc2"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-check" onclick="checkSection('sec-discover', ['disc1','disc2'])">✓ تَحَقَّقْ مِنْ إِجَابَاتِي</button>
+    <div class="section-counter" id="cnt-sec-discover">
+      <span>الْمَرْحَلَةُ: أَكْتَشِفُ</span>
+      <span><span class="c-ok">✓ الصَّوَابُ: 0</span> | <span class="c-err">✗ الْخَطَأُ: 0</span></span>
+    </div>
+  </section>
+
+  <!-- أنجز -->
+  <section class="section-card" id="sec-practice">
+    <span class="section-badge badge-practice">أُنْجِزُ</span>
+
+    <p class="instruction">1. أَحْسُبُ (الْجَمْعُ) :</p>
+    <div class="eq-grid" id="grid-add">
+      <div class="eq-box" id="box-a1"><span class="math-ltr">6 + 2 = <input type="number" class="math-input" id="ans-a1" data-correct="8"></span><div class="feedback-msg" id="fb-a1"></div></div>
+      <div class="eq-box" id="box-a2"><span class="math-ltr">10 + 4 = <input type="number" class="math-input" id="ans-a2" data-correct="14"></span><div class="feedback-msg" id="fb-a2"></div></div>
+      <div class="eq-box" id="box-a3"><span class="math-ltr">7 + 3 = <input type="number" class="math-input" id="ans-a3" data-correct="10"></span><div class="feedback-msg" id="fb-a3"></div></div>
+      <div class="eq-box" id="box-a4"><span class="math-ltr">21 + 8 = <input type="number" class="math-input" id="ans-a4" data-correct="29"></span><div class="feedback-msg" id="fb-a4"></div></div>
+      <div class="eq-box" id="box-a5"><span class="math-ltr">8 + 6 = <input type="number" class="math-input" id="ans-a5" data-correct="14"></span><div class="feedback-msg" id="fb-a5"></div></div>
+      <div class="eq-box" id="box-a6"><span class="math-ltr">13 + 6 = <input type="number" class="math-input" id="ans-a6" data-correct="19"></span><div class="feedback-msg" id="fb-a6"></div></div>
+      <div class="eq-box" id="box-a7"><span class="math-ltr">17 + 3 = <input type="number" class="math-input" id="ans-a7" data-correct="20"></span><div class="feedback-msg" id="fb-a7"></div></div>
+      <div class="eq-box" id="box-a8"><span class="math-ltr">31 + 8 = <input type="number" class="math-input" id="ans-a8" data-correct="39"></span><div class="feedback-msg" id="fb-a8"></div></div>
+    </div>
+
+    <p class="instruction">2. أَحْسُبُ (الطَّرْحُ) :</p>
+    <div class="eq-grid" id="grid-sub">
+      <div class="eq-box" id="box-s1"><span class="math-ltr">5 - 3 = <input type="number" class="math-input" id="ans-s1" data-correct="2"></span><div class="feedback-msg" id="fb-s1"></div></div>
+      <div class="eq-box" id="box-s2"><span class="math-ltr">9 - 7 = <input type="number" class="math-input" id="ans-s2" data-correct="2"></span><div class="feedback-msg" id="fb-s2"></div></div>
+      <div class="eq-box" id="box-s3"><span class="math-ltr">6 - 4 = <input type="number" class="math-input" id="ans-s3" data-correct="2"></span><div class="feedback-msg" id="fb-s3"></div></div>
+      <div class="eq-box" id="box-s4"><span class="math-ltr">8 - 5 = <input type="number" class="math-input" id="ans-s4" data-correct="3"></span><div class="feedback-msg" id="fb-s4"></div></div>
+      <div class="eq-box" id="box-s5"><span class="math-ltr">10 - 4 = <input type="number" class="math-input" id="ans-s5" data-correct="6"></span><div class="feedback-msg" id="fb-s5"></div></div>
+      <div class="eq-box" id="box-s6"><span class="math-ltr">11 - 6 = <input type="number" class="math-input" id="ans-s6" data-correct="5"></span><div class="feedback-msg" id="fb-s6"></div></div>
+      <div class="eq-box" id="box-s7"><span class="math-ltr">16 - 4 = <input type="number" class="math-input" id="ans-s7" data-correct="12"></span><div class="feedback-msg" id="fb-s7"></div></div>
+      <div class="eq-box" id="box-s8"><span class="math-ltr">28 - 5 = <input type="number" class="math-input" id="ans-s8" data-correct="23"></span><div class="feedback-msg" id="fb-s8"></div></div>
+    </div>
+
+    <button class="btn btn-check" onclick="checkSection('sec-practice', ['a1','a2','a3','a4','a5','a6','a7','a8','s1','s2','s3','s4','s5','s6','s7','s8'])">✓ تَحَقَّقْ مِنْ إِجَابَاتِي</button>
+    <div class="section-counter" id="cnt-sec-practice">
+      <span>الْمَرْحَلَةُ: أُنْجِزُ</span>
+      <span><span class="c-ok">✓ الصَّوَابُ: 0</span> | <span class="c-err">✗ الْخَطَأُ: 0</span></span>
+    </div>
+  </section>
+
+  <!-- تعلمت -->
+  <section class="section-card learn-card">
+    <span class="section-badge badge-learn">تَعَلَّمْتُ</span>
+    <div class="learn-text">
+      «عِنْدَ جَمْعِ أَوْ طَرْحِ أَعْدَادٍ صَغِيرَةٍ، يُمْكِنُنِي أَنْ أَسْتَعِينَ بِالشَّرِيطِ الْعَدَدِيِّ.»
+    </div>
+    <div class="num-line-wrap" style="border-color:#22c55e; background:#fff;">
+      <div style="font-weight:800; color:#dc2626; margin-bottom:4px;" dir="ltr">29 - 5 = 24</div>
+      <svg class="num-line-svg" width="560" height="75" viewBox="0 0 560 75" id="nl-learn-sub"></svg>
+    </div>
+    <div class="num-line-wrap" style="border-color:#22c55e; background:#fff;">
+      <div style="font-weight:800; color:#16a34a; margin-bottom:4px;" dir="ltr">22 + 4 = 26</div>
+      <svg class="num-line-svg" width="560" height="75" viewBox="0 0 560 75" id="nl-learn-add"></svg>
+    </div>
+  </section>
+
+  <!-- كراس الأنشطة: أتمرن -->
+  <section class="section-card" id="sec-workbook">
+    <span class="section-badge badge-workbook">أَتَمَرَّنُ (كُرَّاسُ الْأَنْشِطَةِ ص 43)</span>
+
+    <p class="instruction">1. اشْطُبِ الْقُرَيْصَاتِ الزَّائِدَةَ وَأَكْمِلْ مَلْءَ الْفَرَاغَاتِ (انْقُرْ عَلَى الْقُرَيْصَةِ لِشَطْبِهَا) :</p>
+    <div class="eq-box" id="box-w1" style="margin-bottom:14px;">
+      <div class="counters-row" id="counters-6"></div>
+      <span class="math-ltr">6 - <input type="number" class="math-input" id="ans-w1" data-correct="2"> = 4</span>
+      <div class="feedback-msg" id="fb-w1"></div>
+    </div>
+
+    <p class="instruction">2. مَا هُوَ عَدَدُ كُلِّ النِّقَاطِ ؟</p>
+    <div class="eq-box" id="box-w2" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; margin-bottom:10px;" dir="ltr">
+        <div class="dots-group">
+          <span class="dot-item"></span><span class="dot-item"></span><span class="dot-item"></span>
+          <span class="dot-item"></span><span class="dot-item"></span><span class="dot-item"></span><span class="dot-item"></span>
+        </div>
+        <span style="font-size:1.5rem; font-weight:900;">+</span>
+        <div class="dots-group">
+          <span class="dot-item"></span><span class="dot-item"></span><span class="dot-item"></span>
+          <span class="dot-item"></span><span class="dot-item"></span><span class="dot-item"></span>
+        </div>
+      </div>
+      <span class="math-ltr">
+        <input type="number" class="math-input" id="ans-w2a" data-correct="7"> +
+        <input type="number" class="math-input" id="ans-w2b" data-correct="6"> =
+        <input type="number" class="math-input" id="ans-w2c" data-correct="13">
+      </span>
+      <div class="feedback-msg" id="fb-w2a"></div>
+    </div>
+
+    <p class="instruction">3. أُكْتُبِ الْأَعْدَادَ الْمُنَاسِبَةَ :</p>
+    <div class="eq-grid">
+      <div class="eq-box" id="box-w3a"><span class="math-ltr">7 + 2 = <input type="number" class="math-input" id="ans-w3a" data-correct="9"></span><div class="feedback-msg" id="fb-w3a"></div></div>
+      <div class="eq-box" id="box-w3b"><span class="math-ltr">8 - 1 = <input type="number" class="math-input" id="ans-w3b" data-correct="7"></span><div class="feedback-msg" id="fb-w3b"></div></div>
+      <div class="eq-box" id="box-w3c"><span class="math-ltr">19 - 4 = <input type="number" class="math-input" id="ans-w3c" data-correct="15"></span><div class="feedback-msg" id="fb-w3c"></div></div>
+    </div>
+
+    <button class="btn btn-check" onclick="checkSection('sec-workbook', ['w1','w2a','w2b','w2c','w3a','w3b','w3c'])">✓ تَحَقَّقْ مِنْ إِجَابَاتِي</button>
+    <div class="section-counter" id="cnt-sec-workbook">
+      <span>الْمَرْحَلَةُ: أَتَمَرَّنُ</span>
+      <span><span class="c-ok">✓ الصَّوَابُ: 0</span> | <span class="c-err">✗ الْخَطَأُ: 0</span></span>
+    </div>
+  </section>
+
+  <!-- أبحث -->
+  <section class="section-card" id="sec-search">
+    <span class="section-badge badge-search">أَبْحَثُ</span>
+    <p class="instruction">أَكْمِلْ كَمَا فِي الْمِثَالِ :</p>
+    <div class="eq-box" style="background:#fff1f2; border-color:#f43f5e; margin-bottom:14px;">
+      <div style="font-size:0.95rem; font-weight:700; color:#9f1239; margin-bottom:4px;">الْمِثَالُ :</div>
+      <span class="math-ltr">3 + 2 = 5</span>
+    </div>
+    <div class="eq-grid">
+      <div class="eq-box" id="box-b1">
+        <span class="math-ltr">4 + 3 = <input type="number" class="math-input" id="ans-b1" data-correct="7"></span>
+        <div class="feedback-msg" id="fb-b1"></div>
+      </div>
+      <div class="eq-box" id="box-b2">
+        <span class="math-ltr">5 + 4 = <input type="number" class="math-input" id="ans-b2" data-correct="9"></span>
+        <div class="feedback-msg" id="fb-b2"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-check" onclick="checkSection('sec-search', ['b1','b2'])">✓ تَحَقَّقْ مِنْ إِجَابَاتِي</button>
+    <div class="section-counter" id="cnt-sec-search">
+      <span>الْمَرْحَلَةُ: أَبْحَثُ</span>
+      <span><span class="c-ok">✓ الصَّوَابُ: 0</span> | <span class="c-err">✗ الْخَطَأُ: 0</span></span>
+    </div>
+  </section>
+
+  <!-- الحصيلة والتقييم النهائي -->
+  <section class="summary-card">
+    <h2 style="margin:0 0 8px; color:#1e3a8a;">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+    <div class="gauge-wrap">
+      <svg class="gauge-svg" viewBox="0 0 160 160">
+        <circle class="gauge-bg" cx="80" cy="80" r="65"></circle>
+        <circle class="gauge-fill" id="gauge-fill" cx="80" cy="80" r="65"></circle>
+      </svg>
+      <div class="gauge-text" id="gauge-text">0%</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-pill stat-ok">✓ الصَّحِيحَةُ: <span id="total-ok">0</span></div>
+      <div class="stat-pill stat-err">✗ الْخَاطِئَةُ: <span id="total-err">0</span></div>
+    </div>
+    <div class="final-note" id="final-note">أَجِبْ عَنِ التَّمَارِينِ ثُمَّ اضْغَطْ عَلَى «تَحَقَّقْ مِنْ إِجَابَاتِي» لِمَعْرِفَةِ نَتِيجَتِكَ!</div>
+    <button class="btn btn-reset" onclick="resetAll()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+  </section>
+
+  <!-- زر العودة إلى الفهرس -->
+  <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+</div>
+
+<!-- ========================================
+     سكريبت الحماية — قفل الاشتراك الإجباري
+     ======================================== -->
+<script>
+  const CHANNEL_ID = "-1004456852024";
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  async function verifySubscription() {
+    const statusMsg = document.getElementById('sub-status-msg');
+    statusMsg.style.color = "#0288d1";
+    statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+    let userId = null;
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      userId = tg.initDataUnsafe.user.id;
+    }
+
+    if (!userId) {
+      statusMsg.style.color = "#e65100";
+      statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+      return;
+    }
+
+    try {
+      const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.isSubscribed) {
+        statusMsg.style.color = "#2e7d32";
+        statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+        setTimeout(() => {
+          document.getElementById('sub-lock-screen').style.display = 'none';
+        }, 600);
+      } else {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+      }
+    } catch (error) {
+      statusMsg.style.color = "#c62828";
+      statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+    }
+  }
+
+  window.addEventListener('load', () => {
+    verifySubscription();
+  });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي
+     ======================================== -->
+<script>
+  const statusMap = {};
+
+  function drawNumberLine(svgId, min, max, highlightStart = null, jump = 0, color = '#2563eb') {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    const width = 560;
+    const padding = 30;
+    const count = max - min;
+    const step = (width - padding * 2) / count;
+    const yLine = 48;
+
+    let html = `<line x1="${padding - 10}" y1="${yLine}" x2="${width - padding + 10}" y2="${yLine}" stroke="#334155" stroke-width="3" stroke-linecap="round"/>`;
+
+    for (let i = 0; i <= count; i++) {
+      const val = min + i;
+      const x = padding + i * step;
+      html += `<line x1="${x}" y1="${yLine - 7}" x2="${x}" y2="${yLine + 7}" stroke="#334155" stroke-width="2.5"/>`;
+      html += `<text x="${x}" y="${yLine + 24}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${val}</text>`;
+    }
+
+    if (highlightStart !== null && jump !== 0) {
+      const startIdx = highlightStart - min;
+      const endIdx = highlightStart + jump - min;
+      const x1 = padding + startIdx * step;
+      const x2 = padding + endIdx * step;
+      const midX = (x1 + x2) / 2;
+      const arcY = 8;
+
+      html += `<path d="M ${x1} ${yLine - 10} Q ${midX} ${arcY} ${x2} ${yLine - 10}" fill="none" stroke="${color}" stroke-width="3.5" stroke-dasharray="6,3"/>`;
+      html += `<circle cx="${x1}" cy="${yLine}" r="6" fill="#0f172a"/>`;
+      html += `<circle cx="${x2}" cy="${yLine}" r="7" fill="${color}"/>`;
+      const sign = jump > 0 ? `+${jump}` : `${jump}`;
+      html += `<text x="${midX}" y="18" text-anchor="middle" font-size="15" font-weight="900" fill="${color}">${sign}</text>`;
+    }
+
+    svg.innerHTML = html;
+  }
+
+  function animateJump(svgId, min, max, start, jump, color) {
+    drawNumberLine(svgId, min, max, start, jump, color);
+  }
+
+  function buildCounters() {
+    const row = document.getElementById('counters-6');
+    row.innerHTML = '';
+    for (let i = 1; i <= 6; i++) {
+      const d = document.createElement('div');
+      d.className = 'counter-disc';
+      d.textContent = i;
+      d.onclick = () => d.classList.toggle('crossed');
+      row.appendChild(d);
+    }
+  }
+
+  function checkSection(secId, ids) {
+    let ok = 0;
+    let err = 0;
+
+    ids.forEach(id => {
+      const input = document.getElementById('ans-' + id);
+      const box = document.getElementById('box-' + id) || input.closest('.eq-box');
+      const fb = document.getElementById('fb-' + id);
+      const val = input.value.trim();
+      const correct = input.dataset.correct;
+
+      input.classList.remove('correct', 'wrong');
+      if (box) box.classList.remove('correct-box', 'wrong-box');
+
+      if (val === correct && val !== '') {
+        input.classList.add('correct');
+        if (box) box.classList.add('correct-box');
+        if (fb) { fb.textContent = 'أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ'; fb.style.color = '#15803d'; }
+        statusMap[id] = true;
+        ok++;
+      } else {
+        input.classList.add('wrong');
+        if (box) box.classList.add('wrong-box');
+        if (fb) { fb.textContent = `خَطَأٌ (الصَّوَابُ: ${correct})`; fb.style.color = '#b91c1c'; }
+        statusMap[id] = false;
+        err++;
+      }
+    });
+
+    const cntEl = document.getElementById('cnt-' + secId);
+    if (cntEl) {
+      const label = cntEl.querySelector('span').textContent;
+      cntEl.innerHTML = `<span>${label}</span><span><span class="c-ok">✓ الصَّوَابُ: ${ok}</span> | <span class="c-err">✗ الْخَطَأُ: ${err}</span></span>`;
+    }
+
+    updateTotalSummary();
+  }
+
+  function updateTotalSummary() {
+    const vals = Object.values(statusMap);
+    const totalOk = vals.filter(v => v === true).length;
+    const totalErr = vals.filter(v => v === false).length;
+    const answered = totalOk + totalErr;
+
+    const pct = answered > 0 ? Math.min(100, Math.round((totalOk / answered) * 100)) : 0;
+
+    document.getElementById('total-ok').textContent = totalOk;
+    document.getElementById('total-err').textContent = totalErr;
+    document.getElementById('gauge-text').textContent = pct + '%';
+
+    const circumference = 408;
+    const offset = circumference - (pct / 100) * circumference;
+    const fill = document.getElementById('gauge-fill');
+    fill.style.strokeDashoffset = offset;
+
+    let note = '';
+    if (pct === 100) {
+      fill.style.stroke = '#16a34a';
+      note = '🌟 مُمْتَازٌ جِدًّا! أَتْقَنْتَ جَمِيعَ التَّمَارِينِ بِنَجَاحٍ بَاهِرٍ!';
+    } else if (pct >= 75) {
+      fill.style.stroke = '#2563eb';
+      note = '👏 عَمَلٌ رَائِعٌ! أَنْتَ قَرِيبٌ مِنَ الْإِتْقَانِ الْكَامِلِ.';
+    } else if (pct >= 50) {
+      fill.style.stroke = '#d97706';
+      note = '👍 جَيِّدٌ! رَاجِعِ الْأَخْطَاءَ وَحَاوِلْ مَرَّةً أُخْرَى.';
+    } else {
+      fill.style.stroke = '#dc2626';
+      note = '💪 لَا بَأْسَ، اسْتَعِنْ بِالشَّرِيطِ الْعَدَدِيِّ وَأَعِدِ الْمُحَاوَلَةَ!';
+    }
+    document.getElementById('final-note').textContent = note;
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.math-input').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('.eq-box').forEach(b => b.classList.remove('correct-box', 'wrong-box'));
+    document.querySelectorAll('.feedback-msg').forEach(f => f.textContent = '');
+    for (const k in statusMap) delete statusMap[k];
+    updateTotalSummary();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Initialize interactive SVGs & counters
+  drawNumberLine('nl-discover-sub', 0, 10);
+  drawNumberLine('nl-discover-add', 12, 20);
+  drawNumberLine('nl-learn-sub', 21, 29, 29, -5, '#dc2626');
+  drawNumberLine('nl-learn-add', 21, 29, 22, 4, '#16a34a');
+  buildCounters();
+</script>
+
+</body>
+</html>
