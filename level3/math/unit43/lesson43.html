@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الضَّرْبُ (1) - الدَّرْسُ 42 | الرِّيَاضِيَّاتُ السَّنَةُ الثَّالِثَةُ</title>
+  <!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+    }
+
+    /* قاعدة الاتجاه المزدوج الصارمة لجميع العمليات الحسابية */
+    .math-ltr {
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      unicode-bidi: isolate;
+      font-family: 'Tajawal', system-ui, sans-serif;
+      font-weight: 700;
+    }
+
+    .math-inline {
+      direction: ltr;
+      display: inline-block;
+      unicode-bidi: isolate;
+    }
+
+    /* تنسيق حقول الإدخال الرقمية */
+    .num-input {
+      width: 3.1rem;
+      height: 2.75rem;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      border-radius: 0.75rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      transition: all 0.2s ease;
+      direction: ltr;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+
+    .num-input.correct {
+      border-color: #16a34a !important;
+      background-color: #dcfce7 !important;
+      color: #166534 !important;
+    }
+
+    .num-input.wrong {
+      border-color: #dc2626 !important;
+      background-color: #fee2e2 !important;
+      color: #991b1b !important;
+    }
+
+    /* إزالة أسهم حقل الرقم */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* بطاقات التلوين في التمرين 2 من أتمرن */
+    .color-card {
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .color-card:hover {
+      transform: translateY(-2px);
+    }
+    .color-card.selected {
+      background-color: #fef08a;
+      border-color: #eab308;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
+    }
+    .color-card.checked-correct {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #166534 !important;
+    }
+    .color-card.checked-wrong {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #991b1b !important;
+    }
+    .color-card.checked-missed {
+      background-color: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      color: #075985 !important;
+      border-style: dashed !important;
+    }
+
+    /* الدائرة النسبية */
+    .gauge-circle {
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s ease;
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري (أُضيفت)
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* زر العودة إلى الفهرس (أُضيف) */
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto 10px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- ========================================
+       نافذة قفل الاشتراك الإجباري (أُضيفت)
+       ======================================== -->
+  <div id="sub-lock-screen">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+      <div class="lock-desc">
+        لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+      </div>
+      <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+        📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+      </a>
+      <button class="btn-check-sub" onclick="verifySubscription()">
+        ✅ تَأْكِيدُ الاِشْتِرَاكِ
+      </button>
+      <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+  </div>
+
+  <!-- الرأس الرئيسي -->
+  <header class="bg-gradient-to-l from-indigo-700 via-blue-600 to-sky-500 text-white shadow-lg">
+    <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm sm:text-base font-bold mb-3">
+        <span>الرِّيَاضِيَّاتُ</span>
+        <span>•</span>
+        <span>السَّنَةُ الثَّالِثَةُ ابْتِدَائِي</span>
+        <span>•</span>
+        <span>الدَّرْسُ 42</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">الضَّرْبُ (1)</h1>
+      <p class="text-blue-100 text-sm sm:text-base font-medium">كِتَابُ التِّلْمِيذِ ص 68 — كُرَّاسُ الْأَنْشِطَةِ ص 42</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 mt-6 space-y-8">
+
+    <!-- ==================== 1. أَكْتَشِفُ ==================== -->
+    <section id="sec-discover" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-amber-500 text-white px-6 py-4 flex items-center justify-between">
+        <h2 class="text-2xl font-extrabold flex items-center gap-2">
+          <span>🔍</span> أَكْتَشِفُ
+        </h2>
+        <span class="bg-white/25 px-3 py-1 rounded-full text-sm font-bold">ص 68</span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-8">
+        <!-- المسألة الأولى: المزهريات والأزهار -->
+        <div class="space-y-4">
+          <p class="text-lg sm:text-xl leading-relaxed font-medium text-slate-800 bg-amber-50 p-4 rounded-2xl border border-amber-200">
+            قَسَمَتِ الْأُسْتَاذَةُ تَلَامِيذَ الْقِسْمِ إِلَى <span class="font-extrabold text-amber-700">4</span> أَفْوَاجٍ، وَطَلَبَتْ مِنْ كُلِّ فَوْجٍ أَنْ يَصْنَعَ مِزْهَرِيَّةً وَيَضَعَ فِيهَا <span class="font-extrabold text-amber-700">5</span> أَزْهَارٍ.
+            <br />
+            <strong class="text-slate-900">اِحْسُبْ بِكَيْفِيَّتَيْنِ عَدَدَ الْأَزْهَارِ الَّتِي اِحْتَاجَهَا تَلَامِيذُ الْقِسْمِ.</strong>
+          </p>
+
+          <!-- تمثيل بصري بـ SVG لـ 4 مزهريات في كل منها 5 أزهار -->
+          <div id="vases-visual" class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2"></div>
+
+          <div class="space-y-4 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+            <!-- الجمع المتكرر -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="font-bold text-slate-700">بِاسْتِعْمَالِ الْجَمْعِ الْمُتَكَرِّرِ:</span>
+              <div class="math-ltr text-xl">
+                <input type="number" class="num-input" data-section="discover" data-answer="5" aria-label="الحد الأول" />
+                <span>+</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="5" aria-label="الحد الثاني" />
+                <span>+</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="5" aria-label="الحد الثالث" />
+                <span>+</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="5" aria-label="الحد الرابع" />
+                <span>=</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="20" aria-label="المجموع" />
+              </div>
+            </div>
+
+            <hr class="border-slate-200" />
+
+            <!-- الضرب -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="font-bold text-slate-700">بِاسْتِعْمَالِ الضَّرْبِ:</span>
+              <div class="math-ltr text-xl">
+                <input type="number" class="num-input" data-section="discover" data-answer="4" aria-label="عدد المجموعات" />
+                <span>×</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="5" aria-label="العنصر المكرر" />
+                <span>=</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="20" aria-label="الناتج" />
+              </div>
+            </div>
+
+            <hr class="border-slate-200" />
+
+            <!-- الجملة الجوابية -->
+            <div class="flex flex-wrap items-center gap-2 text-lg font-bold text-slate-800">
+              <span>عَدَدُ الْأَزْهَارِ الَّتِي اِسْتَعْمَلَهَا تَلَامِيذُ الْقِسْمِ هُوَ</span>
+              <input type="number" class="num-input" data-section="discover" data-answer="20" aria-label="عدد الأزهار" />
+              <span>زَهْرَةً.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- التمرين الثاني: تحويل المجاميع إلى جداء -->
+        <div class="space-y-4">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 border-r-4 border-amber-500 pr-3">
+            أَكْتُبُ الْمَجَامِيعَ الْآتِيَةَ عَلَى شَكْلِ جُدَاءٍ، وَأَكْمِلُ الْحِسَابَ:
+          </h3>
+
+          <div class="grid grid-cols-1 gap-3">
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <span>2 + 2 + 2 + 2 + 2 =</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="5" />
+                <span>×</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="2" />
+                <span>=</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="10" />
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <span>6 + 6 + 6 + 6 =</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="4" />
+                <span>×</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="6" />
+                <span>=</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="24" />
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <span>4 + 4 + 4 =</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="3" />
+                <span>×</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="4" />
+                <span>=</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="12" />
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <span>3 + 3 + 3 + 3 + 3 =</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="5" />
+                <span>×</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="3" />
+                <span>=</span>
+                <input type="number" class="num-input" data-section="discover" data-answer="15" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- زر التحقق والعداد -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
+          <button onclick="checkSection('discover')" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-extrabold px-7 py-3 rounded-2xl shadow-md transition">
+            تَحَقَّقْ مِنَ الْإِجَابَةِ
+          </button>
+          <div id="counter-discover" class="bg-slate-100 px-5 py-2.5 rounded-2xl font-bold text-slate-700 border border-slate-200">
+            <span class="text-green-600">✓ الصَّوَابُ: 0</span>
+            <span class="mx-2 text-slate-300">|</span>
+            <span class="text-red-600">✗ الْخَطَأُ: 0</span>
+          </div>
+        </div>
+        <div id="feedback-discover" class="hidden text-sm sm:text-base font-bold p-3 rounded-xl"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. أُنْجِزُ ==================== -->
+    <section id="sec-practice1" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-600 text-white px-6 py-4 flex items-center justify-between">
+        <h2 class="text-2xl font-extrabold flex items-center gap-2">
+          <span>✏️</span> أُنْجِزُ
+        </h2>
+        <span class="bg-white/25 px-3 py-1 rounded-full text-sm font-bold">ص 68</span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-8">
+        <!-- التمرين 1: الشبكات الملونة -->
+        <div class="space-y-4">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 border-r-4 border-emerald-500 pr-3">
+            1. اكْتُبْ عَدَدَ الْمُرَبَّعَاتِ الْمُلَوَّنَةِ فِي كُلِّ شَبَكَةٍ عَلَى شَكْلِ مَجْمُوعٍ ثُمَّ عَلَى شَكْلِ جُدَاءٍ:
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- الشبكة أ -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col items-center gap-3">
+              <span class="font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full text-sm">الشَّبَكَةُ (أ)</span>
+              <div id="grid-a"></div>
+              <div class="w-full space-y-2 pt-2">
+                <div class="text-xs font-bold text-slate-500 text-center">عَلَى شَكْلِ مَجْمُوعٍ:</div>
+                <div class="math-ltr w-full text-base">
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="4" />
+                  <span>+</span>
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="4" />
+                  <span>+</span>
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="4" />
+                  <span>=</span>
+                  <input type="number" class="num-input !w-11 !h-10 !text-base" data-section="practice1" data-answer="12" />
+                </div>
+                <div class="text-xs font-bold text-slate-500 text-center pt-1">عَلَى شَكْلِ جُدَاءٍ:</div>
+                <div class="math-ltr w-full text-base">
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="3" />
+                  <span>×</span>
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="4" />
+                  <span>=</span>
+                  <input type="number" class="num-input !w-11 !h-10 !text-base" data-section="practice1" data-answer="12" />
+                </div>
+              </div>
+            </div>
+
+            <!-- الشبكة ب -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col items-center gap-3">
+              <span class="font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full text-sm">الشَّبَكَةُ (ب)</span>
+              <div id="grid-b"></div>
+              <div class="w-full space-y-2 pt-2">
+                <div class="text-xs font-bold text-slate-500 text-center">عَلَى شَكْلِ مَجْمُوعٍ:</div>
+                <div class="math-ltr w-full text-base">
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="5" />
+                  <span>+</span>
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="5" />
+                  <span>=</span>
+                  <input type="number" class="num-input !w-11 !h-10 !text-base" data-section="practice1" data-answer="10" />
+                </div>
+                <div class="text-xs font-bold text-slate-500 text-center pt-1">عَلَى شَكْلِ جُدَاءٍ:</div>
+                <div class="math-ltr w-full text-base">
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="2" />
+                  <span>×</span>
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="5" />
+                  <span>=</span>
+                  <input type="number" class="num-input !w-11 !h-10 !text-base" data-section="practice1" data-answer="10" />
+                </div>
+              </div>
+            </div>
+
+            <!-- الشبكة ج -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col items-center gap-3">
+              <span class="font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full text-sm">الشَّبَكَةُ (ج)</span>
+              <div id="grid-c"></div>
+              <div class="w-full space-y-2 pt-2">
+                <div class="text-xs font-bold text-slate-500 text-center">عَلَى شَكْلِ مَجْمُوعٍ:</div>
+                <div class="math-ltr w-full text-base">
+                  <input type="number" class="num-input !w-9 !h-10 !text-base" data-section="practice1" data-answer="3" />
+                  <span>+</span>
+                  <input type="number" class="num-input !w-9 !h-10 !text-base" data-section="practice1" data-answer="3" />
+                  <span>+</span>
+                  <input type="number" class="num-input !w-9 !h-10 !text-base" data-section="practice1" data-answer="3" />
+                  <span>+</span>
+                  <input type="number" class="num-input !w-9 !h-10 !text-base" data-section="practice1" data-answer="3" />
+                  <span>=</span>
+                  <input type="number" class="num-input !w-11 !h-10 !text-base" data-section="practice1" data-answer="12" />
+                </div>
+                <div class="text-xs font-bold text-slate-500 text-center pt-1">عَلَى شَكْلِ جُدَاءٍ:</div>
+                <div class="math-ltr w-full text-base">
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="4" />
+                  <span>×</span>
+                  <input type="number" class="num-input !w-10 !h-10 !text-base" data-section="practice1" data-answer="3" />
+                  <span>=</span>
+                  <input type="number" class="num-input !w-11 !h-10 !text-base" data-section="practice1" data-answer="12" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- التمرين 2: مسألة أحمد -->
+        <div class="space-y-4">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 border-r-4 border-emerald-500 pr-3">
+            2. مَسْأَلَةٌ:
+          </h3>
+          <p class="text-lg leading-relaxed font-medium text-slate-800 bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            تَحَصَّلَ أَحْمَدُ عَلَى <span class="font-extrabold text-emerald-700">8</span> نِقَاطٍ فِي الرِّيَاضِيَّاتِ، وَهِيَ النُّقْطَةُ نَفْسُهَا الَّتِي تَحَصَّلَ عَلَيْهَا فِي اللَّغَةِ الْعَرَبِيَّةِ وَالتَّرْبِيَةِ الْمَدَنِيَّةِ وَالتَّرْبِيَةِ الْإِسْلَامِيَّةِ.
+          </p>
+
+          <div class="space-y-4 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="font-bold text-slate-700">مَجْمُوعُ النَّقَاطِ فِي الْمَوَادِّ الْأَرْبَعِ:</span>
+              <div class="math-ltr text-xl">
+                <input type="number" class="num-input" data-section="practice1" data-answer="8" />
+                <span>+</span>
+                <input type="number" class="num-input" data-section="practice1" data-answer="8" />
+                <span>+</span>
+                <input type="number" class="num-input" data-section="practice1" data-answer="8" />
+                <span>+</span>
+                <input type="number" class="num-input" data-section="practice1" data-answer="8" />
+                <span>=</span>
+                <input type="number" class="num-input" data-section="practice1" data-answer="32" />
+              </div>
+            </div>
+
+            <hr class="border-slate-200" />
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="font-bold text-slate-700">الْعَمَلِيَّةُ عَلَى شَكْلِ جُدَاءٍ:</span>
+              <div class="math-ltr text-xl">
+                <input type="number" class="num-input" data-section="practice1" data-answer="4" />
+                <span>×</span>
+                <input type="number" class="num-input" data-section="practice1" data-answer="8" />
+                <span>=</span>
+                <input type="number" class="num-input" data-section="practice1" data-answer="32" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- زر التحقق والعداد -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
+          <button onclick="checkSection('practice1')" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold px-7 py-3 rounded-2xl shadow-md transition">
+            تَحَقَّقْ مِنَ الْإِجَابَةِ
+          </button>
+          <div id="counter-practice1" class="bg-slate-100 px-5 py-2.5 rounded-2xl font-bold text-slate-700 border border-slate-200">
+            <span class="text-green-600">✓ الصَّوَابُ: 0</span>
+            <span class="mx-2 text-slate-300">|</span>
+            <span class="text-red-600">✗ الْخَطَأُ: 0</span>
+          </div>
+        </div>
+        <div id="feedback-practice1" class="hidden text-sm sm:text-base font-bold p-3 rounded-xl"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. تَعَلَّمْتُ ==================== -->
+    <section class="bg-gradient-to-l from-blue-600 to-indigo-600 text-white rounded-3xl shadow-lg p-6 sm:p-8 text-center">
+      <div class="inline-block bg-white/20 px-4 py-1 rounded-full text-sm font-bold mb-3">
+        💡 تَعَلَّمْتُ
+      </div>
+      <p class="text-xl sm:text-2xl font-extrabold leading-relaxed mb-4">
+        الضَّرْبُ هُوَ عَمَلِيَّةٌ مُخْتَصَرَةٌ لِحِسَابِ نَتِيجَةِ الْجَمْعِ الْمُتَكَرِّرِ.
+      </p>
+      <div class="bg-white text-indigo-900 rounded-2xl px-6 py-4 inline-block shadow-inner">
+        <div class="text-sm font-bold text-indigo-600 mb-1">مِثَالٌ:</div>
+        <div class="math-ltr text-2xl sm:text-3xl font-extrabold">
+          7 + 7 + 7 + 7 + 7 = 5 × 7 = 35
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. أَتَمَرَّنُ ==================== -->
+    <section id="sec-exercise" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-purple-600 text-white px-6 py-4 flex items-center justify-between">
+        <h2 class="text-2xl font-extrabold flex items-center gap-2">
+          <span>📝</span> أَتَمَرَّنُ
+        </h2>
+        <span class="bg-white/25 px-3 py-1 rounded-full text-sm font-bold">كُرَّاسُ الْأَنْشِطَةِ ص 42</span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-8">
+        <!-- التمرين 1 -->
+        <div class="space-y-4">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 border-r-4 border-purple-500 pr-3">
+            1. اكْتُبْ مَا يُنَاسِبُ مَكَانَ النُّقَطِ:
+          </h3>
+
+          <div class="grid grid-cols-1 gap-3">
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <span>3 + 3 + 3 + 3 + 3 =</span>
+                <input type="number" class="num-input" data-section="exercise" data-answer="5" />
+                <span>×</span>
+                <input type="number" class="num-input" data-section="exercise" data-answer="3" />
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <span>6 + 6 + 6 + 6 =</span>
+                <input type="number" class="num-input" data-section="exercise" data-answer="4" />
+                <span>×</span>
+                <input type="number" class="num-input" data-section="exercise" data-answer="6" />
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <span>7 + 7 + 7 + 7 =</span>
+                <input type="number" class="num-input" data-section="exercise" data-answer="4" />
+                <span>×</span>
+                <input type="number" class="num-input" data-section="exercise" data-answer="7" />
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <input type="number" class="num-input" data-section="exercise" data-answer="3" />
+                <span>+</span>
+                <input type="number" class="num-input" data-section="exercise" data-answer="3" />
+                <span>+</span>
+                <input type="number" class="num-input" data-section="exercise" data-answer="3" />
+                <span>+</span>
+                <input type="number" class="num-input" data-section="exercise" data-answer="3" />
+                <span>= 4 × 3</span>
+              </div>
+            </div>
+
+            <!-- معادلة مفتوحة: x + x = 2 * x -->
+            <div class="bg-purple-50 p-4 rounded-2xl border border-purple-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <input type="number" class="num-input open-group" data-group="open2" data-section="exercise" />
+                <span>+</span>
+                <input type="number" class="num-input open-group" data-group="open2" data-section="exercise" />
+                <span>= 2 ×</span>
+                <input type="number" class="num-input open-group" data-group="open2" data-section="exercise" />
+              </div>
+            </div>
+
+            <!-- معادلة مفتوحة: y + y + y + y + y = 5 * y -->
+            <div class="bg-purple-50 p-4 rounded-2xl border border-purple-200 flex items-center justify-center sm:justify-start">
+              <div class="math-ltr text-xl">
+                <input type="number" class="num-input open-group !w-11" data-group="open5" data-section="exercise" />
+                <span>+</span>
+                <input type="number" class="num-input open-group !w-11" data-group="open5" data-section="exercise" />
+                <span>+</span>
+                <input type="number" class="num-input open-group !w-11" data-group="open5" data-section="exercise" />
+                <span>+</span>
+                <input type="number" class="num-input open-group !w-11" data-group="open5" data-section="exercise" />
+                <span>+</span>
+                <input type="number" class="num-input open-group !w-11" data-group="open5" data-section="exercise" />
+                <span>= 5 ×</span>
+                <input type="number" class="num-input open-group !w-11" data-group="open5" data-section="exercise" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- التمرين 2: لوّن العمليات الصحيحة -->
+        <div class="space-y-4">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 border-r-4 border-purple-500 pr-3">
+            2. لَوِّنِ الْعَمَلِيَّاتِ الصَّحِيحَةَ (اُنْقُرْ عَلَى الْبِطَاقَةِ لِتَلْوِينِهَا):
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="color-cards-container">
+            <div class="color-card bg-white border-2 border-slate-300 rounded-2xl p-4 text-center" data-correct="false" onclick="toggleCard(this)">
+              <span class="math-ltr text-lg sm:text-xl">3 + 3 + 3 + 3 = 3 × 3</span>
+            </div>
+            <div class="color-card bg-white border-2 border-slate-300 rounded-2xl p-4 text-center" data-correct="true" onclick="toggleCard(this)">
+              <span class="math-ltr text-lg sm:text-xl">2 + 2 + 2 + 2 + 2 = 5 × 2</span>
+            </div>
+            <div class="color-card bg-white border-2 border-slate-300 rounded-2xl p-4 text-center" data-correct="true" onclick="toggleCard(this)">
+              <span class="math-ltr text-lg sm:text-xl">4 + 4 + 4 + 4 + 4 + 4 = 6 × 4</span>
+            </div>
+            <div class="color-card bg-white border-2 border-slate-300 rounded-2xl p-4 text-center" data-correct="false" onclick="toggleCard(this)">
+              <span class="math-ltr text-lg sm:text-xl">7 + 7 + 7 + 7 + 7 + 7 = 5 × 7</span>
+            </div>
+            <div class="color-card bg-white border-2 border-slate-300 rounded-2xl p-4 text-center" data-correct="true" onclick="toggleCard(this)">
+              <span class="math-ltr text-lg sm:text-xl">9 + 9 + 9 = 3 × 9</span>
+            </div>
+            <div class="color-card bg-white border-2 border-slate-300 rounded-2xl p-4 text-center" data-correct="false" onclick="toggleCard(this)">
+              <span class="math-ltr text-lg sm:text-xl">5 + 5 + 5 + 4 = 5 × 4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- زر التحقق والعداد -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
+          <button onclick="checkSection('exercise')" class="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-extrabold px-7 py-3 rounded-2xl shadow-md transition">
+            تَحَقَّقْ مِنَ الْإِجَابَةِ
+          </button>
+          <div id="counter-exercise" class="bg-slate-100 px-5 py-2.5 rounded-2xl font-bold text-slate-700 border border-slate-200">
+            <span class="text-green-600">✓ الصَّوَابُ: 0</span>
+            <span class="mx-2 text-slate-300">|</span>
+            <span class="text-red-600">✗ الْخَطَأُ: 0</span>
+          </div>
+        </div>
+        <div id="feedback-exercise" class="hidden text-sm sm:text-base font-bold p-3 rounded-xl"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. أَبْحَثُ ==================== -->
+    <section id="sec-research" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-rose-600 text-white px-6 py-4 flex items-center justify-between">
+        <h2 class="text-2xl font-extrabold flex items-center gap-2">
+          <span>🧩</span> أَبْحَثُ
+        </h2>
+        <span class="bg-white/25 px-3 py-1 rounded-full text-sm font-bold">كُرَّاسُ الْأَنْشِطَةِ ص 42</span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 border-r-4 border-rose-500 pr-3">
+          أَحْسُبُ عَدَدَ الْمُرَبَّعَاتِ مِنْ كُلِّ لَوْنٍ:
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <!-- شبكة أبحث بـ SVG (6×7) -->
+          <div class="flex justify-center">
+            <div id="research-grid-svg" class="p-2 bg-slate-100 rounded-2xl border-2 border-slate-300 shadow-inner max-w-full overflow-x-auto"></div>
+          </div>
+
+          <!-- حقول الإدخال لكل لون -->
+          <div class="space-y-3">
+            <!-- البرتقالية -->
+            <div class="bg-orange-50 border border-orange-200 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-extrabold text-orange-800">
+                <span class="w-5 h-5 rounded-md bg-orange-500 inline-block border border-orange-700"></span>
+                الْمُرَبَّعَاتُ الْبُرْتُقَالِيَّةُ:
+              </div>
+              <div class="math-ltr text-lg">
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="orange" data-product="10" data-section="research" />
+                <span>×</span>
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="orange" data-product="10" data-section="research" />
+                <span>=</span>
+                <input type="number" class="num-input !w-12 !h-10" data-section="research" data-answer="10" />
+              </div>
+            </div>
+
+            <!-- الخضراء -->
+            <div class="bg-green-50 border border-green-200 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-extrabold text-green-800">
+                <span class="w-5 h-5 rounded-md bg-green-600 inline-block border border-green-800"></span>
+                الْمُرَبَّعَاتُ الْخَضْرَاءُ:
+              </div>
+              <div class="math-ltr text-lg">
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="green" data-product="12" data-section="research" />
+                <span>×</span>
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="green" data-product="12" data-section="research" />
+                <span>=</span>
+                <input type="number" class="num-input !w-12 !h-10" data-section="research" data-answer="12" />
+              </div>
+            </div>
+
+            <!-- الزرقاء -->
+            <div class="bg-sky-50 border border-sky-200 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-extrabold text-sky-800">
+                <span class="w-5 h-5 rounded-md bg-sky-500 inline-block border border-sky-700"></span>
+                الْمُرَبَّعَاتُ الزَّرْقَاءُ:
+              </div>
+              <div class="math-ltr text-lg">
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="blue" data-product="12" data-section="research" />
+                <span>×</span>
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="blue" data-product="12" data-section="research" />
+                <span>=</span>
+                <input type="number" class="num-input !w-12 !h-10" data-section="research" data-answer="12" />
+              </div>
+            </div>
+
+            <!-- الحمراء -->
+            <div class="bg-red-50 border border-red-200 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-extrabold text-red-800">
+                <span class="w-5 h-5 rounded-md bg-red-600 inline-block border border-red-800"></span>
+                الْمُرَبَّعَاتُ الْحَمْرَاءُ:
+              </div>
+              <div class="math-ltr text-lg">
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="red" data-product="2" data-section="research" />
+                <span>×</span>
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="red" data-product="2" data-section="research" />
+                <span>=</span>
+                <input type="number" class="num-input !w-12 !h-10" data-section="research" data-answer="2" />
+              </div>
+            </div>
+
+            <!-- البنية -->
+            <div class="bg-amber-50 border border-amber-300 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-extrabold text-amber-900">
+                <span class="w-5 h-5 rounded-md bg-amber-900 inline-block border border-amber-950"></span>
+                الْمُرَبَّعَاتُ الْبُنِّيَّةُ:
+              </div>
+              <div class="math-ltr text-lg">
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="brown" data-product="6" data-section="research" />
+                <span>×</span>
+                <input type="number" class="num-input !w-11 !h-10 research-pair" data-color="brown" data-product="6" data-section="research" />
+                <span>=</span>
+                <input type="number" class="num-input !w-12 !h-10" data-section="research" data-answer="6" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- زر التحقق والعداد -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
+          <button onclick="checkSection('research')" class="w-full sm:w-auto bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-extrabold px-7 py-3 rounded-2xl shadow-md transition">
+            تَحَقَّقْ مِنَ الْإِجَابَةِ
+          </button>
+          <div id="counter-research" class="bg-slate-100 px-5 py-2.5 rounded-2xl font-bold text-slate-700 border border-slate-200">
+            <span class="text-green-600">✓ الصَّوَابُ: 0</span>
+            <span class="mx-2 text-slate-300">|</span>
+            <span class="text-red-600">✗ الْخَطَأُ: 0</span>
+          </div>
+        </div>
+        <div id="feedback-research" class="hidden text-sm sm:text-base font-bold p-3 rounded-xl"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. التقرير النهائي الشامل ==================== -->
+    <section class="bg-white rounded-3xl shadow-xl border-2 border-indigo-200 overflow-hidden">
+      <div class="bg-gradient-to-l from-slate-800 to-indigo-900 text-white px-6 py-4 text-center">
+        <h2 class="text-2xl font-extrabold">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col md:flex-row items-center justify-around gap-8">
+        <!-- الدائرة النسبية (SVG Circle Gauge) -->
+        <div class="relative w-44 h-44 flex items-center justify-center shrink-0">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="12" />
+            <circle id="gauge-arc" class="gauge-circle" cx="60" cy="60" r="52" fill="none" stroke="#22c55e" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="326.72" stroke-dashoffset="326.72" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="final-percent" class="text-3xl font-extrabold text-slate-800 math-inline">0%</span>
+            <span class="text-xs font-bold text-slate-500 mt-1">نِسْبَةُ النَّجَاحِ</span>
+          </div>
+        </div>
+
+        <!-- الإحصائيات وشريط التقدم -->
+        <div class="flex-1 w-full space-y-5 text-center md:text-right">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-green-50 border border-green-200 rounded-2xl p-4">
+              <div class="text-sm font-bold text-green-700 mb-1">✓ الْإِجَابَاتُ الصَّحِيحَةُ</div>
+              <div id="final-correct" class="text-3xl font-extrabold text-green-600">0</div>
+            </div>
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
+              <div class="text-sm font-bold text-red-700 mb-1">✗ الْأَخْطَاءُ</div>
+              <div id="final-wrong" class="text-3xl font-extrabold text-red-600">0</div>
+            </div>
+          </div>
+
+          <!-- شريط التقدم المرئي -->
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+              <span>شَرِيطُ التَّقَدُّمِ</span>
+              <span id="progress-label" class="math-inline">0%</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-500 to-green-400 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <button onclick="resetAll()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold px-8 py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2 mx-auto md:mx-0">
+            <span>🔄</span> إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         زر العودة إلى الفهرس (أُضيف)
+         ======================================== -->
+    <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+
+  </main>
+
+  <!-- ========================================
+       سكريبت الحماية (أُضيف)
+       ======================================== -->
+  <script>
+    // إعدادات القناة - السنة الثالثة
+    const CHANNEL_ID = "-1003910412986";
+
+    // تهيئة Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    async function verifySubscription() {
+      const statusMsg = document.getElementById('sub-status-msg');
+      statusMsg.style.color = "#0288d1";
+      statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+      let userId = null;
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        userId = tg.initDataUnsafe.user.id;
+      }
+
+      if (!userId) {
+        statusMsg.style.color = "#e65100";
+        statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+        return;
+      }
+
+      try {
+        const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.isSubscribed) {
+          statusMsg.style.color = "#2e7d32";
+          statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+          setTimeout(() => {
+            document.getElementById('sub-lock-screen').style.display = 'none';
+          }, 600);
+        } else {
+          statusMsg.style.color = "#c62828";
+          statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+        }
+      } catch (error) {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+      }
+    }
+
+    window.addEventListener('load', () => {
+      verifySubscription();
+    });
+  </script>
+
+  <!-- ========================================
+       سكريبت الدرس الأصلي (كما هو دون تغيير)
+       ======================================== -->
+  <script>
+    // حالة الإحصائيات لكل قسم
+    const stats = {
+      discover: { correct: 0, wrong: 0 },
+      practice1: { correct: 0, wrong: 0 },
+      exercise: { correct: 0, wrong: 0 },
+      research: { correct: 0, wrong: 0 }
+    };
+
+    // رسم 4 مزهريات في كل منها 5 أزهار (أكتشف)
+    function renderVases() {
+      const container = document.getElementById('vases-visual');
+      let html = '';
+      for (let i = 1; i <= 4; i++) {
+        html += `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2 flex flex-col items-center">
+            <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28">
+              <!-- سيقان الأزهار -->
+              <line x1="60" y1="68" x2="28" y2="38" stroke="#16a34a" stroke-width="3" />
+              <line x1="60" y1="68" x2="44" y2="26" stroke="#16a34a" stroke-width="3" />
+              <line x1="60" y1="68" x2="60" y2="20" stroke="#16a34a" stroke-width="3" />
+              <line x1="60" y1="68" x2="76" y2="26" stroke="#16a34a" stroke-width="3" />
+              <line x1="60" y1="68" x2="92" y2="38" stroke="#16a34a" stroke-width="3" />
+              <!-- 5 أزهار -->
+              ${drawFlower(28, 36, '#f43f5e')}
+              ${drawFlower(44, 24, '#eab308')}
+              ${drawFlower(60, 18, '#a855f7')}
+              ${drawFlower(76, 24, '#f97316')}
+              ${drawFlower(92, 36, '#ec4899')}
+              <!-- المزهرية -->
+              <path d="M40 68 L80 68 L88 106 Q60 116 32 106 Z" fill="#0284c7" stroke="#0369a1" stroke-width="2" />
+              <rect x="36" y="62" width="48" height="10" rx="5" fill="#0ea5e9" stroke="#0369a1" stroke-width="2" />
+              <text x="60" y="95" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">5</text>
+            </svg>
+            <span class="text-xs font-extrabold text-amber-800 mt-1">الْفَوْجُ ${i}</span>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function drawFlower(cx, cy, color) {
+      return `
+        <g transform="translate(${cx}, ${cy})">
+          <circle cx="0" cy="-6" r="4.5" fill="${color}" />
+          <circle cx="5.5" cy="-2" r="4.5" fill="${color}" />
+          <circle cx="3.5" cy="5" r="4.5" fill="${color}" />
+          <circle cx="-3.5" cy="5" r="4.5" fill="${color}" />
+          <circle cx="-5.5" cy="-2" r="4.5" fill="${color}" />
+          <circle cx="0" cy="0" r="3.5" fill="#fde047" />
+        </g>
+      `;
+    }
+
+    // رسم الشبكات الملونة في أُنجز
+    function renderPracticeGrid(containerId, rows, cols, fillColor, strokeColor) {
+      const cell = 28;
+      const w = cols * cell;
+      const h = rows * cell;
+      let rects = '';
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="2" />`;
+        }
+      }
+      document.getElementById(containerId).innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="rounded-lg overflow-hidden shadow-sm">${rects}</svg>`;
+    }
+
+    // رسم شبكة أَبْحَثُ (6 صفوف × 7 أعمدة = 42 مربعاً) مطابقة تماماً للوصف
+    function renderResearchGrid() {
+      const colorMap = {
+        orange: '#f97316',
+        brown: '#78350f',
+        green: '#16a34a',
+        blue: '#0ea5e9',
+        red: '#ef4444'
+      };
+      const layout = [
+        ['orange', 'orange', 'orange', 'orange', 'brown', 'brown', 'orange'],
+        ['green', 'blue', 'green', 'blue', 'green', 'blue', 'green'],
+        ['blue', 'brown', 'red', 'blue', 'red', 'blue', 'brown'],
+        ['blue', 'green', 'green', 'blue', 'green', 'blue', 'green'],
+        ['green', 'blue', 'green', 'blue', 'green', 'blue', 'green'],
+        ['orange', 'orange', 'brown', 'orange', 'brown', 'orange', 'orange']
+      ];
+      const cell = 42;
+      const rows = layout.length;
+      const cols = layout[0].length;
+      let rects = '';
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const colHex = colorMap[layout[r][c]];
+          rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="${colHex}" stroke="#1e293b" stroke-width="2" />`;
+        }
+      }
+      document.getElementById('research-grid-svg').innerHTML = `
+        <svg width="${cols * cell}" height="${rows * cell}" viewBox="0 0 ${cols * cell} ${rows * cell}" class="rounded-lg overflow-hidden block">
+          ${rects}
+        </svg>
+      `;
+    }
+
+    // تبديل تحديد بطاقات التمرين 2 (أتمرن)
+    function toggleCard(el) {
+      el.classList.toggle('selected');
+      // إزالة حالات التصحيح السابقة إن وجدت عند تعديل الاختيار
+      el.classList.remove('checked-correct', 'checked-wrong', 'checked-missed');
+    }
+
+    // دالة التحقق الشاملة لكل قسم
+    function checkSection(section) {
+      let correct = 0;
+      let wrong = 0;
+
+      // 1. الحقول ذات الإجابة الثابتة (data-answer)
+      const fixedInputs = document.querySelectorAll(`input[data-section="${section}"][data-answer]`);
+      fixedInputs.forEach(input => {
+        input.classList.remove('correct', 'wrong');
+        const userVal = input.value.trim();
+        const expected = input.getAttribute('data-answer');
+        if (userVal !== '' && Number(userVal) === Number(expected)) {
+          input.classList.add('correct');
+          correct++;
+        } else {
+          input.classList.add('wrong');
+          wrong++;
+        }
+      });
+
+      // 2. الحقول المفتوحة في قسم أَتَمَرَّنُ (open2, open5)
+      if (section === 'exercise') {
+        ['open2', 'open5'].forEach(groupName => {
+          const groupInputs = Array.from(document.querySelectorAll(`.open-group[data-group="${groupName}"]`));
+          const vals = groupInputs.map(i => i.value.trim());
+          const allFilled = vals.every(v => v !== '' && Number.isInteger(Number(v)) && Number(v) > 0);
+          const allEqual = allFilled && vals.every(v => Number(v) === Number(vals[0]));
+          groupInputs.forEach(input => {
+            input.classList.remove('correct', 'wrong');
+            if (allEqual) {
+              input.classList.add('correct');
+              correct++;
+            } else {
+              input.classList.add('wrong');
+              wrong++;
+            }
+          });
+        });
+
+        // بطاقات التلوين في أَتَمَرَّنُ
+        const cards = document.querySelectorAll('#color-cards-container .color-card');
+        cards.forEach(card => {
+          card.classList.remove('checked-correct', 'checked-wrong', 'checked-missed');
+          const isTrue = card.getAttribute('data-correct') === 'true';
+          const isSelected = card.classList.contains('selected');
+          if (isTrue && isSelected) {
+            card.classList.add('checked-correct');
+            correct++;
+          } else if (!isTrue && isSelected) {
+            card.classList.add('checked-wrong');
+            wrong++;
+          } else if (isTrue && !isSelected) {
+            card.classList.add('checked-missed');
+            wrong++;
+          }
+        });
+      }
+
+      // 3. أزواج الضرب في أَبْحَثُ (تقبل التبديل مثل 2×5 أو 5×2)
+      if (section === 'research') {
+        const colors = ['orange', 'green', 'blue', 'red', 'brown'];
+        colors.forEach(color => {
+          const pair = Array.from(document.querySelectorAll(`.research-pair[data-color="${color}"]`));
+          const targetProduct = Number(pair[0].getAttribute('data-product'));
+          const v1 = pair[0].value.trim();
+          const v2 = pair[1].value.trim();
+          const isValid = v1 !== '' && v2 !== '' && Number(v1) > 0 && Number(v2) > 0 && (Number(v1) * Number(v2) === targetProduct);
+          pair.forEach(input => {
+            input.classList.remove('correct', 'wrong');
+            if (isValid) {
+              input.classList.add('correct');
+              correct++;
+            } else {
+              input.classList.add('wrong');
+              wrong++;
+            }
+          });
+        });
+      }
+
+      // تحديث عدّاد القسم
+      stats[section] = { correct, wrong };
+      document.getElementById(`counter-${section}`).innerHTML = `
+        <span class="text-green-600">✓ الصَّوَابُ: ${correct}</span>
+        <span class="mx-2 text-slate-300">|</span>
+        <span class="text-red-600">✗ الْخَطَأُ: ${wrong}</span>
+      `;
+
+      // رسالة التغذية الراجعة
+      const fb = document.getElementById(`feedback-${section}`);
+      fb.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800', 'bg-amber-100', 'text-amber-800');
+      if (wrong === 0 && correct > 0) {
+        fb.classList.add('bg-green-100', 'text-green-800');
+        fb.textContent = 'أَحْسَنْتَ! جَمِيعُ إِجَابَاتِكَ صَحِيحَةٌ فِي هَذِهِ الْمَحَطَّةِ. 🎉';
+      } else {
+        fb.classList.add('bg-amber-100', 'text-amber-800');
+        fb.textContent = 'لَدَيْكَ بَعْضُ الْأَخْطَاءِ (الْمُلَوَّنَةِ بِالْأَحْمَرِ)، حَاوِلْ تَصْحِيحَهَا ثُمَّ اضْغَطْ عَلَى «تَحَقَّقْ مِنَ الْإِجَابَةِ» مَرَّةً أُخْرَى.';
+      }
+
+      updateFinalReport();
+    }
+
+    // تحديث التقرير النهائي والدائرة النسبية
+    function updateFinalReport() {
+      let totalCorrect = 0;
+      let totalWrong = 0;
+      Object.values(stats).forEach(s => {
+        totalCorrect += s.correct;
+        totalWrong += s.wrong;
+      });
+
+      const totalAnswered = totalCorrect + totalWrong;
+      const percent = totalAnswered === 0 ? 0 : Math.min(100, Math.round((totalCorrect / totalAnswered) * 100));
+
+      document.getElementById('final-correct').textContent = totalCorrect;
+      document.getElementById('final-wrong').textContent = totalWrong;
+      document.getElementById('final-percent').textContent = percent + '%';
+      document.getElementById('progress-label').textContent = percent + '%';
+      document.getElementById('progress-bar').style.width = percent + '%';
+
+      // تحريك الدائرة النسبية (المحيط ≈ 326.72)
+      const circumference = 326.72;
+      const offset = circumference - (percent / 100) * circumference;
+      const arc = document.getElementById('gauge-arc');
+      arc.style.strokeDashoffset = offset;
+
+      if (percent >= 80) {
+        arc.setAttribute('stroke', '#16a34a');
+      } else if (percent >= 50) {
+        arc.setAttribute('stroke', '#eab308');
+      } else {
+        arc.setAttribute('stroke', '#ef4444');
+      }
+    }
+
+    // إعادة تعيين كل التمارين والعدّادات
+    function resetAll() {
+      document.querySelectorAll('.num-input').forEach(input => {
+        input.value = '';
+        input.classList.remove('correct', 'wrong');
+      });
+
+      document.querySelectorAll('.color-card').forEach(card => {
+        card.classList.remove('selected', 'checked-correct', 'checked-wrong', 'checked-missed');
+      });
+
+      ['discover', 'practice1', 'exercise', 'research'].forEach(sec => {
+        stats[sec] = { correct: 0, wrong: 0 };
+        document.getElementById(`counter-${sec}`).innerHTML = `
+          <span class="text-green-600">✓ الصَّوَابُ: 0</span>
+          <span class="mx-2 text-slate-300">|</span>
+          <span class="text-red-600">✗ الْخَطَأُ: 0</span>
+        `;
+        const fb = document.getElementById(`feedback-${sec}`);
+        fb.classList.add('hidden');
+        fb.textContent = '';
+      });
+
+      updateFinalReport();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // تهيئة الرسومات عند تحميل الصفحة
+    window.onload = function () {
+      renderVases();
+      renderPracticeGrid('grid-a', 3, 4, '#38bdf8', '#0284c7');
+      renderPracticeGrid('grid-b', 2, 5, '#4ade80', '#16a34a');
+      renderPracticeGrid('grid-c', 4, 3, '#fb923c', '#ea580c');
+      renderResearchGrid();
+    };
+  </script>
+</body>
+</html>
+```[cite: 4, 5]
