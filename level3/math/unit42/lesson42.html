@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدرس 41: منهجية حل مشكلات (الجزء 2) - أنظم المعلومات</title>
+    <!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --secondary: #0d9488;
+            --secondary-light: #f0fdfa;
+            --accent: #f59e0b;
+            --accent-light: #fffbeb;
+            --danger: #ef4444;
+            --danger-light: #fef2f2;
+            --success: #10b981;
+            --success-light: #ecfdf5;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.7;
+            padding: 15px;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .lesson-header {
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.3);
+        }
+
+        .lesson-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .lesson-header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .lesson-header h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        /* Sections */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: white;
+        }
+
+        .title-discover { background: #e11d48; }
+        .title-learn { background: #7c3aed; }
+        .title-apply { background: #0284c7; }
+        .title-practice { background: #0d9488; }
+        .title-summary { background: #1e293b; }
+
+        .problem-box {
+            background: #f1f5f9;
+            border-right: 5px solid var(--primary);
+            padding: 15px 18px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .instruction {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        /* LTR Isolation for Math */
+        .math-ltr {
+            direction: ltr;
+            display: inline-block;
+            unicode-bidi: isolate;
+            font-weight: 700;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            margin: 0 4px;
+        }
+
+        /* Discover Classification Table */
+        .classify-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .chip-btn {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .chip-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .chip-btn.selected-useful {
+            background: var(--success-light);
+            border-color: var(--success);
+            color: #065f46;
+        }
+
+        .chip-btn.selected-useless {
+            background: var(--accent-light);
+            border-color: var(--accent);
+            color: #92400e;
+        }
+
+        .classify-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .classify-table th {
+            padding: 12px;
+            font-size: 1.05rem;
+            color: white;
+        }
+
+        .classify-table th.col-useful { background: var(--success); width: 50%; }
+        .classify-table th.col-useless { background: var(--accent); width: 50%; }
+
+        .classify-table td {
+            padding: 12px;
+            vertical-align: top;
+            min-height: 70px;
+            border: 1px solid var(--border-color);
+            background: #fafafa;
+        }
+
+        .drop-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 50px;
+        }
+
+        .item-tag {
+            background: white;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-tag.correct {
+            background: var(--success-light);
+            border-color: var(--success);
+            color: #065f46;
+        }
+
+        .item-tag.wrong {
+            background: var(--danger-light);
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .remove-x {
+            cursor: pointer;
+            color: var(--danger);
+            font-weight: bold;
+            margin-right: 8px;
+            padding: 0 4px;
+        }
+
+        .classification-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Learn Card */
+        .learn-card {
+            background: #f5f3ff;
+            border: 2px solid #c4b5fd;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .learn-example {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px dashed #8b5cf6;
+        }
+
+        .price-badges {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            background: var(--primary-light);
+            border: 2px solid var(--primary);
+            padding: 10px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        /* Highlightable Words for Apply Section */
+        .clickable-words {
+            line-height: 2.3;
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+
+        .word-chip {
+            display: inline-block;
+            padding: 2px 8px;
+            margin: 2px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .word-chip:hover {
+            background: #e2e8f0;
+        }
+
+        .word-chip.selected-red {
+            border-color: var(--danger);
+            background: var(--danger-light);
+            color: #991b1b;
+            font-weight: 700;
+        }
+
+        /* Multiple Choice Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success) !important;
+            background: var(--success-light) !important;
+            color: #065f46 !important;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger) !important;
+            background: var(--danger-light) !important;
+            color: #991b1b !important;
+        }
+
+        /* Data Table for Practice 1 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            text-align: center;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            font-weight: 700;
+        }
+
+        .data-table th {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .data-table td:first-child {
+            background: #f1f5f9;
+            color: var(--secondary);
+        }
+
+        /* Restaurant Image Box */
+        .restaurant-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #fffbeb;
+            border: 2px solid #fcd34d;
+            border-radius: 14px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .restaurant-img-wrapper {
+            width: 100%;
+            max-width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid #fde68a;
+            margin-bottom: 10px;
+        }
+
+        /* Action Buttons */
+        .check-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            margin-top: 8px;
+        }
+
+        .check-btn:hover:not(:disabled) {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .check-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .feedback-msg {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .feedback-msg.show { display: block; }
+        .feedback-msg.success { background: var(--success-light); color: #065f46; border: 1px solid var(--success); }
+        .feedback-msg.error { background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); }
+
+        /* Stage Counter */
+        .stage-counter {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            gap: 20px;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .count-ok { color: var(--success); }
+        .count-bad { color: var(--danger); }
+
+        /* Sub-question block */
+        .sub-q {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .sub-q-title {
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        /* Summary & Circular Gauge */
+        .summary-card {
+            text-align: center;
+            background: white;
+            border: 2px solid var(--primary);
+        }
+
+        .gauge-container {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            margin: 20px auto;
+        }
+
+        .gauge-svg {
+            transform: rotate(-90deg);
+            width: 170px;
+            height: 170px;
+        }
+
+        .gauge-bg {
+            fill: none;
+            stroke: #e2e8f0;
+            stroke-width: 14;
+        }
+
+        .gauge-fill {
+            fill: none;
+            stroke: var(--success);
+            stroke-width: 14;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 0.8s ease-out, stroke 0.4s;
+        }
+
+        .gauge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .summary-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            min-width: 140px;
+        }
+
+        .stat-correct { background: var(--success-light); color: #065f46; border: 2px solid var(--success); }
+        .stat-wrong { background: var(--danger-light); color: #991b1b; border: 2px solid var(--danger); }
+
+        .reset-btn {
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .reset-btn:hover { background: #0f172a; }
+
+        /* ========================================
+           نافذة قفل الاشتراك الإجباري (أُضيفت)
+           ======================================== */
+        #sub-lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            text-align: center;
+        }
+        .lock-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+            border: 2px solid #e1f5fe;
+            max-width: 380px;
+            width: 100%;
+        }
+        .lock-icon { font-size: 50px; margin-bottom: 12px; }
+        .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+        .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+        .btn-channel {
+            display: block;
+            width: 100%;
+            background: #0288d1;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+        }
+        .btn-check-sub {
+            width: 100%;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            padding: 13px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .sub-status-msg {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            min-height: 24px;
+        }
+
+        /* زر العودة إلى الفهرس (أُضيف) */
+        .btn-back-home {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 20px auto 10px auto;
+            background: #0d47a1;
+            color: #ffffff;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري (أُضيفت)
+     ======================================== -->
+<div id="sub-lock-screen">
+    <div class="lock-box">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+        <div class="lock-desc">
+            لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+        </div>
+        <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+            📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+        </a>
+        <button class="btn-check-sub" onclick="verifySubscription()">
+            ✅ تَأْكِيدُ الاِشْتِرَاكِ
+        </button>
+        <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+        <div class="lesson-badge">الرِّيَاضِيَّاتُ – السَّنَةُ الثَّالِثَةُ ابْتِدَائِيٌّ – الدَّرْسُ 41</div>
+        <h1>مَنْهَجِيَّةُ حَلِّ مُشْكِلَاتٍ (الْجُزْءُ 2)</h1>
+        <h2>أُنَظِّمُ الْمَعْلُومَاتِ</h2>
+    </header>
+
+    <!-- 1. أكتشف -->
+    <section class="section-card" id="sec-discover">
+        <div class="section-title title-discover">🔍 أَكْتَشِفُ</div>
+
+        <div class="problem-box">
+            لِلِاحْتِفَالِ بِعِيدِ الثَّوْرَةِ <span class="math-ltr">1</span> نُوفَمْبَر، شَارَكَ <span class="math-ltr">500</span> تِلْمِيذًا فِي سِبَاقٍ.
+            انْطَلَقَ السِّبَاقُ عَلَى السَّاعَةِ <span class="math-ltr">10</span>. أَثْنَاءَ السِّبَاقِ، انْسَحَبَ <span class="math-ltr">80</span> تِلْمِيذًا.
+            <br><strong>مَا هُوَ عَدَدُ التَّلَامِيذِ الَّذِينَ أَنْهَوُا السِّبَاقَ؟</strong>
+        </div>
+
+        <!-- السؤال 1 -->
+        <div class="sub-q" id="q-disc-1">
+            <div class="sub-q-title">(1) صَنِّفْ مُعْطَيَاتِ الْمُشْكِلَةِ فِي الْجَدْوَلِ الْآتِي (انْقُرْ عَلَى كُلِّ مُعْطًى ثُمَّ اخْتَرْ خَانَتَهُ):</div>
+            
+            <div class="classify-chips" id="disc-chips">
+                <button class="chip-btn" data-id="c1" onclick="selectChip('c1')">عِيدُ الثَّوْرَةِ 1 نُوفَمْبَر</button>
+                <button class="chip-btn" data-id="c2" onclick="selectChip('c2')">شَارَكَ 500 تِلْمِيذٍ</button>
+                <button class="chip-btn" data-id="c3" onclick="selectChip('c3')">انْطَلَقَ عَلَى السَّاعَةِ 10</button>
+                <button class="chip-btn" data-id="c4" onclick="selectChip('c4')">انْسَحَبَ 80 تِلْمِيذًا</button>
+            </div>
+
+            <div class="classification-controls">
+                <button class="check-btn" style="background: var(--success);" onclick="placeChip('useful')">➕ وَضْعٌ فِي: مَعْلُومَاتٌ مُفِيدَةٌ</button>
+                <button class="check-btn" style="background: var(--accent);" onclick="placeChip('useless')">➕ وَضْعٌ فِي: مَعْلُومَاتٌ غَيْرُ مُفِيدَةٍ</button>
+            </div>
+
+            <table class="classify-table">
+                <thead>
+                    <tr>
+                        <th class="col-useful">مَعْلُومَاتٌ مُفِيدَةٌ</th>
+                        <th class="col-useless">مَعْلُومَاتٌ غَيْرُ مُفِيدَةٍ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><div class="drop-list" id="list-useful"></div></td>
+                        <td><div class="drop-list" id="list-useless"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button class="check-btn" id="btn-check-disc-1" onclick="checkDisc1()">✔ تَحَقَّقْ مِنَ التَّصْنِيفِ</button>
+            <div class="feedback-msg" id="fb-disc-1"></div>
+        </div>
+
+        <!-- السؤال 2 -->
+        <div class="sub-q" id="q-disc-2">
+            <div class="sub-q-title">(2) أَنْجِزْ حِسَابَاتِكَ وَأَجِبْ عَنِ السُّؤَالِ: اخْتَرِ الْعَمَلِيَّةَ وَالْجَوَابَ الصَّحِيحَ:</div>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption('disc2', this, false)"><span class="math-ltr">500 + 80 = 580</span></button>
+                <button class="option-btn" onclick="selectOption('disc2', this, true)"><span class="math-ltr">500 - 80 = 420</span></button>
+                <button class="option-btn" onclick="selectOption('disc2', this, false)"><span class="math-ltr">500 - 10 = 490</span></button>
+            </div>
+            <button class="check-btn" id="btn-check-disc2" onclick="checkSingleMCQ('disc2', 'اَلْجَوَابُ الصَّحِيحُ: عَدَدُ التَّلَامِيذِ الَّذِينَ أَنْهَوُا السِّبَاقَ هُوَ 420 تِلْمِيذًا.')">✔ تَحَقَّقْ</button>
+            <div class="feedback-msg" id="fb-disc2"></div>
+        </div>
+
+        <div class="stage-counter" id="counter-discover">
+            <span class="count-ok">✓ الصَّوَابُ: <span id="ok-discover">0</span></span>
+            <span class="count-bad">✗ الْخَطَأُ: <span id="bad-discover">0</span></span>
+        </div>
+    </section>
+
+    <!-- 2. تعلمت -->
+    <section class="section-card">
+        <div class="section-title title-learn">💡 تَعَلَّمْتُ</div>
+        <div class="learn-card">
+            <p style="font-size: 1.15rem; font-weight: 700;">
+                عِنْدَمَا نَتَمَعَّنُ فِي نَصِّ مُشْكِلَةٍ، نَجِدُ مُعْطَيَاتٍ ضَرُورِيَّةً لِلْإِجَابَةِ عَلَى السُّؤَالِ.
+                كَمَا يُمْكِنُ أَنْ نَجِدَ أَيْضًا مُعْطَيَاتٍ غَيْرَ مُفِيدَةٍ لِحَلِّ الْمُشْكِلَةِ.
+            </p>
+            <div class="learn-example">
+                <p><strong>مِثَالٌ:</strong> اشْتَرَى أَمِينُ كُرَةً وَبَذْلَةً رِيَاضِيَّةً تَحْمِلُ الرَّقْمَ <span class="math-ltr">9</span>. كَمْ صَرَفَ أَمِينُ لِشِرَاءِ هَذِهِ اللّوَازِمِ؟</p>
+                <div class="price-badges">
+                    <div class="price-card">⚽ كُرَةٌ<br><span class="math-ltr">350 DA</span></div>
+                    <div class="price-card">👕 بَذْلَةٌ رِيَاضِيَّةٌ (رقم 9)<br><span class="math-ltr">500 DA</span></div>
+                </div>
+                <p>لِلْإِجَابَةِ عَلَى السُّؤَالِ، نَقْرَأُ فِي النَّصِّ أَنَّ أَمِينَ اشْتَرَى كُرَةً وَبَذْلَةً رِيَاضِيَّةً. أَسْعَارُ هَذِهِ اللّوَازِمِ وَارِدَةٌ عَلَى الرَّسْمِ الْمُقَابِلِ.</p>
+                <p>نَحْسُبُ: <span class="math-ltr">350 + 500 = 850</span></p>
+                <p style="color: #6d28d9; font-weight: 700;">لَاحِظْ أَنَّ الْعَدَدَ <span class="math-ltr">9</span> الْوَارِدَ فِي النَّصِّ لَا يَتَدَخَّلُ عِنْدَ الْإِجَابَةِ عَنِ السُّؤَالِ.</p>
+                <p><strong>نُجِيبُ عَلَى السُّؤَالِ:</strong> مَصَارِيفُ أَمِينَ هِيَ: <span class="math-ltr">850 DA</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. أطبق -->
+    <section class="section-card" id="sec-apply">
+        <div class="section-title title-apply">✍️ أُطَبِّقُ</div>
+        
+        <div class="sub-q">
+            <div class="sub-q-title">(1) أَوْجِدْ فِي النَّصِّ الْمَعْلُومَةَ الَّتِي لَا تُفِيدُكَ لِحَلِّ الْمُشْكِلَةِ. انْقُرْ عَلَيْهَا لِتُحِيطَهَا بِالْأَحْمَرِ:</div>
+            <div class="problem-box clickable-words" id="apply-words">
+                <span class="word-chip" data-useless="true">عِنْدَمَا كَانَ عُمْرُ حَمْزَةَ 9 سَنَوَاتٍ،</span>
+                <span class="word-chip" data-useless="false">كَانَتْ قَامَتُهُ <span class="math-ltr">136 cm</span>.</span>
+                <span class="word-chip" data-useless="true">عُمْرُهُ الْآنَ 12 سَنَةً،</span>
+                <span class="word-chip" data-useless="false">وَقَامَتُهُ زَادَتْ بِـ <span class="math-ltr">12 cm</span>.</span>
+                <br><strong>مَا هِيَ قَامَةُ حَمْزَةَ الْآنَ؟</strong>
+            </div>
+            <button class="check-btn" id="btn-check-apply-words" onclick="checkApplyWords()">✔ تَحَقَّقْ مِنَ الْمَعْلُومَاتِ غَيْرِ الْمُفِيدَةِ</button>
+            <div class="feedback-msg" id="fb-apply-words"></div>
+        </div>
+
+        <div class="sub-q">
+            <div class="sub-q-title">(2) حَلَّ الْمُشْكِلَةَ: اخْتَرِ الْحِسَابَ الصَّحِيحَ لِمَعْرِفَةِ قَامَةِ حَمْزَةَ الْآنَ:</div>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption('apply2', this, false)"><span class="math-ltr">136 + 9 = 145 cm</span></button>
+                <button class="option-btn" onclick="selectOption('apply2', this, true)"><span class="math-ltr">136 + 12 = 148 cm</span></button>
+                <button class="option-btn" onclick="selectOption('apply2', this, false)"><span class="math-ltr">136 - 12 = 124 cm</span></button>
+            </div>
+            <button class="check-btn" id="btn-check-apply2" onclick="checkSingleMCQ('apply2', 'أَحْسَنْتَ! قَامَةُ حَمْزَةَ الْآنَ هِيَ 148 cm.')">✔ تَحَقَّقْ</button>
+            <div class="feedback-msg" id="fb-apply2"></div>
+        </div>
+
+        <div class="stage-counter" id="counter-apply">
+            <span class="count-ok">✓ الصَّوَابُ: <span id="ok-apply">0</span></span>
+            <span class="count-bad">✗ الْخَطَأُ: <span id="bad-apply">0</span></span>
+        </div>
+    </section>
+
+    <!-- 4. أتمرن -->
+    <section class="section-card" id="sec-practice">
+        <div class="section-title title-practice">📝 أَتَمَرَّنُ</div>
+        <p class="instruction">بِالنِّسْبَةِ إِلَى كُلِّ نَصٍّ، أُذْكُرِ الْمُعْطَيَاتِ الضَّرُورِيَّةَ لِلْإِجَابَةِ عَلَى السُّؤَالِ وَمَكَانَ وُرُودِهَا، ثُمَّ حَلَّ الْمُشْكِلَةَ.</p>
+
+        <!-- التمرين 1: الجدول -->
+        <div class="sub-q">
+            <div class="sub-q-title">1) يُعْطِي الْجَدْوَلُ الْآتِي الْمَسَافَاتِ (<span class="math-ltr">km</span>) بَيْنَ بَاتْنَةَ وَبَعْضِ مُدُنِ الْجَزَائِرِ:</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>الْمَدِينَةُ</th>
+                        <th>الْجَزَائِرُ</th>
+                        <th>وَهْرَانُ</th>
+                        <th>عَنَّابَةُ</th>
+                        <th>وَرْقَلَةُ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>بَاتْنَةُ</td>
+                        <td><span class="math-ltr">418</span></td>
+                        <td><span class="math-ltr">790</span></td>
+                        <td><span class="math-ltr">248</span></td>
+                        <td><span class="math-ltr">393</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="font-weight:700; margin-top:10px;">أ - أَيْنَ نَجِدُ الْمُعْطَيَاتِ الضَّرُورِيَّةَ لِلْإِجَابَةِ عَلَى السُّؤَالِ؟</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption('prac1a', this, true)">فِي الْجَدْوَلِ</button>
+                <button class="option-btn" onclick="selectOption('prac1a', this, false)">فِي النَّصِّ الْمَكْتُوبِ</button>
+                <button class="option-btn" onclick="selectOption('prac1a', this, false)">خَارِجَ الْكِتَابِ</button>
+            </div>
+            <button class="check-btn" id="btn-check-prac1a" onclick="checkSingleMCQ('prac1a', 'صَحِيحٌ! الْمَسَافَاتُ مَوْجُودَةٌ فِي الْجَدْوَلِ.')">✔ تَحَقَّقْ</button>
+            <div class="feedback-msg" id="fb-prac1a"></div>
+
+            <p style="font-weight:700; margin-top:15px;">ب - مَا هِيَ أَقْرَبُ مَدِينَةٍ إِلَى بَاتْنَةَ؟</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption('prac1b', this, false)">الْجَزَائِرُ (<span class="math-ltr">418 km</span>)</button>
+                <button class="option-btn" onclick="selectOption('prac1b', this, false)">وَهْرَانُ (<span class="math-ltr">790 km</span>)</button>
+                <button class="option-btn" onclick="selectOption('prac1b', this, true)">عَنَّابَةُ (<span class="math-ltr">248 km</span>)</button>
+                <button class="option-btn" onclick="selectOption('prac1b', this, false)">وَرْقَلَةُ (<span class="math-ltr">393 km</span>)</button>
+            </div>
+            <button class="check-btn" id="btn-check-prac1b" onclick="checkSingleMCQ('prac1b', 'مُمْتَازٌ! أَصْغَرُ مَسَافَةٍ هِيَ 248 km، إِذَنْ أَقْرَبُ مَدِينَةٍ هِيَ عَنَّابَةُ.')">✔ تَحَقَّقْ</button>
+            <div class="feedback-msg" id="fb-prac1b"></div>
+        </div>
+
+        <!-- التمرين 2: المطعم -->
+        <div class="sub-q">
+            <div class="sub-q-title">2) كَمْ تَدْفَعُ هَذِهِ الْعَائِلَةُ فِي الْمَطْعَمِ؟</div>
+            <div class="restaurant-box">
+                <div class="restaurant-img-wrapper">
+                    <div style="font-size: 2.5rem;">👨‍👩‍👧‍👦👵👴</div>
+                    <div style="font-weight: 800; color: #b45309; margin-top: 5px;">عَائِلَةٌ مُكَوَّنَةٌ مِنْ 6 أَفْرَادٍ</div>
+                </div>
+                <div style="background: var(--primary); color: white; padding: 6px 18px; border-radius: 50px; font-weight: 800;">
+                    وَجْبَةٌ كَامِلَةٌ: <span class="math-ltr" style="color:#1e293b;">500 DA</span> لِلْفَرْدِ
+                </div>
+            </div>
+
+            <p style="font-weight:700;">أ - مِنْ أَيْنَ نَسْتَخْرِجُ الْمُعْطَيَاتِ الضَّرُورِيَّةَ (عَدَدُ الْأَفْرَادِ وَثَمَنُ الْوَجْبَةِ)؟</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption('prac2a', this, true)">مِنَ الصُّورَةِ وَاللَّافِتَةِ</button>
+                <button class="option-btn" onclick="selectOption('prac2a', this, false)">مِنْ جَدْوَلِ الْمَسَافَاتِ</button>
+            </div>
+            <button class="check-btn" id="btn-check-prac2a" onclick="checkSingleMCQ('prac2a', 'صَحِيحٌ! عَدَدُ الْأَفْرَادِ (6) مِنْ الصُّورَةِ وَثَمَنُ الْوَجْبَةِ (500 DA) مِنَ اللَّافِتَةِ.')">✔ تَحَقَّقْ</button>
+            <div class="feedback-msg" id="fb-prac2a"></div>
+
+            <p style="font-weight:700; margin-top:15px;">ب - مَا هُوَ الْمَبْلَغُ الَّذِي تَدْفَعُهُ الْعَائِلَةُ؟</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption('prac2b', this, false)"><span class="math-ltr">500 + 6 = 506 DA</span></button>
+                <button class="option-btn" onclick="selectOption('prac2b', this, true)"><span class="math-ltr">500 × 6 = 3000 DA</span></button>
+                <button class="option-btn" onclick="selectOption('prac2b', this, false)"><span class="math-ltr">500 × 5 = 2500 DA</span></button>
+            </div>
+            <button class="check-btn" id="btn-check-prac2b" onclick="checkSingleMCQ('prac2b', 'رَائِعٌ! تَدْفَعُ الْعَائِلَةُ 3000 DA.')">✔ تَحَقَّقْ</button>
+            <div class="feedback-msg" id="fb-prac2b"></div>
+        </div>
+
+        <!-- التمرين 3: نص آيت منقلات -->
+        <div class="sub-q">
+            <div class="sub-q-title">3) اسْتَخْرِجْ مِنَ النَّصِّ الْآتِي الْمُعْطَيَاتِ الضَّرُورِيَّةَ لِلْإِجَابَةِ عَلَى كُلِّ سُؤَالٍ:</div>
+            <div class="problem-box">
+                بِمُنَاسَبَةِ احْتِفَالِهِ بِـ <span class="math-ltr">50</span> سَنَةً لِمِشْوَارِهِ الْفَنِّيِّ، أَحْيَا الْفَنَّانُ الْكَبِيرُ آيْت مَنْقَلَات حَفْلًا بِالْقَاعَةِ الْبَيْضَاوِيَةِ لِمُرَكَّبِ مُحَمَّد بُوضِيَاف بِالْجَزَائِرِ الْعَاصِمَةِ، يَوْمَ <span class="math-ltr">24</span> مَارْس <span class="math-ltr">2017</span>.
+                <br>حَضَرَ الْحَفْلَ <span class="math-ltr">15000</span> مُتَفَرِّجًا. ثَمَنُ التَّذْكِرَةِ هُوَ <span class="math-ltr">1000 DA</span>.
+                <br>أَكْثَرَ مِنْ ذَلِكَ، تَبَرَّعَ الْفَنَّانُ بِكُلِّ مَدَاخِيلِ الْحَفْلِ لِفَائِدَةِ جَمْعِيَّةِ (الْفَجْرِ) الَّتِي تُسَاعِدُ مَرْضَى السَّرَطَانِ.
+            </div>
+
+            <p style="font-weight:700;">(1) كَمْ يَبْلُغُ الْمِشْوَارُ الْفَنِّيُّ لِلْفَنَّانِ؟</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption('prac3_1', this, true)"><span class="math-ltr">50</span> سَنَةً</button>
+                <button class="option-btn" onclick="selectOption('prac3_1', this, false)"><span class="math-ltr">24</span> سَنَةً</button>
+                <button class="option-btn" onclick="selectOption('prac3_1', this, false)"><span class="math-ltr">2017</span> سَنَةً</button>
+            </div>
+            <button class="check-btn" id="btn-check-prac3_1" onclick="checkSingleMCQ('prac3_1', 'أَحْسَنْتَ! 50 سَنَةً.')">✔ تَحَقَّقْ</button>
+            <div class="feedback-msg" id="fb-prac3_1"></div>
+
+            <p style="font-weight:700; margin-top:15px;">(2) مَا هُوَ عَدَدُ الْمُتَفَرِّجِينَ الَّذِينَ حَضَرُوا الْحَفْلَ؟</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption('prac3_2', this, false)"><span class="math-ltr">1000</span> مُتَفَرِّجٍ</button>
+                <button class="option-btn" onclick="selectOption('prac3_2', this, true)"><span class="math-ltr">15000</span> مُتَفَرِّجٍ</button>
+                <button class="option-btn" onclick="selectOption('prac3_2', this, false)"><span class="math-ltr">2017</span> مُتَفَرِّجٍ</button>
+            </div>
+            <button class="check-btn" id="btn-check-prac3_2" onclick="checkSingleMCQ('prac3_2', 'صَحِيحٌ! 15000 مُتَفَرِّجٍ.')">✔ تَحَقَّقْ</button>
+            <div class="feedback-msg" id="fb-prac3_2"></div>
+
+            <p style="font-weight:700; margin-top:15px;">(3) مَا هُوَ الْحِسَابُ الَّذِي يَسْمَحُ بِمَعْرِفَةِ مَدَاخِيلِ الْحَفْلِ؟</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="selectOption('prac3_3', this, false)"><span class="math-ltr">15000 + 1000</span></button>
+                <button class="option-btn" onclick="selectOption('prac3_3', this, true)"><span class="math-ltr">15000 × 1000</span></button>
+                <button class="option-btn" onclick="selectOption('prac3_3', this, false)"><span class="math-ltr">15000 - 1000</span></button>
+            </div>
+            <button class="check-btn" id="btn-check-prac3_3" onclick="checkSingleMCQ('prac3_3', 'مُمْتَازٌ! لِمَعْرِفَةِ الْمَدَاخِيلِ نَضْرِبُ عَدَدَ الْمُتَفَرِّجِينَ فِي ثَمَنِ التَّذْكِرَةِ.')">✔ تَحَقَّقْ</button>
+            <div class="feedback-msg" id="fb-prac3_3"></div>
+        </div>
+
+        <div class="stage-counter" id="counter-practice">
+            <span class="count-ok">✓ الصَّوَابُ: <span id="ok-practice">0</span></span>
+            <span class="count-bad">✗ الْخَطَأُ: <span id="bad-practice">0</span></span>
+        </div>
+    </section>
+
+    <!-- 5. الحصيلة النهائية والدائرة النسبية -->
+    <section class="section-card summary-card">
+        <div class="section-title title-summary">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</div>
+        
+        <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 160 160">
+                <circle class="gauge-bg" cx="80" cy="80" r="70"></circle>
+                <circle class="gauge-fill" id="gauge-circle" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <div class="gauge-text" id="gauge-percent">0%</div>
+        </div>
+
+        <div class="summary-stats">
+            <div class="stat-box stat-correct">✓ الصَّحِيحَةُ: <span id="total-ok">0</span></div>
+            <div class="stat-box stat-wrong">✗ الْخَاطِئَةُ: <span id="total-bad">0</span></div>
+        </div>
+
+        <p style="color: var(--text-muted); font-weight: 700; margin-bottom: 15px;">
+            تُحْسَبُ النِّسْبَةُ الْمِئَوِيَّةُ بِنَاءً عَلَى مَجْمُوعِ الْإِجَابَاتِ الصَّحِيحَةِ وَالْخَاطِئَةِ وَلَا تَتَجَاوَزُ <span class="math-ltr">100%</span>.
+        </p>
+
+        <button class="reset-btn" onclick="location.reload()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+    </section>
+
+    <!-- ========================================
+         زر العودة إلى الفهرس (أُضيف)
+         ======================================== -->
+    <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+</div>
+
+<!-- ========================================
+     سكريبت الحماية (أُضيف)
+     ======================================== -->
+<script>
+    // إعدادات القناة - السنة الثالثة
+    const CHANNEL_ID = "-1003910412986";
+
+    // تهيئة Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+        tg.ready();
+        tg.expand();
+    }
+
+    async function verifySubscription() {
+        const statusMsg = document.getElementById('sub-status-msg');
+        statusMsg.style.color = "#0288d1";
+        statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+        let userId = null;
+        if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            userId = tg.initDataUnsafe.user.id;
+        }
+
+        if (!userId) {
+            statusMsg.style.color = "#e65100";
+            statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+            return;
+        }
+
+        try {
+            const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.isSubscribed) {
+                statusMsg.style.color = "#2e7d32";
+                statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+                setTimeout(() => {
+                    document.getElementById('sub-lock-screen').style.display = 'none';
+                }, 600);
+            } else {
+                statusMsg.style.color = "#c62828";
+                statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+            }
+        } catch (error) {
+            statusMsg.style.color = "#c62828";
+            statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+        }
+    }
+
+    window.addEventListener('load', () => {
+        verifySubscription();
+    });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي (كما هو دون تغيير)
+     ======================================== -->
+<script>
+    // Global state
+    const stats = {
+        discover: { ok: 0, bad: 0 },
+        apply: { ok: 0, bad: 0 },
+        practice: { ok: 0, bad: 0 }
+    };
+
+    const mcqSelection = {};
+    const answeredQuestions = new Set();
+
+    function updateUIStats() {
+        document.getElementById('ok-discover').textContent = stats.discover.ok;
+        document.getElementById('bad-discover').textContent = stats.discover.bad;
+        document.getElementById('ok-apply').textContent = stats.apply.ok;
+        document.getElementById('bad-apply').textContent = stats.apply.bad;
+        document.getElementById('ok-practice').textContent = stats.practice.ok;
+        document.getElementById('bad-practice').textContent = stats.practice.bad;
+
+        const totalOk = stats.discover.ok + stats.apply.ok + stats.practice.ok;
+        const totalBad = stats.discover.bad + stats.apply.bad + stats.practice.bad;
+        const totalAnswered = totalOk + totalBad;
+
+        document.getElementById('total-ok').textContent = totalOk;
+        document.getElementById('total-bad').textContent = totalBad;
+
+        let pct = 0;
+        if (totalAnswered > 0) {
+            pct = Math.round((totalOk / totalAnswered) * 100);
+            if (pct > 100) pct = 100;
+        }
+
+        document.getElementById('gauge-percent').textContent = pct + '%';
+        const circle = document.getElementById('gauge-circle');
+        const circumference = 2 * Math.PI * 70; // ~439.8
+        const offset = circumference - (pct / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+
+        if (pct >= 80) circle.style.stroke = '#10b981';
+        else if (pct >= 50) circle.style.stroke = '#f59e0b';
+        else circle.style.stroke = '#ef4444';
+    }
+
+    function getStageFromKey(key) {
+        if (key.startsWith('disc')) return 'discover';
+        if (key.startsWith('apply')) return 'apply';
+        return 'practice';
+    }
+
+    // --- Discover 1: Classification ---
+    const chipData = {
+        c1: { text: 'عِيدُ الثَّوْرَةِ 1 نُوفَمْبَر', correctCol: 'useless', placed: null },
+        c2: { text: 'شَارَكَ 500 تِلْمِيذٍ', correctCol: 'useful', placed: null },
+        c3: { text: 'انْطَلَقَ عَلَى السَّاعَةِ 10', correctCol: 'useless', placed: null },
+        c4: { text: 'انْسَحَبَ 80 تِلْمِيذًا', correctCol: 'useful', placed: null }
+    };
+    let activeChipId = null;
+
+    function selectChip(id) {
+        if (answeredQuestions.has('disc1')) return;
+        document.querySelectorAll('#disc-chips .chip-btn').forEach(b => b.style.outline = 'none');
+        const btn = document.querySelector(`[data-id="${id}"]`);
+        if (btn) {
+            btn.style.outline = '3px solid #2563eb';
+            activeChipId = id;
+        }
+    }
+
+    function placeChip(col) {
+        if (answeredQuestions.has('disc1') || !activeChipId) return;
+        chipData[activeChipId].placed = col;
+        activeChipId = null;
+        document.querySelectorAll('#disc-chips .chip-btn').forEach(b => b.style.outline = 'none');
+        renderClassifyTable();
+    }
+
+    function removeChip(id) {
+        if (answeredQuestions.has('disc1')) return;
+        chipData[id].placed = null;
+        renderClassifyTable();
+    }
+
+    function renderClassifyTable() {
+        const usefulDiv = document.getElementById('list-useful');
+        const uselessDiv = document.getElementById('list-useless');
+        usefulDiv.innerHTML = '';
+        uselessDiv.innerHTML = '';
+
+        Object.keys(chipData).forEach(id => {
+            const item = chipData[id];
+            const btn = document.querySelector(`[data-id="${id}"]`);
+            if (item.placed) {
+                btn.style.display = 'none';
+                const tag = document.createElement('div');
+                tag.className = 'item-tag';
+                tag.id = 'tag-' + id;
+                tag.innerHTML = `<span>${item.text}</span><span class="remove-x" onclick="removeChip('${id}')">✕</span>`;
+                if (item.placed === 'useful') usefulDiv.appendChild(tag);
+                else uselessDiv.appendChild(tag);
+            } else {
+                btn.style.display = 'inline-block';
+            }
+        });
+    }
+
+    function checkDisc1() {
+        if (answeredQuestions.has('disc1')) return;
+        const allPlaced = Object.values(chipData).every(i => i.placed !== null);
+        const fb = document.getElementById('fb-disc-1');
+        if (!allPlaced) {
+            fb.className = 'feedback-msg show error';
+            fb.textContent = 'يُرْجَى تَصْنِيفُ جَمِيعِ الْمُعْطَيَاتِ الْأَرْبَعِ أَوَّلًا.';
+            return;
+        }
+
+        answeredQuestions.add('disc1');
+        document.getElementById('btn-check-disc-1').disabled = true;
+
+        let allCorrect = true;
+        Object.keys(chipData).forEach(id => {
+            const item = chipData[id];
+            const tag = document.getElementById('tag-' + id);
+            if (item.placed === item.correctCol) {
+                tag.classList.add('correct');
+            } else {
+                tag.classList.add('wrong');
+                allCorrect = false;
+            }
+        });
+
+        if (allCorrect) {
+            stats.discover.ok++;
+            fb.className = 'feedback-msg show success';
+            fb.textContent = 'أَحْسَنْتَ! جَمِيعُ الْمُعْطَيَاتِ مُصَنَّفَةٌ بِشَكْلٍ صَحِيحٍ.';
+        } else {
+            stats.discover.bad++;
+            fb.className = 'feedback-msg show error';
+            fb.textContent = 'هُنَاكَ خَطَأٌ فِي التَّصْنِيفِ. الْمَعْلُومَاتُ الْمُفِيدَةُ هِيَ: (شَارَكَ 500 تِلْمِيذٍ، انْسَحَبَ 80 تِلْمِيذًا).';
+        }
+        updateUIStats();
+    }
+
+    // --- Apply 1: Clickable Words ---
+    document.querySelectorAll('#apply-words .word-chip').forEach(span => {
+        span.addEventListener('click', () => {
+            if (answeredQuestions.has('apply1')) return;
+            span.classList.toggle('selected-red');
+        });
+    });
+
+    function checkApplyWords() {
+        if (answeredQuestions.has('apply1')) return;
+        const chips = document.querySelectorAll('#apply-words .word-chip');
+        const selected = document.querySelectorAll('#apply-words .word-chip.selected-red');
+        const fb = document.getElementById('fb-apply-words');
+        if (selected.length === 0) {
+            fb.className = 'feedback-msg show error';
+            fb.textContent = 'يُرْجَى النَّقْرُ عَلَى الْمَعْلُومَاتِ الَّتِي لَا تُفِيدُ لِحَلِّ الْمُشْكِلَةِ.';
+            return;
+        }
+
+        answeredQuestions.add('apply1');
+        document.getElementById('btn-check-apply-words').disabled = true;
+
+        let allGood = true;
+        chips.forEach(c => {
+            const isUseless = c.dataset.useless === 'true';
+            const isSelected = c.classList.contains('selected-red');
+            if (isUseless && isSelected) {
+                c.style.background = '#ecfdf5';
+                c.style.borderColor = '#10b981';
+                c.style.color = '#065f46';
+            } else if (isUseless && !isSelected) {
+                allGood = false;
+                c.style.borderColor = '#ef4444';
+                c.style.borderStyle = 'dashed';
+            } else if (!isUseless && isSelected) {
+                allGood = false;
+                c.style.background = '#fef2f2';
+                c.style.borderColor = '#ef4444';
+            }
+        });
+
+        if (allGood) {
+            stats.apply.ok++;
+            fb.className = 'feedback-msg show success';
+            fb.textContent = 'مُمْتَازٌ! الْمَعْلُومَاتُ الَّتِي لَا تُفِيدُ هِيَ عُمْرُ حَمْزَةَ (9 سَنَوَاتٍ وَ 12 سَنَةً).';
+        } else {
+            stats.apply.bad++;
+            fb.className = 'feedback-msg show error';
+            fb.textContent = 'تَحَقَّقْ جَيِّدًا: الْمَعْلُومَاتُ غَيْرُ الْمُفِيدَةِ هِيَ (عُمْرُ حَمْزَةَ 9 سَنَوَاتٍ) وَ(عُمْرُهُ الْآنَ 12 سَنَةً).';
+        }
+        updateUIStats();
+    }
+
+    // --- Generic Single Choice MCQ ---
+    function selectOption(qKey, btn, isCorrect) {
+        if (answeredQuestions.has(qKey)) return;
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        mcqSelection[qKey] = { btn, isCorrect };
+    }
+
+    function checkSingleMCQ(qKey, explanation) {
+        if (answeredQuestions.has(qKey)) return;
+        const sel = mcqSelection[qKey];
+        const fb = document.getElementById('fb-' + qKey);
+        if (!sel) {
+            fb.className = 'feedback-msg show error';
+            fb.textContent = 'يُرْجَى اخْتِيَارُ إِجَابَةٍ أَوَّلًا.';
+            return;
+        }
+
+        answeredQuestions.add(qKey);
+        document.getElementById('btn-check-' + qKey).disabled = true;
+
+        const stage = getStageFromKey(qKey);
+        if (sel.isCorrect) {
+            sel.btn.classList.add('correct');
+            stats[stage].ok++;
+            fb.className = 'feedback-msg show success';
+            fb.textContent = '✓ ' + explanation;
+        } else {
+            sel.btn.classList.add('wrong');
+            stats[stage].bad++;
+            fb.className = 'feedback-msg show error';
+            fb.textContent = '✗ إِجَابَةٌ خَاطِئَةٌ. ' + explanation;
+        }
+        updateUIStats();
+    }
+</script>
+
+</body>
+</html>
+```[cite: 4, 5]
