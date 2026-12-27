@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طَرْحُ عَدَدٍ ذِي رَقْمَيْنِ - الدرس 42</title>
+  <!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #1e88e5;
+      --primary-dark: #1565c0;
+      --secondary: #ff9800;
+      --success: #2e7d32;
+      --success-bg: #e8f5e9;
+      --error: #c62828;
+      --error-bg: #ffebee;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 12px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header.lesson-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(30, 136, 229, 0.25);
+      margin-bottom: 20px;
+    }
+    header.lesson-header .meta {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      margin-bottom: 6px;
+    }
+    header.lesson-header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      border-top: 5px solid var(--primary);
+    }
+    .section-card.discover { border-top-color: #e53935; }
+    .section-card.apply { border-top-color: #8e24aa; }
+    .section-card.learn {
+      border-top-color: #f9a825;
+      background: #fffdf0;
+    }
+    .section-card.practice { border-top-color: #00897b; }
+    .section-card.search { border-top-color: #fb8c00; }
+
+    .section-title {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+    .discover .section-title { background: #e53935; }
+    .apply .section-title { background: #8e24aa; }
+    .learn .section-title { background: #f9a825; color: #3e2723; }
+    .practice .section-title { background: #00897b; }
+    .search .section-title { background: #fb8c00; }
+
+    .exercise-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .ltr-math {
+      direction: ltr;
+      display: inline-block;
+      unicode-bidi: isolate;
+      font-weight: bold;
+      font-size: 1.15rem;
+    }
+
+    input[type="number"], input[type="text"] {
+      direction: ltr;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+      width: 68px;
+      padding: 6px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: 0.2s;
+    }
+    input[type="number"]:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.15);
+    }
+    input.correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: var(--success) !important;
+    }
+    input.incorrect {
+      border-color: var(--error) !important;
+      background: var(--error-bg) !important;
+      color: var(--error) !important;
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+      margin: 14px 0;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+    }
+    .flow-node {
+      background: #e3f2fd;
+      border: 2px solid #90caf9;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: bold;
+      font-size: 1.15rem;
+      min-width: 58px;
+      text-align: center;
+    }
+    .flow-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #d32f2f;
+      font-weight: bold;
+    }
+    .flow-arrow .sym {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .op-item {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 8px;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+
+    .btn-reset {
+      background: #ef6c00;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .btn-reset:hover { background: #e65100; }
+
+    .feedback {
+      margin-top: 8px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+    .feedback.ok { color: var(--success); }
+    .feedback.bad { color: var(--error); }
+
+    .stage-counter {
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: #eef2ff;
+      border-radius: 8px;
+      font-weight: bold;
+      display: inline-block;
+      font-size: 0.95rem;
+    }
+    .c-ok { color: var(--success); }
+    .c-bad { color: var(--error); }
+
+    /* Visual Base-10 blocks for practice */
+    .blocks-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+    .tens-wrap, .ones-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+    .ten-rod {
+      width: 20px;
+      height: 110px;
+      background: linear-gradient(180deg, #ff7043, #e64a19);
+      border: 2px solid #bf360c;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: 0.2s;
+    }
+    .one-cube {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(180deg, #42a5f5, #1e88e5);
+      border: 2px solid #1565c0;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: 0.2s;
+    }
+    .ten-rod.crossed, .one-cube.crossed {
+      opacity: 0.4;
+      filter: grayscale(70%);
+    }
+    .ten-rod.crossed::after, .one-cube.crossed::after {
+      content: "✗";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c62828;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    table.place-table {
+      width: 100%;
+      max-width: 340px;
+      margin: 10px auto;
+      border-collapse: collapse;
+      background: #fff;
+      text-align: center;
+    }
+    table.place-table th, table.place-table td {
+      border: 2px solid #90caf9;
+      padding: 8px;
+      font-weight: bold;
+    }
+    table.place-table th {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    /* Final Summary Pie Chart */
+    .summary-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border: 2px solid var(--primary);
+    }
+    .pie-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 16px auto;
+    }
+    .pie-svg {
+      width: 180px;
+      height: 180px;
+      transform: rotate(-90deg);
+    }
+    .pie-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary-dark);
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      max-width: 420px;
+      height: 14px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      margin: 12px auto;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.4s ease;
+    }
+    .learn-text {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #4e342e;
+      text-align: center;
+      line-height: 2;
+      margin: 0;
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري (أُضيفت)
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* زر العودة إلى الفهرس (أُضيف) */
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto 10px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري (أُضيفت)
+     ======================================== -->
+<div id="sub-lock-screen">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+    <div class="lock-desc">
+      لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+    </div>
+    <a href="https://t.me/c/4461185731" target="_blank" class="btn-channel" id="channel-link">
+      📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+    </a>
+    <button class="btn-check-sub" onclick="verifySubscription()">
+      ✅ تَأْكِيدُ الاِشْتِرَاكِ
+    </button>
+    <div id="sub-status-msg" class="sub-status-msg"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <header class="lesson-header">
+    <div class="meta">رِيَاضِيَّات – السَّنَةُ الثَّانِيَةُ ابْتِدَائِي – الدَّرْسُ 42 (ص 67 / كُرَّاسُ الأَنْشِطَةِ ص 46)</div>
+    <h1>طَرْحُ عَدَدٍ ذِي رَقْمَيْنِ</h1>
+  </header>
+
+  <!-- 1. أَكْتَشِفُ -->
+  <section class="section-card discover" id="sec-discover">
+    <div class="section-title">أَكْتَشِفُ</div>
+
+    <!-- Exercise 1 -->
+    <div class="exercise-box">
+      <p><strong>1 - سَحَبَ رَائِد <span dir="ltr">15</span> قُرَيْصَةً مِنَ الْعُلْبَةِ. كَمْ قُرَيْصَةً بَقِيَتْ؟ لَاحِظْ وَأَكْمِلِ الْحِسَابَاتِ.</strong></p>
+      <p>عَدَدُ الْقُرَيْصَاتِ الْأَصْلِيُّ: <span class="ltr-math">37</span>، سَحَبَ رَائِدُ <span class="ltr-math">15</span>: <span class="ltr-math">37 - 15</span></p>
+      <div class="flow-diagram">
+        <div class="flow-node">37</div>
+        <div class="flow-arrow"><span>-10</span><span class="sym">→</span></div>
+        <div class="flow-node"><input type="number" id="d1_mid" data-ans="27" data-stage="discover" aria-label="النتيجة بعد طرح 10"></div>
+        <div class="flow-arrow"><span>-5</span><span class="sym">→</span></div>
+        <div class="flow-node"><input type="number" id="d1_end" data-ans="22" data-stage="discover" aria-label="النتيجة بعد طرح 5"></div>
+      </div>
+      <div style="text-align:center;">
+        <span class="ltr-math">37 - 15 = </span>
+        <input type="number" id="d1_eq" data-ans="22" data-stage="discover">
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-check" onclick="checkGroup(['d1_mid','d1_end','d1_eq'], 'fb-d1')">تَحَقَّقْ</button>
+        <div class="feedback" id="fb-d1"></div>
+      </div>
+    </div>
+
+    <!-- Exercise 2 -->
+    <div class="exercise-box">
+      <p><strong>2 - سَحَبَتْ لَيْلَى <span dir="ltr">24</span> قُرَيْصَةً مِنَ الْعُلْبَةِ. كَمْ قُرَيْصَةً بَقِيَتْ؟ لَاحِظْ وَأَكْمِلِ الْحِسَابَاتِ.</strong></p>
+      <p>عَدَدُ الْقُرَيْصَاتِ الْأَصْلِيُّ: <span class="ltr-math">59</span>، سَحَبَتْ لَيْلَى <span class="ltr-math">24</span>: <span class="ltr-math">59 - 24</span></p>
+      <div class="flow-diagram">
+        <div class="flow-node">59</div>
+        <div class="flow-arrow"><span>-20</span><span class="sym">→</span></div>
+        <div class="flow-node"><input type="number" id="d2_mid" data-ans="39" data-stage="discover"></div>
+        <div class="flow-arrow"><span>-4</span><span class="sym">→</span></div>
+        <div class="flow-node"><input type="number" id="d2_end" data-ans="35" data-stage="discover"></div>
+      </div>
+      <div style="text-align:center;">
+        <span class="ltr-math">59 - 24 = </span>
+        <input type="number" id="d2_eq" data-ans="35" data-stage="discover">
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-check" onclick="checkGroup(['d2_mid','d2_end','d2_eq'], 'fb-d2')">تَحَقَّقْ</button>
+        <div class="feedback" id="fb-d2"></div>
+      </div>
+    </div>
+
+    <div class="stage-counter" id="counter-discover">✓ الصواب: <span class="c-ok">0</span> | ✗ الخطأ: <span class="c-bad">0</span></div>
+  </section>
+
+  <!-- 2. أُنْجِزُ -->
+  <section class="section-card apply" id="sec-apply">
+    <div class="section-title">أُنْجِزُ</div>
+
+    <!-- Exercise 1 -->
+    <div class="exercise-box">
+      <p><strong>1 - اِحْسُبْ وَأَكْمِلْ.</strong></p>
+      <div class="grid-3">
+        <div class="op-item"><span class="ltr-math">24 - 12 =</span><input type="number" id="a1_1" data-ans="12" data-stage="apply"></div>
+        <div class="op-item"><span class="ltr-math">35 - 11 =</span><input type="number" id="a1_2" data-ans="24" data-stage="apply"></div>
+        <div class="op-item"><span class="ltr-math">43 - 13 =</span><input type="number" id="a1_3" data-ans="30" data-stage="apply"></div>
+
+        <div class="op-item"><span class="ltr-math">34 - 12 =</span><input type="number" id="a1_4" data-ans="22" data-stage="apply"></div>
+        <div class="op-item"><span class="ltr-math">55 - 11 =</span><input type="number" id="a1_5" data-ans="44" data-stage="apply"></div>
+        <div class="op-item"><span class="ltr-math">53 - 13 =</span><input type="number" id="a1_6" data-ans="40" data-stage="apply"></div>
+
+        <div class="op-item"><span class="ltr-math">44 - 12 =</span><input type="number" id="a1_7" data-ans="32" data-stage="apply"></div>
+        <div class="op-item"><span class="ltr-math">65 - 11 =</span><input type="number" id="a1_8" data-ans="54" data-stage="apply"></div>
+        <div class="op-item"><span class="ltr-math">73 - 13 =</span><input type="number" id="a1_9" data-ans="60" data-stage="apply"></div>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-check" onclick="checkGroup(['a1_1','a1_2','a1_3','a1_4','a1_5','a1_6','a1_7','a1_8','a1_9'], 'fb-a1')">تَحَقَّقْ</button>
+        <div class="feedback" id="fb-a1"></div>
+      </div>
+    </div>
+
+    <!-- Exercise 2 -->
+    <div class="exercise-box">
+      <p><strong>2 - اِحْسُبْ وَأَكْمِلْ.</strong></p>
+      <div class="grid-3">
+        <div class="op-item"><span class="ltr-math">49 - 27 =</span><input type="number" id="a2_1" data-ans="22" data-stage="apply"></div>
+        <div class="op-item"><span class="ltr-math">83 - 52 =</span><input type="number" id="a2_2" data-ans="31" data-stage="apply"></div>
+        <div class="op-item"><span class="ltr-math">56 - 17 =</span><input type="number" id="a2_3" data-ans="39" data-stage="apply"></div>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-check" onclick="checkGroup(['a2_1','a2_2','a2_3'], 'fb-a2')">تَحَقَّقْ</button>
+        <div class="feedback" id="fb-a2"></div>
+      </div>
+    </div>
+
+    <div class="stage-counter" id="counter-apply">✓ الصواب: <span class="c-ok">0</span> | ✗ الخطأ: <span class="c-bad">0</span></div>
+  </section>
+
+  <!-- 3. تَعَلَّمْتُ -->
+  <section class="section-card learn">
+    <div class="section-title">تَعَلَّمْتُ</div>
+    <p class="learn-text">
+      عِنْدَمَا أَطْرَحُ عَدَدًا ذَا رَقْمَيْنِ أَبْدَأُ بِطَرْحِ الْعَشَرَاتِ مِنَ الْعَشَرَاتِ وَبَعْدَ ذَلِكَ أُنْقِصُ الْوَحَدَاتِ مِنَ الْعَدَدِ الْمُتَبَقِّي.
+    </p>
+  </section>
+
+  <!-- 4. أَتَمَرَّنُ -->
+  <section class="section-card practice" id="sec-practice">
+    <div class="section-title">أَتَمَرَّنُ</div>
+    <p style="color:var(--muted); margin-top:0;">الْمَرْجِعُ: الصَّفْحَةُ رَقْمُ 67 مِنْ كِتَابِ التِّلْمِيذِ (كُرَّاسُ الأَنْشِطَةِ ص 46)</p>
+
+    <!-- Practice 1: Cross out 4 tens and 3 ones -->
+    <div class="exercise-box">
+      <p><strong>1 - اُشْطُبْ <span dir="ltr">4</span> عَشَرَاتٍ وَ <span dir="ltr">3</span> وَحَدَاتٍ. أَكْمِلِ الْجَدْوَلَ:</strong></p>
+      <p style="font-size:0.95rem; color:var(--muted);">اُنْقُرْ عَلَى أَعْمِدَةِ الْعَشَرَاتِ وَمُرَبَّعَاتِ الْوَحَدَاتِ لِشَطْبِهَا (يُوجَدُ <span dir="ltr">6</span> عَشَرَاتٍ وَ <span dir="ltr">8</span> وَحَدَاتٍ).</p>
+      <div class="blocks-area">
+        <div class="tens-wrap" id="tens-wrap"></div>
+        <div class="ones-wrap" id="ones-wrap"></div>
+      </div>
+
+      <table class="place-table">
+        <thead>
+          <tr>
+            <th>الْوَحَدَاتُ</th>
+            <th>الْعَشَرَاتُ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="number" id="p1_o" data-ans="5" data-stage="practice" aria-label="الوحدات المتبقية"></td>
+            <td><input type="number" id="p1_t" data-ans="2" data-stage="practice" aria-label="العشرات المتبقية"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="text-align:center; margin-top:8px;">
+        <span>بَقِيَ: </span>
+        <input type="number" id="p1_rem" data-ans="25" data-stage="practice">
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-check" onclick="checkGroup(['p1_t','p1_o','p1_rem'], 'fb-p1')">تَحَقَّقْ</button>
+        <div class="feedback" id="fb-p1"></div>
+      </div>
+    </div>
+
+    <!-- Practice 2: Complete subtractions -->
+    <div class="exercise-box">
+      <p><strong>2 - أَكْمِلْ عَمَلِيَّاتِ الطَّرْحِ:</strong></p>
+      <div class="grid-3">
+        <div class="op-item"><span class="ltr-math">45 - 10 =</span><input type="number" id="p2_1" data-ans="35" data-stage="practice"></div>
+        <div class="op-item"><span class="ltr-math">67 - 20 =</span><input type="number" id="p2_2" data-ans="47" data-stage="practice"></div>
+        <div class="op-item"><span class="ltr-math">86 - 10 =</span><input type="number" id="p2_3" data-ans="76" data-stage="practice"></div>
+
+        <div class="op-item"><span class="ltr-math">45 - 20 =</span><input type="number" id="p2_4" data-ans="25" data-stage="practice"></div>
+        <div class="op-item"><span class="ltr-math">67 - 24 =</span><input type="number" id="p2_5" data-ans="43" data-stage="practice"></div>
+        <div class="op-item"><span class="ltr-math">86 - 50 =</span><input type="number" id="p2_6" data-ans="36" data-stage="practice"></div>
+
+        <div class="op-item"><span class="ltr-math">45 - 23 =</span><input type="number" id="p2_7" data-ans="22" data-stage="practice"></div>
+        <div class="op-item"><span class="ltr-math">67 - 27 =</span><input type="number" id="p2_8" data-ans="40" data-stage="practice"></div>
+        <div class="op-item"><span class="ltr-math">86 - 56 =</span><input type="number" id="p2_9" data-ans="30" data-stage="practice"></div>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-check" onclick="checkGroup(['p2_1','p2_2','p2_3','p2_4','p2_5','p2_6','p2_7','p2_8','p2_9'], 'fb-p2')">تَحَقَّقْ</button>
+        <div class="feedback" id="fb-p2"></div>
+      </div>
+    </div>
+
+    <!-- Practice 3: Perform subtractions -->
+    <div class="exercise-box">
+      <p><strong>3 - أَنْجِزْ عَمَلِيَّاتِ الطَّرْحِ:</strong></p>
+      <div class="grid-3">
+        <div class="op-item"><span class="ltr-math">68 - 45 =</span><input type="number" id="p3_1" data-ans="23" data-stage="practice"></div>
+        <div class="op-item"><span class="ltr-math">57 - 26 =</span><input type="number" id="p3_2" data-ans="31" data-stage="practice"></div>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-check" onclick="checkGroup(['p3_1','p3_2'], 'fb-p3')">تَحَقَّقْ</button>
+        <div class="feedback" id="fb-p3"></div>
+      </div>
+    </div>
+
+    <div class="stage-counter" id="counter-practice">✓ الصواب: <span class="c-ok">0</span> | ✗ الخطأ: <span class="c-bad">0</span></div>
+  </section>
+
+  <!-- 5. أَبْحَثُ -->
+  <section class="section-card search" id="sec-search">
+    <div class="section-title">أَبْحَثُ</div>
+    <div class="exercise-box">
+      <p><strong>كِتَابُ إِيمَانَ فِيهِ <span dir="ltr">85</span> صَفْحَةً، قَرَأَتْ مِنْهُ <span dir="ltr">40</span> صَفْحَةً. كَمْ صَفْحَةً بَقِيَتْ لَهَا لِقِرَاءَتِهَا؟</strong></p>
+      <div style="text-align:center; margin:10px 0;">
+        <span class="ltr-math">85 - 40 = </span>
+        <input type="number" id="s1_ans" data-ans="45" data-stage="search">
+        <span> صَفْحَةً</span>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn-check" onclick="checkGroup(['s1_ans'], 'fb-s1')">تَحَقَّقْ</button>
+        <div class="feedback" id="fb-s1"></div>
+      </div>
+    </div>
+
+    <div class="stage-counter" id="counter-search">✓ الصواب: <span class="c-ok">0</span> | ✗ الخطأ: <span class="c-bad">0</span></div>
+  </section>
+
+  <!-- Final Summary -->
+  <section class="summary-card">
+    <h2 style="margin-top:0;">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+    <div class="pie-container">
+      <svg class="pie-svg" viewBox="0 0 36 36">
+        <path stroke="#e5e7eb" stroke-width="4" fill="none"
+          d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+        <path id="pie-arc" stroke="#2e7d32" stroke-width="4" stroke-dasharray="0, 100" stroke-linecap="round" fill="none"
+          d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+      </svg>
+      <div class="pie-text" id="pie-percent">0%</div>
+    </div>
+    <div class="stats-row">
+      <span class="c-ok">✓ الإِجَابَاتُ الصَّحِيحَةُ: <span id="total-ok">0</span></span>
+      <span class="c-bad">✗ الإِجَابَاتُ الْخَاطِئَةُ: <span id="total-bad">0</span></span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <button class="btn-reset" onclick="resetAll()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+  </section>
+
+  <!-- ========================================
+       زر العودة إلى الفهرس (أُضيف)
+       ======================================== -->
+  <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+
+</div>
+
+<!-- ========================================
+     سكريبت الحماية (أُضيف)
+     ======================================== -->
+<script>
+  const CHANNEL_ID = "-1004461185731";
+
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  async function verifySubscription() {
+    const statusMsg = document.getElementById('sub-status-msg');
+    statusMsg.style.color = "#0288d1";
+    statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+    let userId = null;
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      userId = tg.initDataUnsafe.user.id;
+    }
+
+    if (!userId) {
+      statusMsg.style.color = "#e65100";
+      statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+      return;
+    }
+
+    try {
+      const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.isSubscribed) {
+        statusMsg.style.color = "#2e7d32";
+        statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+        setTimeout(() => {
+          document.getElementById('sub-lock-screen').style.display = 'none';
+        }, 600);
+      } else {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+      }
+    } catch (error) {
+      statusMsg.style.color = "#c62828";
+      statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+    }
+  }
+
+  window.addEventListener('load', () => {
+    verifySubscription();
+  });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي (كما هو دون تغيير)
+     ======================================== -->
+<script>
+  // Build visual base-10 blocks (6 tens, 8 ones)
+  const tensWrap = document.getElementById('tens-wrap');
+  const onesWrap = document.getElementById('ones-wrap');
+  for (let i = 0; i < 6; i++) {
+    const rod = document.createElement('div');
+    rod.className = 'ten-rod';
+    rod.title = 'عشرة';
+    rod.onclick = () => rod.classList.toggle('crossed');
+    tensWrap.appendChild(rod);
+  }
+  for (let i = 0; i < 8; i++) {
+    const cube = document.createElement('div');
+    cube.className = 'one-cube';
+    cube.title = 'وحدة';
+    cube.onclick = () => cube.classList.toggle('crossed');
+    onesWrap.appendChild(cube);
+  }
+
+  function checkGroup(ids, feedbackId) {
+    let allOk = true;
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      const val = el.value.trim();
+      const ans = el.getAttribute('data-ans');
+      el.classList.remove('correct', 'incorrect');
+      if (val !== '' && Number(val) === Number(ans)) {
+        el.classList.add('correct');
+      } else {
+        el.classList.add('incorrect');
+        allOk = false;
+      }
+    });
+
+    const fb = document.getElementById(feedbackId);
+    if (allOk) {
+      fb.textContent = 'أَحْسَنْتَ! جَمِيعُ إِجَابَاتِكَ صَحِيحَةٌ.';
+      fb.className = 'feedback ok';
+    } else {
+      fb.textContent = 'تَحَقَّقْ مِنَ الْخَانَاتِ الْحَمْرَاءِ وَحَاوِلْ مَرَّةً أُخْرَى.';
+      fb.className = 'feedback bad';
+    }
+    updateCounters();
+  }
+
+  function updateCounters() {
+    const stages = ['discover', 'apply', 'practice', 'search'];
+    let totalOk = 0;
+    let totalBad = 0;
+
+    stages.forEach(stage => {
+      const inputs = document.querySelectorAll(`input[data-stage="${stage}"]`);
+      let ok = 0, bad = 0;
+      inputs.forEach(inp => {
+        if (inp.classList.contains('correct')) ok++;
+        else if (inp.classList.contains('incorrect')) bad++;
+      });
+      totalOk += ok;
+      totalBad += bad;
+      const counter = document.getElementById(`counter-${stage}`);
+      if (counter) {
+        counter.innerHTML = `✓ الصواب: <span class="c-ok">${ok}</span> | ✗ الخطأ: <span class="c-bad">${bad}</span>`;
+      }
+    });
+
+    const totalAllInputs = document.querySelectorAll('input[data-ans]').length;
+    const attempted = totalOk + totalBad;
+    let pct = 0;
+    if (attempted > 0) {
+      pct = Math.round((totalOk / attempted) * 100);
+      if (pct > 100) pct = 100;
+    }
+
+    document.getElementById('total-ok').textContent = totalOk;
+    document.getElementById('total-bad').textContent = totalBad;
+    document.getElementById('pie-percent').textContent = pct + '%';
+    document.getElementById('pie-arc').setAttribute('stroke-dasharray', `${pct}, 100`);
+    document.getElementById('progress-fill').style.width = `${Math.min(100, Math.round((totalOk / totalAllInputs) * 100))}%`;
+  }
+
+  function resetAll() {
+    document.querySelectorAll('input[data-ans]').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('correct', 'incorrect');
+    });
+    document.querySelectorAll('.feedback').forEach(fb => {
+      fb.textContent = '';
+      fb.className = 'feedback';
+    });
+    document.querySelectorAll('.ten-rod, .one-cube').forEach(b => b.classList.remove('crossed'));
+    updateCounters();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
