@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدَّرْسُ 43 : قِيَاسُ الْمُدَدِ</title>
+  <!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --discover: #059669;
+      --discover-bg: #ecfdf5;
+      --achieve: #d97706;
+      --achieve-bg: #fffbeb;
+      --learn: #7c3aed;
+      --learn-bg: #f5f3ff;
+      --practice: #2563eb;
+      --practice-bg: #eff6ff;
+      --search: #15803d;
+      --search-bg: #f0fdf4;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #cbd5e1;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', Tahoma, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg-page) 220px);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    /* Strict LTR for numbers and math equations */
+    .ltr {
+      direction: ltr;
+      display: inline-block;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lesson-header::after {
+      content: "";
+      position: absolute;
+      left: -30px;
+      bottom: -40px;
+      width: 140px;
+      height: 140px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .lesson-badge {
+      background: #ffffff;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 2rem;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+      border: 4px solid #bae6fd;
+    }
+
+    .lesson-title-wrap {
+      flex: 1;
+    }
+
+    .lesson-sub {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-size: 1.9rem;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+
+    /* Section Cards */
+    .station {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      border: 2px solid #e2e8f0;
+      transition: opacity 0.3s ease;
+    }
+
+    .station-discover { border-top: 6px solid var(--discover); }
+    .station-achieve  { border-top: 6px solid var(--achieve); }
+    .station-learn    { border-top: 6px solid var(--learn); background: var(--learn-bg); }
+    .station-practice { border-top: 6px solid var(--practice); }
+    .station-search   { border-top: 6px solid var(--search); }
+
+    .station-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #cbd5e1;
+    }
+
+    .station-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 16px;
+      border-radius: 999px;
+    }
+
+    .station-discover .station-title { background: var(--discover-bg); color: var(--discover); }
+    .station-achieve .station-title  { background: var(--achieve-bg); color: var(--achieve); }
+    .station-learn .station-title    { background: #ede9fe; color: var(--learn); }
+    .station-practice .station-title { background: var(--practice-bg); color: var(--practice); }
+    .station-search .station-title   { background: var(--search-bg); color: var(--search); }
+
+    .station-ref {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 4px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Exercise Blocks & Sequential Lock */
+    .exercise-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .exercise-box.locked {
+      opacity: 0.55;
+      pointer-events: none;
+      filter: grayscale(0.25);
+    }
+
+    .lock-banner {
+      display: none;
+      background: #334155;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .exercise-box.locked .lock-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ex-instruction {
+      font-weight: 800;
+      font-size: 1.12rem;
+      margin: 0 0 14px;
+      color: #0f172a;
+    }
+
+    .ex-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 900;
+      margin-left: 8px;
+      font-size: 1rem;
+    }
+
+    /* Inputs & Selects */
+    input.math-input, select.math-select {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-align: center;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 2px 6px;
+      background: #fff;
+      color: #0f172a;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    input.math-input {
+      width: 72px;
+      height: 42px;
+    }
+
+    select.math-select {
+      min-width: 118px;
+      height: 42px;
+      cursor: pointer;
+    }
+
+    input.math-input:focus, select.math-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Single-attempt Locked States */
+    .state-correct {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+      pointer-events: none;
+    }
+
+    .state-wrong {
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: var(--wrong-text) !important;
+      pointer-events: none;
+    }
+
+    .frozen {
+      pointer-events: none;
+    }
+
+    .correction-hint {
+      display: inline-block;
+      margin-right: 4px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--correct-border);
+      background: #f0fdf4;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid #86efac;
+      vertical-align: middle;
+    }
+
+    /* Interactive Clock Wrapper (Discover 1) */
+    .clock-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 18px auto 12px;
+      width: 100%;
+    }
+
+    .clock-ring-container {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+
+    .clock-ring-container svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .outer-min-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .min-static-badge {
+      width: 44px;
+      height: 34px;
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #14532d;
+      font-weight: 900;
+      font-size: 1rem;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .min-clock-input {
+      width: 46px !important;
+      height: 34px !important;
+      font-size: 0.98rem !important;
+      padding: 0 !important;
+      border-radius: 9px !important;
+      direction: ltr;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .clock-mini-hint {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #15803d;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 5px;
+      padding: 0 4px;
+      line-height: 1.25;
+      margin-top: 2px;
+      direction: ltr;
+    }
+
+    /* Rule / Fact Cards */
+    .fact-card {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-top: 14px;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.08);
+    }
+
+    .fact-note {
+      font-size: 0.96rem;
+      color: #0369a1;
+      font-weight: 700;
+      margin-top: 8px;
+      text-align: center;
+      background: #e0f2fe;
+      padding: 6px 14px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    /* Fill-in Rows */
+    .fill-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .fill-row {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .solved-pill {
+      display: inline-block;
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #14532d;
+      padding: 2px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    /* Learn Card */
+    .learn-content {
+      background: #ffffff;
+      border: 3px solid #8b5cf6;
+      border-radius: 16px;
+      padding: 20px 24px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      text-align: center;
+      color: #1e1b4b;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.12);
+    }
+
+    /* Two Clocks Grid (Practice 2) */
+    .clocks-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .clock-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .clock-card svg {
+      width: 190px;
+      height: 190px;
+      max-width: 100%;
+    }
+
+    .clock-caption {
+      font-weight: 800;
+      font-size: 1.08rem;
+      line-height: 2;
+      color: #0f172a;
+    }
+
+    /* Search Checkbox (X) Options */
+    .search-problem {
+      background: #ffffff;
+      border: 2px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .search-problem-text {
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: #0f172a;
+      margin: 0 0 12px;
+    }
+
+    .xbox-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .xbox-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.06rem;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .xbox-option:hover:not(:disabled) {
+      border-color: var(--search);
+      background: #f0fdf4;
+    }
+
+    .xbox-frame {
+      width: 30px;
+      height: 30px;
+      border: 2.5px solid #475569;
+      border-radius: 7px;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0369a1;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .xbox-option.selected {
+      background: #e0f2fe;
+      border-color: var(--primary);
+    }
+
+    .xbox-option.selected .xbox-frame {
+      border-color: var(--primary-dark);
+      background: #ffffff;
+    }
+
+    .xbox-option.selected .xbox-frame::after {
+      content: "X";
+    }
+
+    .xbox-option.state-correct .xbox-frame {
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .xbox-option.state-wrong .xbox-frame {
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    /* Action Buttons */
+    .btn-check {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+      transition: transform 0.15s ease, opacity 0.2s;
+      margin-top: 14px;
+    }
+
+    .btn-check:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-check:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .feedback-msg.show {
+      display: block;
+    }
+
+    .feedback-msg.ok {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1px solid var(--correct-border);
+    }
+
+    .feedback-msg.err {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1px solid var(--wrong-border);
+    }
+
+    /* Station Counter */
+    .station-counter {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .cnt-ok { color: #15803d; }
+    .cnt-err { color: #b91c1c; }
+
+    /* Final Evaluation Report with True Circular Pie Chart */
+    .report-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 3px solid #0284c7;
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.15);
+      margin-top: 32px;
+    }
+
+    .report-title {
+      margin: 0 0 20px;
+      text-align: center;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #0369a1;
+    }
+
+    .report-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .pie-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pie-circle {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: conic-gradient(#16a34a 0deg, #e2e8f0 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      border: 4px solid #ffffff;
+      transition: background 0.5s ease;
+    }
+
+    .pie-inner {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .pie-percent {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .pie-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .pie-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .stats-panel {
+      flex: 1;
+      min-width: 260px;
+      max-width: 460px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 18px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0;
+      border: 1px solid #cbd5e1;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      transition: width 0.4s ease;
+    }
+
+    .btn-reset {
+      background: linear-gradient(135deg, #475569, #1e293b);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 24px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
+    }
+
+    .btn-reset:hover {
+      opacity: 0.92;
+    }
+
+    @media (max-width: 640px) {
+      .lesson-title { font-size: 1.45rem; }
+      .lesson-badge { width: 54px; height: 54px; font-size: 1.6rem; }
+      .station { padding: 16px 14px; }
+      .clock-ring-container { width: 290px; height: 290px; }
+      .min-static-badge { width: 38px; height: 30px; font-size: 0.9rem; }
+      .min-clock-input { width: 40px !important; height: 30px !important; font-size: 0.88rem !important; }
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري (أُضيفت)
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* زر العودة إلى الفهرس (أُضيف) */
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto 10px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري (أُضيفت)
+     ======================================== -->
+<div id="sub-lock-screen">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+    <div class="lock-desc">
+      لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+    </div>
+    <a href="https://t.me/c/4461185731" target="_blank" class="btn-channel" id="channel-link">
+      📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+    </a>
+    <button class="btn-check-sub" onclick="verifySubscription()">
+      ✅ تَأْكِيدُ الاِشْتِرَاكِ
+    </button>
+    <div id="sub-status-msg" class="sub-status-msg"></div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- رأس الدرس -->
+  <header class="lesson-header">
+    <div class="lesson-badge"><span class="ltr">43</span></div>
+    <div class="lesson-title-wrap">
+      <div class="lesson-sub">الرِّيَاضِيَّاتُ – السَّنَةُ الثَّانِيَةُ ابْتِدَائِي</div>
+      <h1 class="lesson-title">قِيَاسُ الْمُدَدِ</h1>
+    </div>
+  </header>
+
+  <!-- ==================== 1. أَكْتَشِفُ ==================== -->
+  <section class="station station-discover" id="station-discover">
+    <div class="station-header">
+      <h2 class="station-title">🔍 أَكْتَشِفُ</h2>
+      <span class="station-ref">كِتَابُ التِّلْمِيذِ – صَفْحَةُ <span class="ltr">68</span></span>
+    </div>
+
+    <!-- أكتشف - تمرين 1 -->
+    <div class="exercise-box" id="ex-disc-1">
+      <div class="lock-banner">🔒 أَتْمِمِ التَّمْرِينَ السَّابِقَ أَوَّلًا</div>
+      <p class="ex-instruction">
+        <span class="ex-num">1</span>
+        يَنْتَقِلُ عَقْرَبُ السَّاعَةِ الْكَبِيرُ تَدْرِيجَةً وَاحِدَةً كُلَّ <span class="ltr">5</span> دَقَائِقَ.
+        لَاحِظْ أَيْنَ كَتَبَ رَائِدُ الدَّقَائِقَ الْمُوَافِقَةَ لِلتَّدْرِيجَاتِ الثَّلَاثِ الْأُولَى.
+        <br><strong>أَكْمِلْ عَلَى الرَّسْمِ الْمُقَابِلِ:</strong>
+      </p>
+
+      <!-- الساعة التفاعلية -->
+      <div class="clock-stage">
+        <div class="clock-ring-container" id="discover-clock-wrap">
+          <svg id="discover-clock-svg" viewBox="0 0 260 260" aria-label="ساعة تفاعلية لتحديد الدقائق"></svg>
+          <!-- سيتم إضافة بطاقات وخانات الدقائق حول الساعة بواسطة JavaScript -->
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="fact-note">يُكْمِلُ عَقْرَبُ السَّاعَةِ الْكَبِيرُ دَوْرَةً وَاحِدَةً خِلَالَ سَاعَةٍ</div>
+      </div>
+
+      <div class="fact-card">
+        <div style="margin-bottom:8px; color:#0f172a;">أَكْمِلِ الْبِطَاقَةَ بِالْعَدَدِ الْمُنَاسِبِ:</div>
+        <span class="ltr">1</span> سَاعَةٌ <span class="ltr">=</span>
+        <input type="number" id="d1-hour-min" class="math-input ltr" inputmode="numeric" />
+        دَقِيقَةً
+      </div>
+
+      <button type="button" class="btn-check" id="btn-disc-1" onclick="checkDisc1()">تَحَقَّقْ مِنَ الْإِجَابَةِ ✓</button>
+      <div class="feedback-msg" id="fb-disc-1"></div>
+    </div>
+
+    <!-- أكتشف - تمرين 2 -->
+    <div class="exercise-box locked" id="ex-disc-2">
+      <div class="lock-banner">🔒 أَتْمِمِ التَّمْرِينَ السَّابِقَ أَوَّلًا</div>
+      <p class="ex-instruction">
+        <span class="ex-num">2</span>
+        يَدُورُ عَقْرَبُ السَّاعَةِ الصَّغِيرُ دَوْرَتَيْنِ خِلَالَ يَوْمٍ.
+      </p>
+
+      <div class="fill-list">
+        <div class="fill-row" style="justify-content:center;">
+          يُكْمِلُ عَقْرَبُ السَّاعَةِ الصَّغِيرُ دَوْرَةً خِلَالَ
+          <input type="number" id="d2-cycle-hours" class="math-input ltr" inputmode="numeric" />
+          سَاعَةً.
+        </div>
+      </div>
+
+      <div class="fact-card">
+        <div style="margin-bottom:8px; color:#0f172a;">أَكْمِلِ الْبِطَاقَةَ بِالْعَدَدِ الْمُنَاسِبِ:</div>
+        <span class="ltr">1</span> يَوْمٌ <span class="ltr">=</span>
+        <input type="number" id="d2-day-hours" class="math-input ltr" inputmode="numeric" />
+        سَاعَةً
+      </div>
+
+      <button type="button" class="btn-check" id="btn-disc-2" onclick="checkDisc2()">تَحَقَّقْ مِنَ الْإِجَابَةِ ✓</button>
+      <div class="feedback-msg" id="fb-disc-2"></div>
+    </div>
+
+    <div class="station-counter" id="cnt-discover">
+      <span class="cnt-ok">✓ الصَّوَابُ: 0</span>
+      <span class="cnt-err">✗ الْخَطَأُ: 0</span>
+    </div>
+  </section>
+
+  <!-- ==================== 2. أُنْجِزُ ==================== -->
+  <section class="station station-achieve" id="station-achieve">
+    <div class="station-header">
+      <h2 class="station-title">✏️ أُنْجِزُ</h2>
+      <span class="station-ref">كِتَابُ التِّلْمِيذِ – صَفْحَةُ <span class="ltr">68</span></span>
+    </div>
+
+    <!-- أنجز - تمرين 1 -->
+    <div class="exercise-box locked" id="ex-ach-1">
+      <div class="lock-banner">🔒 أَتْمِمِ التَّمْرِينَ السَّابِقَ أَوَّلًا</div>
+      <p class="ex-instruction">
+        <span class="ex-num">1</span>
+        أَكْمِلْ بِسَاعَاتٍ أَوْ دَقَائِقَ أَوْ أَيَّامٍ:
+      </p>
+
+      <div class="fill-list">
+        <div class="fill-row">
+          ▪ أَذْهَبُ إِلَى الْمَدْرَسَةِ <span class="ltr">5</span>
+          <select id="a1-1" class="math-select">
+            <option value="">-- اخْتَرْ --</option>
+            <option value="ساعات">سَاعَاتٍ</option>
+            <option value="دقائق">دَقَائِقَ</option>
+            <option value="أيام">أَيَّامٍ</option>
+          </select>
+          فِي الْأُسْبُوعِ.
+        </div>
+        <div class="fill-row">
+          ▪ أَدْرُسُ فِي الْفَتْرَةِ الصَّبَاحِيَّةِ <span class="ltr">3</span>
+          <select id="a1-2" class="math-select">
+            <option value="">-- اخْتَرْ --</option>
+            <option value="ساعات">سَاعَاتٍ</option>
+            <option value="دقائق">دَقَائِقَ</option>
+            <option value="أيام">أَيَّامٍ</option>
+          </select>.
+        </div>
+        <div class="fill-row">
+          ▪ تَتَخَلَّلُهَا اسْتِرَاحَةٌ تَدُومُ <span class="ltr">15</span>
+          <select id="a1-3" class="math-select">
+            <option value="">-- اخْتَرْ --</option>
+            <option value="ساعات">سَاعَاتٍ</option>
+            <option value="دقائق">دَقَائِقَ</option>
+            <option value="أيام">أَيَّامٍ</option>
+          </select>.
+        </div>
+      </div>
+
+      <button type="button" class="btn-check" id="btn-ach-1" onclick="checkAch1()">تَحَقَّقْ مِنَ الْإِجَابَةِ ✓</button>
+      <div class="feedback-msg" id="fb-ach-1"></div>
+    </div>
+
+    <!-- أنجز - تمرين 2 -->
+    <div class="exercise-box locked" id="ex-ach-2">
+      <div class="lock-banner">🔒 أَتْمِمِ التَّمْرِينَ السَّابِقَ أَوَّلًا</div>
+      <p class="ex-instruction">
+        <span class="ex-num">2</span>
+        أَكْمِلْ بِالْعَدَدِ الْمُنَاسِبِ:
+      </p>
+
+      <div class="fill-list">
+        <div class="fill-row">
+          ▪ نِصْفُ سَاعَةٍ <span class="ltr">=</span>
+          <input type="number" id="a2-1" class="math-input ltr" inputmode="numeric" />
+          دَقِيقَةً
+        </div>
+        <div class="fill-row">
+          ▪ <span class="ltr">3</span> سَاعَاتٍ <span class="ltr">=</span>
+          <input type="number" id="a2-2" class="math-input ltr" inputmode="numeric" />
+          دَقِيقَةً
+        </div>
+        <div class="fill-row">
+          ▪ يَوْمَانِ <span class="ltr">=</span>
+          <input type="number" id="a2-3" class="math-input ltr" inputmode="numeric" />
+          سَاعَةً
+        </div>
+      </div>
+
+      <button type="button" class="btn-check" id="btn-ach-2" onclick="checkAch2()">تَحَقَّقْ مِنَ الْإِجَابَةِ ✓</button>
+      <div class="feedback-msg" id="fb-ach-2"></div>
+    </div>
+
+    <div class="station-counter" id="cnt-achieve">
+      <span class="cnt-ok">✓ الصَّوَابُ: 0</span>
+      <span class="cnt-err">✗ الْخَطَأُ: 0</span>
+    </div>
+  </section>
+
+  <!-- ==================== 3. تَعَلَّمْتُ ==================== -->
+  <section class="station station-learn">
+    <div class="station-header">
+      <h2 class="station-title">💡 تَعَلَّمْتُ</h2>
+      <span class="station-ref">الْقَاعِدَةُ الْمَدْرَسِيَّةُ</span>
+    </div>
+    <div class="learn-content">
+      فِي السَّاعَةِ <span class="ltr">60</span> دَقِيقَةً، وَفِي الْيَوْمِ <span class="ltr">24</span> سَاعَةً.
+    </div>
+  </section>
+
+  <!-- ==================== 4. أَتَمَرَّنُ ==================== -->
+  <section class="station station-practice" id="station-practice">
+    <div class="station-header">
+      <h2 class="station-title">📝 أَتَمَرَّنُ</h2>
+      <span class="station-ref">كُرَّاسُ الْأَنْشِطَةِ – صَفْحَةُ <span class="ltr">47</span></span>
+    </div>
+
+    <!-- أتمرن - تمرين 1 -->
+    <div class="exercise-box locked" id="ex-prac-1">
+      <div class="lock-banner">🔒 أَتْمِمِ التَّمْرِينَ السَّابِقَ أَوَّلًا</div>
+      <p class="ex-instruction">
+        <span class="ex-num">1</span>
+        أَكْمِلْ بِإِحْدَى الْكَلِمَاتِ: يَوْمًا، سَاعَةً، دَقِيقَةً.
+      </p>
+
+      <div class="fill-list">
+        <div class="fill-row" style="background:#f0fdf4; border-color:#86efac;">
+          ▪ يَدُورُ عَقْرَبُ السَّاعَةِ الصَّغِيرُ دَوْرَتَيْنِ كَامِلَتَيْنِ خِلَالَ
+          <span class="solved-pill">يَوْمًا</span>
+          <span style="font-size:0.86rem; color:#15803d;">(مِثَالٌ مَحْلُولٌ)</span>
+        </div>
+        <div class="fill-row">
+          ▪ يُوجَدُ فِي يَوْمٍ وَاحِدٍ <span class="ltr">24</span>
+          <select id="p1-1" class="math-select">
+            <option value="">-- اخْتَرْ --</option>
+            <option value="يوما">يَوْمًا</option>
+            <option value="ساعة">سَاعَةً</option>
+            <option value="دقيقة">دَقِيقَةً</option>
+          </select>.
+        </div>
+        <div class="fill-row">
+          ▪ لِتَشْكِيلِ سَاعَةٍ وَاحِدَةٍ يَلْزَمُ <span class="ltr">60</span>
+          <select id="p1-2" class="math-select">
+            <option value="">-- اخْتَرْ --</option>
+            <option value="يوما">يَوْمًا</option>
+            <option value="ساعة">سَاعَةً</option>
+            <option value="دقيقة">دَقِيقَةً</option>
+          </select>.
+        </div>
+        <div class="fill-row">
+          ▪ تُشَكِّلُ <span class="ltr">24</span> سَاعَةً
+          <select id="p1-3" class="math-select">
+            <option value="">-- اخْتَرْ --</option>
+            <option value="يوما">يَوْمًا</option>
+            <option value="ساعة">سَاعَةً</option>
+            <option value="دقيقة">دَقِيقَةً</option>
+          </select>.
+        </div>
+      </div>
+
+      <button type="button" class="btn-check" id="btn-prac-1" onclick="checkPrac1()">تَحَقَّقْ مِنَ الْإِجَابَةِ ✓</button>
+      <div class="feedback-msg" id="fb-prac-1"></div>
+    </div>
+
+    <!-- أتمرن - تمرين 2 -->
+    <div class="exercise-box locked" id="ex-prac-2">
+      <div class="lock-banner">🔒 أَتْمِمِ التَّمْرِينَ السَّابِقَ أَوَّلًا</div>
+      <p class="ex-instruction">
+        <span class="ex-num">2</span>
+        أَكْمِلْ بِالْعَدَدِ الْمُنَاسِبِ:
+      </p>
+
+      <div class="clocks-pair-grid">
+        <!-- الساعة أ: 2:15 -->
+        <div class="clock-card">
+          <svg id="practice-clock-a" viewBox="0 0 220 220" aria-label="ساعة تشير إلى الساعة 2 و 15 دقيقة"></svg>
+          <div class="clock-caption">
+            يُشِيرُ عَقْرَبَا هَذِهِ السَّاعَةِ إِلَى
+            <input type="number" id="p2-ca-h" class="math-input ltr" style="width:60px;" inputmode="numeric" />
+            سَاعَةً وَ
+            <input type="number" id="p2-ca-m" class="math-input ltr" style="width:60px;" inputmode="numeric" />
+            دَقِيقَةً.
+          </div>
+        </div>
+
+        <!-- الساعة ب: العقرب الكبير على 9 (45 دقيقة) -->
+        <div class="clock-card">
+          <svg id="practice-clock-b" viewBox="0 0 220 220" aria-label="ساعة يشير عقربها الكبير إلى 45 دقيقة"></svg>
+          <div class="clock-caption">
+            يُشِيرُ الْعَقْرَبُ الْكَبِيرُ لِهَذِهِ السَّاعَةِ إِلَى
+            <input type="number" id="p2-cb-m" class="math-input ltr" style="width:64px;" inputmode="numeric" />
+            دَقِيقَةً.
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-check" id="btn-prac-2" onclick="checkPrac2()">تَحَقَّقْ مِنَ الْإِجَابَةِ ✓</button>
+      <div class="feedback-msg" id="fb-prac-2"></div>
+    </div>
+
+    <div class="station-counter" id="cnt-practice">
+      <span class="cnt-ok">✓ الصَّوَابُ: 0</span>
+      <span class="cnt-err">✗ الْخَطَأُ: 0</span>
+    </div>
+  </section>
+
+  <!-- ==================== 5. أَبْحَثُ ==================== -->
+  <section class="station station-search" id="station-search">
+    <div class="station-header">
+      <h2 class="station-title">🧩 أَبْحَثُ</h2>
+      <span class="station-ref">كُرَّاسُ الْأَنْشِطَةِ – صَفْحَةُ <span class="ltr">47</span></span>
+    </div>
+
+    <div class="exercise-box locked" id="ex-search-1">
+      <div class="lock-banner">🔒 أَتْمِمِ التَّمْرِينَ السَّابِقَ أَوَّلًا</div>
+      <p class="ex-instruction">
+        ضَعِ الْإِشَارَةَ (<span class="ltr">X</span>) فِي الْإِطَارِ الْمُنَاسِبِ:
+      </p>
+
+      <!-- الوضعية 1 -->
+      <div class="search-problem">
+        <p class="search-problem-text">
+          ▪ أَنْهَى الْفَارِسُ السِّبَاقَ خِلَالَ <span class="ltr">50</span> دَقِيقَةً. جَرَى الْفَارِسُ:
+        </p>
+        <div class="xbox-options" id="s1-group">
+          <button type="button" class="xbox-option" data-val="less" onclick="selectXBox(this)">
+            <span class="xbox-frame" aria-hidden="true"></span>
+            <span>أَقَلَّ مِنْ سَاعَةٍ</span>
+          </button>
+          <button type="button" class="xbox-option" data-val="more" onclick="selectXBox(this)">
+            <span class="xbox-frame" aria-hidden="true"></span>
+            <span>أَكْثَرَ مِنْ سَاعَةٍ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- الوضعية 2 -->
+      <div class="search-problem">
+        <p class="search-problem-text">
+          ▪ الْمُدَّةُ الزَّمَنِيَّةُ لِلرُّسُومِ الْمُتَحَرِّكَةِ <span class="ltr">35</span> دَقِيقَةً. إِنَّهَا تَدُومُ:
+        </p>
+        <div class="xbox-options" id="s2-group">
+          <button type="button" class="xbox-option" data-val="less" onclick="selectXBox(this)">
+            <span class="xbox-frame" aria-hidden="true"></span>
+            <span>أَقَلَّ مِنْ نِصْفِ سَاعَةٍ</span>
+          </button>
+          <button type="button" class="xbox-option" data-val="more" onclick="selectXBox(this)">
+            <span class="xbox-frame" aria-hidden="true"></span>
+            <span>أَكْثَرَ مِنْ نِصْفِ سَاعَةٍ</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-check" id="btn-search-1" onclick="checkSearch1()">تَحَقَّقْ مِنَ الْإِجَابَةِ ✓</button>
+      <div class="feedback-msg" id="fb-search-1"></div>
+    </div>
+
+    <div class="station-counter" id="cnt-search">
+      <span class="cnt-ok">✓ الصَّوَابُ: 0</span>
+      <span class="cnt-err">✗ الْخَطَأُ: 0</span>
+    </div>
+  </section>
+
+  <!-- ==================== 6. حَصِيلَةُ الدَّرْسِ ==================== -->
+  <section class="report-card" id="final-report">
+    <h2 class="report-title">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+
+    <div class="report-body">
+      <div class="pie-wrapper">
+        <div class="pie-circle" id="pie-chart">
+          <div class="pie-inner">
+            <span class="pie-percent ltr" id="pie-percent-text">0%</span>
+            <span class="pie-label">نِسْبَةُ النَّجَاحِ</span>
+          </div>
+        </div>
+        <div class="pie-legend">
+          <span><i class="legend-dot" style="background:#16a34a;"></i>صَحِيحَةٌ</span>
+          <span><i class="legend-dot" style="background:#dc2626;"></i>خَاطِئَةٌ</span>
+        </div>
+      </div>
+
+      <div class="stats-panel">
+        <div class="stat-row">
+          <span>✓ مَجْمُوعُ الْإِجَابَاتِ الصَّحِيحَةِ :</span>
+          <span class="cnt-ok ltr" id="total-ok">0</span>
+        </div>
+        <div class="stat-row">
+          <span>✗ مَجْمُوعُ الْإِجَابَاتِ الْخَاطِئَةِ :</span>
+          <span class="cnt-err ltr" id="total-err">0</span>
+        </div>
+        <div class="stat-row">
+          <span>🎯 النِّسْبَةُ الْمِئَوِيَّةُ لِلنَّجَاحِ :</span>
+          <span class="ltr" id="total-pct" style="color:#0369a1;">0%</span>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+
+        <button type="button" class="btn-reset" onclick="resetAll()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       زر العودة إلى الفهرس (أُضيف)
+       ======================================== -->
+  <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+</div>
+
+<!-- ========================================
+     سكريبت الحماية (أُضيف)
+     ======================================== -->
+<script>
+  const CHANNEL_ID = "-1004461185731";
+
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  async function verifySubscription() {
+    const statusMsg = document.getElementById('sub-status-msg');
+    statusMsg.style.color = "#0288d1";
+    statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+    let userId = null;
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      userId = tg.initDataUnsafe.user.id;
+    }
+
+    if (!userId) {
+      statusMsg.style.color = "#e65100";
+      statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+      return;
+    }
+
+    try {
+      const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.isSubscribed) {
+        statusMsg.style.color = "#2e7d32";
+        statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+        setTimeout(() => {
+          document.getElementById('sub-lock-screen').style.display = 'none';
+        }, 600);
+      } else {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+      }
+    } catch (error) {
+      statusMsg.style.color = "#c62828";
+      statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+    }
+  }
+
+  window.addEventListener('load', () => {
+    verifySubscription();
+  });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي (كما هو دون تغيير)
+     ======================================== -->
+<script>
+  const TOTAL_QUESTIONS = 26;
+
+  const scores = {
+    discover: { ok: 0, err: 0 },
+    achieve:  { ok: 0, err: 0 },
+    practice: { ok: 0, err: 0 },
+    search:   { ok: 0, err: 0 }
+  };
+
+  /* -------------------- رسم الساعات التفاعلية (SVG) -------------------- */
+  function createSvgEl(tag, attrs = {}) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, v);
+    }
+    return el;
+  }
+
+  function drawAnalogClock(svgId, hourVal, minuteVal, options = {}) {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    svg.innerHTML = '';
+
+    const cx = options.cx ?? 110;
+    const cy = options.cy ?? 110;
+    const r = options.r ?? 88;
+    const borderColor = options.borderColor ?? '#0284c7';
+
+    // الإطار الخارجي
+    svg.appendChild(createSvgEl('circle', {
+      cx, cy, r,
+      fill: '#ffffff',
+      stroke: borderColor,
+      'stroke-width': 7
+    }));
+
+    // تدريجات الساعات والدقائق
+    for (let i = 0; i < 60; i++) {
+      const angle = (i * 6 - 90) * (Math.PI / 180);
+      const isHour = i % 5 === 0;
+      const innerR = isHour ? r - 11 : r - 6;
+      const outerR = r - 3;
+      svg.appendChild(createSvgEl('line', {
+        x1: cx + innerR * Math.cos(angle),
+        y1: cy + innerR * Math.sin(angle),
+        x2: cx + outerR * Math.cos(angle),
+        y2: cy + outerR * Math.sin(angle),
+        stroke: isHour ? '#0f172a' : '#94a3b8',
+        'stroke-width': isHour ? 3 : 1.5,
+        'stroke-linecap': 'round'
+      }));
+    }
+
+    // الأرقام من 1 إلى 12
+    const numR = r - 24;
+    for (let h = 1; h <= 12; h++) {
+      const angle = (h * 30 - 90) * (Math.PI / 180);
+      const txt = createSvgEl('text', {
+        x: cx + numR * Math.cos(angle),
+        y: cy + numR * Math.sin(angle) + 5.5,
+        'text-anchor': 'middle',
+        fill: '#0f172a',
+        'font-family': 'Cairo, sans-serif',
+        'font-weight': '900',
+        'font-size': options.fontSize ?? 16
+      });
+      txt.textContent = h;
+      svg.appendChild(txt);
+    }
+
+    // العقرب الصغير (الساعات)
+    const hourAngle = (((hourVal % 12) + minuteVal / 60) * 30 - 90) * (Math.PI / 180);
+    const hLen = r * 0.48;
+    svg.appendChild(createSvgEl('line', {
+      x1: cx, y1: cy,
+      x2: cx + hLen * Math.cos(hourAngle),
+      y2: cy + hLen * Math.sin(hourAngle),
+      stroke: '#dc2626',
+      'stroke-width': 6,
+      'stroke-linecap': 'round'
+    }));
+
+    // العقرب الكبير (الدقائق)
+    const minAngle = (minuteVal * 6 - 90) * (Math.PI / 180);
+    const mLen = r * 0.72;
+    svg.appendChild(createSvgEl('line', {
+      x1: cx, y1: cy,
+      x2: cx + mLen * Math.cos(minAngle),
+      y2: cy + mLen * Math.sin(minAngle),
+      stroke: '#0284c7',
+      'stroke-width': 4,
+      'stroke-linecap': 'round'
+    }));
+
+    // مركز الساعة
+    svg.appendChild(createSvgEl('circle', {
+      cx, cy, r: 6,
+      fill: '#0f172a',
+      stroke: '#ffffff',
+      'stroke-width': 2
+    }));
+  }
+
+  function buildDiscoverClock() {
+    drawAnalogClock('discover-clock-svg', 12, 15, {
+      cx: 130,
+      cy: 130,
+      r: 82,
+      borderColor: '#059669',
+      fontSize: 15
+    });
+
+    const wrap = document.getElementById('discover-clock-wrap');
+    const preFilled = { 1: 5, 2: 10, 3: 15 };
+    const ringRadiusPct = 42.5;
+
+    for (let h = 1; h <= 12; h++) {
+      const angle = (h * 30 - 90) * (Math.PI / 180);
+      const xPct = 50 + ringRadiusPct * Math.cos(angle);
+      const yPct = 50 + ringRadiusPct * Math.sin(angle);
+
+      const node = document.createElement('div');
+      node.className = 'outer-min-node';
+      node.style.left = `${xPct}%`;
+      node.style.top = `${yPct}%`;
+
+      if (preFilled[h]) {
+        const badge = document.createElement('div');
+        badge.className = 'min-static-badge';
+        badge.textContent = preFilled[h];
+        node.appendChild(badge);
+      } else {
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.id = `d1-m-${h}`;
+        input.className = 'math-input min-clock-input';
+        input.setAttribute('inputmode', 'numeric');
+        input.setAttribute('aria-label', `الدقائق عند الرقم ${h}`);
+        node.appendChild(input);
+      }
+      wrap.appendChild(node);
+    }
+  }
+
+  // بناء الساعات عند تحميل الصفحة
+  buildDiscoverClock();
+  drawAnalogClock('practice-clock-a', 2, 15, { cx: 110, cy: 110, r: 88, borderColor: '#2563eb' });
+  drawAnalogClock('practice-clock-b', 12, 45, { cx: 110, cy: 110, r: 88, borderColor: '#059669' });
+
+  /* -------------------- أدوات التقييم والمساعدة -------------------- */
+  function selectXBox(btn) {
+    const group = btn.parentElement;
+    if (!group || group.classList.contains('frozen') || btn.disabled) return;
+    group.querySelectorAll('.xbox-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function parseCleanNumber(str) {
+    if (str === null || str === undefined) return NaN;
+    const normalized = String(str).trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    if (normalized === '') return NaN;
+    return Number(normalized);
+  }
+
+  function evaluateInput(el, expectedVal, isClockNode = false) {
+    const numVal = parseCleanNumber(el.value);
+    const isRight = !Number.isNaN(numVal) && numVal === Number(expectedVal);
+    el.disabled = true;
+    if (isRight) {
+      el.classList.add('state-correct');
+    } else {
+      el.classList.add('state-wrong');
+      const hint = document.createElement('span');
+      hint.className = isClockNode ? 'clock-mini-hint' : 'correction-hint ltr';
+      hint.textContent = expectedVal;
+      el.insertAdjacentElement('afterend', hint);
+    }
+    return isRight;
+  }
+
+  function evaluateSelect(el, expectedVal, expectedLabel) {
+    const isRight = el.value === String(expectedVal);
+    el.disabled = true;
+    if (isRight) {
+      el.classList.add('state-correct');
+    } else {
+      el.classList.add('state-wrong');
+      const hint = document.createElement('span');
+      hint.className = 'correction-hint';
+      hint.textContent = expectedLabel;
+      el.insertAdjacentElement('afterend', hint);
+    }
+    return isRight;
+  }
+
+  function evaluateXBoxGroup(groupId, expectedVal) {
+    const group = document.getElementById(groupId);
+    group.classList.add('frozen');
+    const buttons = group.querySelectorAll('.xbox-option');
+    let selectedVal = null;
+    buttons.forEach(btn => {
+      btn.disabled = true;
+      if (btn.classList.contains('selected')) {
+        selectedVal = btn.dataset.val;
+      }
+    });
+
+    const isRight = selectedVal === expectedVal;
+    buttons.forEach(btn => {
+      if (btn.dataset.val === expectedVal) {
+        btn.classList.add('state-correct');
+      } else if (btn.classList.contains('selected') && !isRight) {
+        btn.classList.add('state-wrong');
+      }
+    });
+    return isRight;
+  }
+
+  function unlockExercise(nextId) {
+    if (!nextId) return;
+    const nextEl = document.getElementById(nextId);
+    if (nextEl) nextEl.classList.remove('locked');
+  }
+
+  function showFeedback(fbId, okCount, totalCount) {
+    const fb = document.getElementById(fbId);
+    fb.classList.add('show');
+    if (okCount === totalCount) {
+      fb.classList.add('ok');
+      fb.textContent = `أَحْسَنْتَ! جَمِيعُ إِجَابَاتِكَ صَحِيحَةٌ (${okCount} / ${totalCount}).`;
+    } else {
+      fb.classList.add('err');
+      fb.textContent = `حَصَلْتَ عَلَى ${okCount} مِنْ ${totalCount}. لَاحِظِ التَّصْحِيحَ بِالْأَخْضَرِ ثُمَّ انْتَقِلْ لِلتَّمْرِينِ الْمُوَالِي.`;
+    }
+  }
+
+  function updateCountersAndReport() {
+    document.querySelector('#cnt-discover .cnt-ok').textContent = `✓ الصَّوَابُ: ${scores.discover.ok}`;
+    document.querySelector('#cnt-discover .cnt-err').textContent = `✗ الْخَطَأُ: ${scores.discover.err}`;
+
+    document.querySelector('#cnt-achieve .cnt-ok').textContent = `✓ الصَّوَابُ: ${scores.achieve.ok}`;
+    document.querySelector('#cnt-achieve .cnt-err').textContent = `✗ الْخَطَأُ: ${scores.achieve.err}`;
+
+    document.querySelector('#cnt-practice .cnt-ok').textContent = `✓ الصَّوَابُ: ${scores.practice.ok}`;
+    document.querySelector('#cnt-practice .cnt-err').textContent = `✗ الْخَطَأُ: ${scores.practice.err}`;
+
+    document.querySelector('#cnt-search .cnt-ok').textContent = `✓ الصَّوَابُ: ${scores.search.ok}`;
+    document.querySelector('#cnt-search .cnt-err').textContent = `✗ الْخَطَأُ: ${scores.search.err}`;
+
+    const totalOk = scores.discover.ok + scores.achieve.ok + scores.practice.ok + scores.search.ok;
+    const totalErr = scores.discover.err + scores.achieve.err + scores.practice.err + scores.search.err;
+    const answered = totalOk + totalErr;
+
+    let pct = 0;
+    if (answered > 0) {
+      pct = Math.min(100, Math.round((totalOk / TOTAL_QUESTIONS) * 100));
+    }
+
+    document.getElementById('total-ok').textContent = totalOk;
+    document.getElementById('total-err').textContent = totalErr;
+    document.getElementById('total-pct').textContent = `${pct}%`;
+    document.getElementById('pie-percent-text').textContent = `${pct}%`;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+
+    const pie = document.getElementById('pie-chart');
+    if (answered === 0) {
+      pie.style.background = 'conic-gradient(#e2e8f0 0deg 360deg)';
+    } else {
+      const okDeg = Math.min(360, (totalOk / TOTAL_QUESTIONS) * 360);
+      const errDeg = Math.min(360 - okDeg, (totalErr / TOTAL_QUESTIONS) * 360);
+      pie.style.background = `conic-gradient(
+        #16a34a 0deg ${okDeg}deg,
+        #dc2626 ${okDeg}deg ${okDeg + errDeg}deg,
+        #e2e8f0 ${okDeg + errDeg}deg 360deg
+      )`;
+    }
+  }
+
+  /* -------------------- دوال التحقق لكل تمرين -------------------- */
+  function checkDisc1() {
+    document.getElementById('btn-disc-1').disabled = true;
+    let ok = 0;
+
+    for (let h = 4; h <= 12; h++) {
+      const expectedMin = h * 5;
+      if (evaluateInput(document.getElementById(`d1-m-${h}`), expectedMin, true)) ok++;
+    }
+    if (evaluateInput(document.getElementById('d1-hour-min'), 60, false)) ok++;
+
+    scores.discover.ok += ok;
+    scores.discover.err += (10 - ok);
+    showFeedback('fb-disc-1', ok, 10);
+    updateCountersAndReport();
+    unlockExercise('ex-disc-2');
+  }
+
+  function checkDisc2() {
+    document.getElementById('btn-disc-2').disabled = true;
+    let ok = 0;
+
+    if (evaluateInput(document.getElementById('d2-cycle-hours'), 12)) ok++;
+    if (evaluateInput(document.getElementById('d2-day-hours'), 24)) ok++;
+
+    scores.discover.ok += ok;
+    scores.discover.err += (2 - ok);
+    showFeedback('fb-disc-2', ok, 2);
+    updateCountersAndReport();
+    unlockExercise('ex-ach-1');
+  }
+
+  function checkAch1() {
+    document.getElementById('btn-ach-1').disabled = true;
+    let ok = 0;
+
+    if (evaluateSelect(document.getElementById('a1-1'), 'أيام', 'أَيَّامٍ')) ok++;
+    if (evaluateSelect(document.getElementById('a1-2'), 'ساعات', 'سَاعَاتٍ')) ok++;
+    if (evaluateSelect(document.getElementById('a1-3'), 'دقائق', 'دَقَائِقَ')) ok++;
+
+    scores.achieve.ok += ok;
+    scores.achieve.err += (3 - ok);
+    showFeedback('fb-ach-1', ok, 3);
+    updateCountersAndReport();
+    unlockExercise('ex-ach-2');
+  }
+
+  function checkAch2() {
+    document.getElementById('btn-ach-2').disabled = true;
+    let ok = 0;
+
+    if (evaluateInput(document.getElementById('a2-1'), 30)) ok++;
+    if (evaluateInput(document.getElementById('a2-2'), 180)) ok++;
+    if (evaluateInput(document.getElementById('a2-3'), 48)) ok++;
+
+    scores.achieve.ok += ok;
+    scores.achieve.err += (3 - ok);
+    showFeedback('fb-ach-2', ok, 3);
+    updateCountersAndReport();
+    unlockExercise('ex-prac-1');
+  }
+
+  function checkPrac1() {
+    document.getElementById('btn-prac-1').disabled = true;
+    let ok = 0;
+
+    if (evaluateSelect(document.getElementById('p1-1'), 'ساعة', 'سَاعَةً')) ok++;
+    if (evaluateSelect(document.getElementById('p1-2'), 'دقيقة', 'دَقِيقَةً')) ok++;
+    if (evaluateSelect(document.getElementById('p1-3'), 'يوما', 'يَوْمًا')) ok++;
+
+    scores.practice.ok += ok;
+    scores.practice.err += (3 - ok);
+    showFeedback('fb-prac-1', ok, 3);
+    updateCountersAndReport();
+    unlockExercise('ex-prac-2');
+  }
+
+  function checkPrac2() {
+    document.getElementById('btn-prac-2').disabled = true;
+    let ok = 0;
+
+    if (evaluateInput(document.getElementById('p2-ca-h'), 2)) ok++;
+    if (evaluateInput(document.getElementById('p2-ca-m'), 15)) ok++;
+    if (evaluateInput(document.getElementById('p2-cb-m'), 45)) ok++;
+
+    scores.practice.ok += ok;
+    scores.practice.err += (3 - ok);
+    showFeedback('fb-prac-2', ok, 3);
+    updateCountersAndReport();
+    unlockExercise('ex-search-1');
+  }
+
+  function checkSearch1() {
+    document.getElementById('btn-search-1').disabled = true;
+    let ok = 0;
+
+    if (evaluateXBoxGroup('s1-group', 'less')) ok++;
+    if (evaluateXBoxGroup('s2-group', 'more')) ok++;
+
+    scores.search.ok += ok;
+    scores.search.err += (2 - ok);
+    showFeedback('fb-search-1', ok, 2);
+    updateCountersAndReport();
+  }
+
+  function resetAll() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => location.reload(), 250);
+  }
+</script>
+
+</body>
+</html>
