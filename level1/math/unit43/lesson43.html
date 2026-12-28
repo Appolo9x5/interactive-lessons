@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الدَّرْسُ 43: الِاسْتِقَامِيَّةُ | الرِّيَاضِيَّاتُ – السَّنَةُ الْأُولَى</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --secondary: #0ea5e9;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 80px 0;
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: white;
+      padding: 20px 16px;
+      border-radius: 0 0 24px 24px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+      margin-bottom: 18px;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    /* Ruler Toolbar */
+    .ruler-controls-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 8px 10px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .ruler-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ruler-btn:active { transform: scale(0.95); }
+    .ruler-btn.primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .ruler-btn.warn {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    /* Floating Interactive Digital Ruler */
+    #floating-ruler {
+      position: fixed;
+      top: 160px;
+      left: 50%;
+      width: 450px; /* 15cm * 30px */
+      height: 54px;
+      background: rgba(254, 249, 195, 0.88);
+      border-top: 3px solid #1e293b;
+      border-bottom: 2px solid #b45309;
+      border-left: 2px solid #b45309;
+      border-right: 2px solid #b45309;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      z-index: 9999;
+      direction: ltr;
+      transform-origin: 0px 0px;
+      transform: translate(0px, 0px) rotate(0deg);
+      user-select: none;
+      touch-action: none;
+      display: none;
+    }
+
+    #floating-ruler.visible {
+      display: block;
+    }
+
+    #ruler-handle {
+      position: absolute;
+      inset: 0;
+      cursor: grab;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+    #ruler-handle:active { cursor: grabbing; }
+
+    .ruler-ticks {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .section-tag {
+      background: var(--primary);
+      color: white;
+      padding: 4px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .section-tag.orange { background: #ea580c; }
+    .section-tag.green { background: #16a34a; }
+    .section-tag.purple { background: #7c3aed; }
+    .section-tag.pink { background: #db2777; }
+
+    .source-ref {
+      margin-right: auto;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .exercise-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .exercise-title {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .svg-stage {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px;
+      margin: 10px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Choice buttons */
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .choice-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px 16px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: white;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .choice-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+    .choice-btn.selected { border-color: var(--primary); background: #dbeafe; color: #1e40af; }
+    .choice-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: #166534 !important; }
+    .choice-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; color: #991b1b !important; }
+
+    .checkbox-box {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #64748b;
+      border-radius: 6px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: white;
+    }
+    .choice-btn.selected .checkbox-box { border-color: #1d4ed8; color: #1d4ed8; }
+
+    /* Action buttons */
+    .btn-check {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-check:hover { background: #1d4ed8; }
+    .btn-check:active { transform: scale(0.97); }
+    .btn-check:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .feedback-msg {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+      font-size: 0.98rem;
+    }
+    .feedback-msg.ok { display: block; background: var(--success-bg); color: #166534; border: 1.5px solid var(--success); }
+    .feedback-msg.err { display: block; background: var(--danger-bg); color: #991b1b; border: 1.5px solid var(--danger); }
+
+    /* Stage counter */
+    .stage-counter {
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      gap: 14px;
+      border: 1px solid #cbd5e1;
+    }
+    .c-ok { color: var(--success); }
+    .c-err { color: var(--danger); }
+
+    /* Learned card */
+    .learned-card {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 2.5px solid #22c55e;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .learned-card h2 {
+      margin: 0 0 10px 0;
+      color: #15803d;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .learned-card p {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #14532d;
+      line-height: 1.9;
+    }
+
+    /* Interactive SVG discs & vases */
+    .tap-disc { cursor: pointer; transition: transform 0.15s; }
+    .tap-disc:hover { opacity: 0.85; }
+    .tap-vase { cursor: pointer; }
+
+    /* Number input */
+    .num-input {
+      width: 72px;
+      height: 44px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-align: center;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      font-family: 'Tajawal', sans-serif;
+      direction: ltr;
+      display: inline-block;
+      margin: 0 6px;
+    }
+    .num-input.correct { border-color: var(--success); background: var(--success-bg); color: #166534; }
+    .num-input.wrong { border-color: var(--danger); background: var(--danger-bg); color: #991b1b; }
+
+    /* Final Summary Card */
+    .summary-card {
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+    }
+
+    .summary-card h2 {
+      margin: 0 0 16px 0;
+      color: #1e3a8a;
+      font-size: 1.5rem;
+    }
+
+    .gauge-wrap {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 16px auto;
+    }
+    .gauge-wrap svg {
+      transform: rotate(-90deg);
+      width: 150px;
+      height: 150px;
+    }
+    .gauge-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+    }
+
+    .stats-grid {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .stat-pill.ok { background: var(--success-bg); color: #166534; }
+    .stat-pill.err { background: var(--danger-bg); color: #991b1b; }
+
+    .note-box {
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      color: #0f172a;
+      margin: 14px auto;
+      max-width: 520px;
+    }
+
+    .btn-reset {
+      background: #0f172a;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 26px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-reset:hover { background: #1e293b; }
+
+    .ltr {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* ========================================
+       نافذة قفل الاشتراك الإجباري
+       ======================================== */
+    #sub-lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .lock-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+      border: 2px solid #e1f5fe;
+      max-width: 380px;
+      width: 100%;
+    }
+    .lock-icon { font-size: 50px; margin-bottom: 12px; }
+    .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; font-family: 'Cairo', sans-serif; }
+    .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; font-family: 'Cairo', sans-serif; }
+    .btn-channel {
+      display: block;
+      width: 100%;
+      background: #0288d1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+      font-family: 'Cairo', sans-serif;
+    }
+    .btn-check-sub {
+      width: 100%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 13px;
+      font-weight: 800;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+    .sub-status-msg {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+      font-family: 'Cairo', sans-serif;
+    }
+    .btn-back-home {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px auto 30px auto;
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+      font-family: 'Cairo', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري
+     ======================================== -->
+<div id="sub-lock-screen">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+    <div class="lock-desc">
+      لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+    </div>
+    <a href="https://t.me/c/4456852024" target="_blank" class="btn-channel">
+      📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+    </a>
+    <button class="btn-check-sub" onclick="verifySubscription()">
+      ✅ تَأْكِيدُ الاِشْتِرَاكِ
+    </button>
+    <div id="sub-status-msg" class="sub-status-msg"></div>
+  </div>
+</div>
+
+<header>
+  <div class="badge">الرِّيَاضِيَّاتُ – السَّنَةُ الْأُولَى ابْتِدَائِيٌّ – الدَّرْسُ <span class="ltr">43</span></div>
+  <h1>الِاسْتِقَامِيَّةُ</h1>
+</header>
+
+<div class="container">
+
+  <!-- Interactive Floating Ruler Toolbar -->
+  <div class="ruler-controls-bar">
+    <button class="ruler-btn primary" id="toggle-ruler-btn" onclick="toggleRuler()">📏 إِظْهَارُ الْمِسْطَرَةِ</button>
+    <button class="ruler-btn" onclick="rotateRuler(-15)">↺ <span class="ltr">15°</span></button>
+    <button class="ruler-btn" onclick="rotateRuler(-1)">↺ <span class="ltr">1°</span></button>
+    <button class="ruler-btn" onclick="rotateRuler(1)">↻ <span class="ltr">1°</span></button>
+    <button class="ruler-btn" onclick="rotateRuler(15)">↻ <span class="ltr">15°</span></button>
+    <button class="ruler-btn warn" onclick="resetRuler()">↺ إِعَادَةُ ضَبْطٍ</button>
+  </div>
+
+  <!-- 1. أكتشف -->
+  <section class="section-card" id="sec-discover">
+    <div class="section-header">
+      <span class="section-tag">أَكْتَشِفُ</span>
+      <span class="source-ref">كِتَابُ التِّلْمِيذِ ص <span class="ltr">61</span></span>
+    </div>
+
+    <!-- Discover Q1 -->
+    <div class="exercise-box" id="ex-d1">
+      <div class="exercise-title">ضَعِ الْإِشَارَةَ (<span class="ltr">×</span>) فِي الْإِطَارِ الْمُنَاسِبِ:</div>
+      <div class="svg-stage">
+        <svg viewBox="0 0 420 150" width="420" height="150" aria-label="أطفال يستعملون حبلا مشدودا لوضع المخروطات في استقامية">
+          <rect x="0" y="0" width="420" height="150" fill="#f0f9ff"/>
+          <rect x="0" y="105" width="420" height="45" fill="#bbf7d0"/>
+          <!-- Rope stretched straight -->
+          <line x1="40" y1="112" x2="380" y2="112" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+          <!-- Cones aligned right along the rope -->
+          <polygon points="100,82 88,112 112,112" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+          <rect x="86" y="108" width="28" height="4" fill="#ea580c"/>
+          <polygon points="175,82 163,112 187,112" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+          <rect x="161" y="108" width="28" height="4" fill="#ea580c"/>
+          <polygon points="250,82 238,112 262,112" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+          <rect x="236" y="108" width="28" height="4" fill="#ea580c"/>
+          <polygon points="325,82 313,112 337,112" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+          <rect x="311" y="108" width="28" height="4" fill="#ea580c"/>
+          <!-- Two children holding the rope -->
+          <circle cx="40" cy="60" r="14" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+          <rect x="28" y="74" width="24" height="36" rx="6" fill="#3b82f6"/>
+          <circle cx="380" cy="60" r="14" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+          <rect x="368" y="74" width="24" height="36" rx="6" fill="#ec4899"/>
+          <text x="210" y="28" text-anchor="middle" font-family="Tajawal" font-size="14" font-weight="700" fill="#0f172a">الْحَبْلُ الْمَشْدُودُ</text>
+        </svg>
+      </div>
+      <div class="exercise-title">• يَسْتَعْمِلُ الْأَطْفَالُ الْحَبْلَ لِوَضْعِ الْمَخْرُوطَاتِ فِي اسْتِقَامِيَّةٍ.</div>
+      <div class="options-row" data-group="d1">
+        <button class="choice-btn" onclick="selectSingle('d1', 'yes', this)"><span class="checkbox-box"></span> نَعَمْ</button>
+        <button class="choice-btn" onclick="selectSingle('d1', 'no', this)"><span class="checkbox-box"></span> لَا</button>
+      </div>
+      <button class="btn-check" onclick="checkSingle('d1', 'yes', 'discover', 'أَحْسَنْتَ! الْأَطْفَالُ يَشُدُّونَ الْحَبْلَ لِتَكُونَ الْمَخْرُوطَاتُ فِي اسْتِقَامِيَّةٍ وَاحِدَةٍ.', 'لَا، لَاحِظْ أَنَّ الْمَخْرُوطَاتِ كُلَّهَا تُلَامِسُ الْحَبْلَ الْمَشْدُودَ، فَهِيَ فِي اسْتِقَامِيَّةٍ (نَعَمْ).')">تَحَقَّقْ</button>
+      <div class="feedback-msg" id="fb-d1"></div>
+    </div>
+
+    <!-- Discover Q2 -->
+    <div class="exercise-box" id="ex-d2">
+      <div class="exercise-title">• تُوجَدُ الْعَصَافِيرُ فِي اسْتِقَامِيَّةٍ:</div>
+      <div class="svg-stage">
+        <svg viewBox="0 0 460 150" width="460" height="150">
+          <!-- Picture 1: Aligned -->
+          <rect x="10" y="10" width="210" height="130" rx="12" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+          <text x="115" y="30" text-anchor="middle" font-family="Tajawal" font-size="14" font-weight="800" fill="#0369a1">الصُّورَةُ (1)</text>
+          <line x1="25" y1="88" x2="205" y2="88" stroke="#475569" stroke-width="3"/>
+          <!-- Birds aligned -->
+          <g fill="#f59e0b" stroke="#b45309" stroke-width="1.5">
+            <circle cx="55" cy="76" r="11"/><circle cx="115" cy="76" r="11"/><circle cx="175" cy="76" r="11"/>
+          </g>
+          <g fill="#0f172a">
+            <circle cx="59" cy="73" r="2"/><circle cx="119" cy="73" r="2"/><circle cx="179" cy="73" r="2"/>
+          </g>
+          <g fill="#ea580c">
+            <polygon points="65,75 72,77 65,79"/><polygon points="125,75 132,77 125,79"/><polygon points="185,75 192,77 185,79"/>
+          </g>
+
+          <!-- Picture 2: Not aligned -->
+          <rect x="240" y="10" width="210" height="130" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+          <text x="345" y="30" text-anchor="middle" font-family="Tajawal" font-size="14" font-weight="800" fill="#c2410c">الصُّورَةُ (2)</text>
+          <!-- Scattered birds -->
+          <g fill="#f59e0b" stroke="#b45309" stroke-width="1.5">
+            <circle cx="285" cy="58" r="11"/><circle cx="345" cy="102" r="11"/><circle cx="405" cy="64" r="11"/>
+          </g>
+          <g fill="#0f172a">
+            <circle cx="289" cy="55" r="2"/><circle cx="349" cy="99" r="2"/><circle cx="409" cy="61" r="2"/>
+          </g>
+          <g fill="#ea580c">
+            <polygon points="295,57 302,59 295,61"/><polygon points="355,101 362,103 355,105"/><polygon points="415,63 422,65 415,67"/>
+          </g>
+        </svg>
+      </div>
+      <div class="options-row" data-group="d2">
+        <button class="choice-btn" onclick="selectSingle('d2', 'p1', this)"><span class="checkbox-box"></span> فِي الصُّورَةِ (<span class="ltr">1</span>)</button>
+        <button class="choice-btn" onclick="selectSingle('d2', 'p2', this)"><span class="checkbox-box"></span> فِي الصُّورَةِ (<span class="ltr">2</span>)</button>
+      </div>
+      <button class="btn-check" onclick="checkSingle('d2', 'p1', 'discover', 'مُمْتَازٌ! فِي الصُّورَةِ (1) تَقِفُ الْعَصَافِيرُ عَلَى خَطٍّ وَاحِدٍ مَشْدُودٍ.', 'حَاوِلْ مَرَّةً أُخْرَى، الْعَصَافِيرُ فِي الصُّورَةِ (1) هِيَ الَّتِي تُلَامِسُ خَطًّا مُسْتَقِيمًا وَاحِدًا.')">تَحَقَّقْ</button>
+      <div class="feedback-msg" id="fb-d2"></div>
+    </div>
+
+    <div class="stage-counter" id="cnt-discover">
+      <span class="c-ok">✓ الصَّوَابُ: <span class="ltr">0</span></span>
+      <span class="c-err">✗ الْخَطَأُ: <span class="ltr">0</span></span>
+    </div>
+  </section>
+
+  <!-- 2. أنجز -->
+  <section class="section-card" id="sec-do">
+    <div class="section-header">
+      <span class="section-tag orange">أُنْجِزُ</span>
+      <span class="source-ref">كِتَابُ التِّلْمِيذِ ص <span class="ltr">61</span></span>
+    </div>
+
+    <!-- Do Q1 -->
+    <div class="exercise-box" id="ex-do1">
+      <div class="exercise-title"><span class="ltr">1.</span> لَاحِظِ الشَّكْلَ جَيِّدًا. أَكْمِلْ بِإِحْدَى الْكَلِمَتَيْنِ: ( الْحَمْرَاءُ ، الْخَضْرَاءُ )</div>
+      <div class="svg-stage">
+        <svg viewBox="0 0 380 180" width="380" height="180" id="svg-do1">
+          <rect x="0" y="0" width="380" height="180" fill="#fafafa"/>
+          <circle cx="60" cy="45" r="14" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+          <circle cx="180" cy="75" r="14" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+          <circle cx="300" cy="105" r="14" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+          <circle cx="290" cy="148" r="14" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+          <text x="60" y="25" text-anchor="middle" font-family="Tajawal" font-size="12" fill="#1e3a8a">زَرْقَاءُ</text>
+          <text x="180" y="55" text-anchor="middle" font-family="Tajawal" font-size="12" fill="#1e3a8a">زَرْقَاءُ</text>
+          <text x="335" y="109" text-anchor="middle" font-family="Tajawal" font-size="12" fill="#991b1b">حَمْرَاءُ</text>
+          <text x="332" y="152" text-anchor="middle" font-family="Tajawal" font-size="12" fill="#14532d">خَضْرَاءُ</text>
+        </svg>
+      </div>
+      <div class="exercise-title">الْقُرَيْصَةُ ( ........ ) هِيَ فِي اسْتِقَامِيَّةٍ مَعَ الْقُرَيْصَتَيْنِ الزَّرْقَاوَيْنِ.</div>
+      <div class="options-row" data-group="do1">
+        <button class="choice-btn" onclick="selectSingle('do1', 'red', this)">الْحَمْرَاءُ</button>
+        <button class="choice-btn" onclick="selectSingle('do1', 'green', this)">الْخَضْرَاءُ</button>
+      </div>
+      <button class="btn-check" onclick="checkSingle('do1', 'red', 'do', 'بَارَكَ اللَّهُ فِيكَ! الْقُرَيْصَةُ الْحَمْرَاءُ تُلَامِسُ حَافَةَ الْمِسْطَرَةِ مَعَ الزَّرْقَاوَيْنِ.', 'اسْتَعْمِلِ الْمِسْطَرَةَ الرَّقْمِيَّةَ، سَتَجِدُ أَنَّ الْقُرَيْصَةَ الْحَمْرَاءَ هِيَ الَّتِي فِي اسْتِقَامِيَّةٍ مَعَ الزَّرْقَاوَيْنِ.')">تَحَقَّقْ</button>
+      <div class="feedback-msg" id="fb-do1"></div>
+    </div>
+
+    <!-- Do Q2 -->
+    <div class="exercise-box" id="ex-do2">
+      <div class="exercise-title"><span class="ltr">2.</span> لَوِّنِ الْقُرَيْصَاتِ الَّتِي فِي اسْتِقَامِيَّةٍ مَعَ الْقُرَيْصَتَيْنِ الصَّفْرَاوَيْنِ. تَحَقَّقْ مِنْ إِجَابَتِكَ بِاسْتِعْمَالِ مِسْطَرَتِكَ.</div>
+      <p style="margin:4px 0 8px 0; color:var(--muted); font-size:0.95rem;">اُنْقُرْ عَلَى الْقُرَيْصَاتِ الْبَيْضَاءِ لِتَلْوِينِهَا:</p>
+      <div class="svg-stage">
+        <svg viewBox="0 0 380 180" width="380" height="180" id="svg-do2">
+          <rect x="0" y="0" width="380" height="180" fill="#fafafa"/>
+          <circle cx="50" cy="90" r="16" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+          <circle cx="190" cy="90" r="16" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+          <circle class="tap-disc" data-id="d2a" data-aligned="1" cx="120" cy="90" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5" onclick="toggleDisc(this)"/>
+          <circle class="tap-disc" data-id="d2b" data-aligned="1" cx="260" cy="90" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5" onclick="toggleDisc(this)"/>
+          <circle class="tap-disc" data-id="d2c" data-aligned="1" cx="330" cy="90" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5" onclick="toggleDisc(this)"/>
+          <circle class="tap-disc" data-id="d2d" data-aligned="0" cx="120" cy="38" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5" onclick="toggleDisc(this)"/>
+          <circle class="tap-disc" data-id="d2e" data-aligned="0" cx="260" cy="145" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5" onclick="toggleDisc(this)"/>
+        </svg>
+      </div>
+      <button class="btn-check" onclick="checkDo2()">تَحَقَّقْ</button>
+      <div class="feedback-msg" id="fb-do2"></div>
+    </div>
+
+    <div class="stage-counter" id="cnt-do">
+      <span class="c-ok">✓ الصَّوَابُ: <span class="ltr">0</span></span>
+      <span class="c-err">✗ الْخَطَأُ: <span class="ltr">0</span></span>
+    </div>
+  </section>
+
+  <!-- 3. تعلمت -->
+  <section class="learned-card">
+    <h2>💡 تَعَلَّمْتُ</h2>
+    <p>تَكُونُ أَشْيَاءُ فِي اسْتِقَامِيَّةٍ إِذَا لَامَسَتْ حَافَةَ مِسْطَرَةٍ، أَوْ حَبْلٍ أَوْ خَيْطٍ مَشْدُودَيْنِ وَكَانَتْ فِي نَفْسِ الْجِهَةِ مِنْهُ.</p>
+  </section>
+
+  <!-- 4. أتمرن -->
+  <section class="section-card" id="sec-practice">
+    <div class="section-header">
+      <span class="section-tag green">أَتَمَرَّنُ</span>
+      <span class="source-ref">كَرَّاسُ الْأَنْشِطَةِ ص <span class="ltr">45</span></span>
+    </div>
+
+    <!-- Practice 1 -->
+    <div class="exercise-box" id="ex-p1">
+      <div class="exercise-title"><span class="ltr">1.</span> أَكْمِلْ بِالْعَدَدِ الْمُنَاسِبِ، ثُمَّ لَوِّنِ الْمِزْهَرِيَاتِ الَّتِي فِي اسْتِقَامِيَّةٍ.</div>
+      <div class="svg-stage">
+        <svg viewBox="0 0 420 170" width="420" height="170" id="svg-p1">
+          <rect x="0" y="0" width="420" height="170" fill="#fafafa"/>
+          <g class="tap-vase" data-aligned="1" onclick="toggleVase(this)">
+            <path d="M55,105 L65,65 L75,65 L85,105 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="70" cy="105" rx="15" ry="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          </g>
+          <g class="tap-vase" data-aligned="1" onclick="toggleVase(this)">
+            <path d="M135,105 L145,65 L155,65 L165,105 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="150" cy="105" rx="15" ry="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          </g>
+          <g class="tap-vase" data-aligned="1" onclick="toggleVase(this)">
+            <path d="M215,105 L225,65 L235,65 L245,105 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="230" cy="105" rx="15" ry="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          </g>
+          <g class="tap-vase" data-aligned="1" onclick="toggleVase(this)">
+            <path d="M295,105 L305,65 L315,65 L325,105 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="310" cy="105" rx="15" ry="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          </g>
+          <g class="tap-vase" data-aligned="0" onclick="toggleVase(this)">
+            <path d="M100,155 L110,118 L120,118 L130,155 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="115" cy="155" rx="15" ry="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          </g>
+          <g class="tap-vase" data-aligned="0" onclick="toggleVase(this)">
+            <path d="M350,62 L360,25 L370,25 L380,62 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="365" cy="62" rx="15" ry="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="exercise-title">
+        عَدَدُ الْمِزْهَرِيَاتِ الَّتِي هِيَ فِي اسْتِقَامِيَّةٍ هُوَ:
+        <input type="number" class="num-input" id="inp-p1" min="0" max="10" />
+      </div>
+      <button class="btn-check" onclick="checkPractice1()">تَحَقَّقْ</button>
+      <div class="feedback-msg" id="fb-p1"></div>
+    </div>
+
+    <!-- Practice 2A -->
+    <div class="exercise-box" id="ex-p2a">
+      <div class="exercise-title"><span class="ltr">2.</span> ضَعِ الْإِشَارَةَ (<span class="ltr">×</span>) فِي الْإِطَارِ الْمُنَاسِبِ:</div>
+      <div class="svg-stage">
+        <svg viewBox="0 0 380 90" width="380" height="90">
+          <rect x="0" y="0" width="380" height="90" fill="#fffbeb"/>
+          <g fill="#1c1917">
+            <circle cx="70" cy="45" r="6"/><circle cx="82" cy="45" r="5"/><circle cx="92" cy="45" r="4"/>
+            <circle cx="150" cy="45" r="6"/><circle cx="162" cy="45" r="5"/><circle cx="172" cy="45" r="4"/>
+            <circle cx="230" cy="45" r="6"/><circle cx="242" cy="45" r="5"/><circle cx="252" cy="45" r="4"/>
+            <circle cx="310" cy="45" r="6"/><circle cx="322" cy="45" r="5"/><circle cx="332" cy="45" r="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="exercise-title">• النَّمْلُ فِي اسْتِقَامِيَّةٍ.</div>
+      <div class="options-row" data-group="p2a">
+        <button class="choice-btn" onclick="selectSingle('p2a', 'yes', this)"><span class="checkbox-box"></span> نَعَمْ</button>
+        <button class="choice-btn" onclick="selectSingle('p2a', 'no', this)"><span class="checkbox-box"></span> لَا</button>
+      </div>
+      <button class="btn-check" onclick="checkSingle('p2a', 'yes', 'practice', 'صَحِيحٌ! النَّمْلُ يَسِيرُ فِي خَطٍّ مُسْتَقِيمٍ (اسْتِقَامِيَّةٍ).', 'خَطَأٌ، النَّمْلُ هُنَا يَسِيرُ فِي اسْتِقَامِيَّةٍ وَاحِدَةٍ (نَعَمْ).')">تَحَقَّقْ</button>
+      <div class="feedback-msg" id="fb-p2a"></div>
+    </div>
+
+    <!-- Practice 2B -->
+    <div class="exercise-box" id="ex-p2b">
+      <div class="svg-stage">
+        <svg viewBox="0 0 380 110" width="380" height="110">
+          <rect x="0" y="0" width="380" height="110" fill="#fffbeb"/>
+          <g fill="#1c1917">
+            <circle cx="70" cy="30" r="6"/><circle cx="82" cy="30" r="5"/><circle cx="92" cy="30" r="4"/>
+            <circle cx="150" cy="80" r="6"/><circle cx="162" cy="80" r="5"/><circle cx="172" cy="80" r="4"/>
+            <circle cx="240" cy="28" r="6"/><circle cx="252" cy="28" r="5"/><circle cx="262" cy="28" r="4"/>
+            <circle cx="310" cy="75" r="6"/><circle cx="322" cy="75" r="5"/><circle cx="332" cy="75" r="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="exercise-title">• النَّمْلُ فِي اسْتِقَامِيَّةٍ.</div>
+      <div class="options-row" data-group="p2b">
+        <button class="choice-btn" onclick="selectSingle('p2b', 'yes', this)"><span class="checkbox-box"></span> نَعَمْ</button>
+        <button class="choice-btn" onclick="selectSingle('p2b', 'no', this)"><span class="checkbox-box"></span> لَا</button>
+      </div>
+      <button class="btn-check" onclick="checkSingle('p2b', 'no', 'practice', 'أَحْسَنْتَ! النَّمْلُ مُتَفَرِّقٌ وَلَيْسَ فِي اسْتِقَامِيَّةٍ.', 'خَطَأٌ، النَّمْلُ لَا يَسِيرُ عَلَى خَطٍّ وَاحِدٍ، الْإِجَابَةُ هِيَ (لَا).')">تَحَقَّقْ</button>
+      <div class="feedback-msg" id="fb-p2b"></div>
+    </div>
+
+    <div class="stage-counter" id="cnt-practice">
+      <span class="c-ok">✓ الصَّوَابُ: <span class="ltr">0</span></span>
+      <span class="c-err">✗ الْخَطَأُ: <span class="ltr">0</span></span>
+    </div>
+  </section>
+
+  <!-- 5. أبحث -->
+  <section class="section-card" id="sec-search">
+    <div class="section-header">
+      <span class="section-tag pink">أَبْحَثُ</span>
+      <span class="source-ref">كَرَّاسُ الْأَنْشِطَةِ ص <span class="ltr">45</span></span>
+    </div>
+
+    <div class="exercise-box" id="ex-s1">
+      <div class="exercise-title">اُرْسُمْ قُرَيْصَةً فِي اسْتِقَامِيَّةٍ مَعَ الْقُرَيْصَتَيْنِ الْحَمْرَاوَيْنِ وَالْقُرَيْصَتَيْنِ الْخَضْرَاوَيْنِ فِي آنٍ وَاحِدٍ.</div>
+      <p style="margin:4px 0 8px 0; color:var(--muted); font-size:0.95rem;">اُنْقُرْ عَلَى الْمَكَانِ الْمُنَاسِبِ لِرَسْمِ الْقُرَيْصَةِ (اسْتَعِنْ بِالْمِسْطَرَةِ الرَّقْمِيَّةِ):</p>
+      <div class="svg-stage">
+        <svg viewBox="0 0 360 220" width="360" height="220" id="svg-search" onclick="placeSearchDisc(event)" style="cursor:crosshair;">
+          <rect x="0" y="0" width="360" height="220" fill="#ffffff"/>
+          <defs>
+            <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="360" height="220" fill="url(#gridPattern)"/>
+          <circle cx="60" cy="110" r="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <circle cx="140" cy="110" r="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <circle cx="240" cy="40" r="10" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+          <circle cx="240" cy="180" r="10" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+          <circle id="student-dot" cx="-50" cy="-50" r="11" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.5"/>
+          <line id="ans-line1" x1="20" y1="110" x2="340" y2="110" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" style="display:none;"/>
+          <line id="ans-line2" x1="240" y1="15" x2="240" y2="205" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,4" style="display:none;"/>
+        </svg>
+      </div>
+      <button class="btn-check" onclick="checkSearch()">تَحَقَّقْ</button>
+      <div class="feedback-msg" id="fb-s1"></div>
+    </div>
+
+    <div class="stage-counter" id="cnt-search">
+      <span class="c-ok">✓ الصَّوَابُ: <span class="ltr">0</span></span>
+      <span class="c-err">✗ الْخَطَأُ: <span class="ltr">0</span></span>
+    </div>
+  </section>
+
+  <!-- 6. التقييم الكلي النهائي -->
+  <section class="summary-card">
+    <h2>📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+    <div class="gauge-wrap">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+        <circle id="gauge-circle" cx="60" cy="60" r="52" fill="none" stroke="#2563eb" stroke-width="12"
+                stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+      </svg>
+      <div class="gauge-text" id="gauge-pct">0%</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-pill ok">✓ الْإِجَابَاتُ الصَّحِيحَةُ: <span id="total-ok" class="ltr">0</span></div>
+      <div class="stat-pill err">✗ الْإِجَابَاتُ الْخَاطِئَةُ: <span id="total-err" class="ltr">0</span></div>
+    </div>
+    <div class="note-box" id="final-note">أَجِبْ عَنِ التَّمَارِينِ لِتَظْهَرَ مَلَاحَظَةُ تَقْيِيمِكَ هُنَا.</div>
+    <button class="btn-reset" onclick="location.reload()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+  </section>
+
+  <!-- زر العودة إلى الفهرس -->
+  <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+
+</div>
+
+<!-- Floating Interactive Digital Ruler Element -->
+<div id="floating-ruler">
+  <svg class="ruler-ticks" width="450" height="54" viewBox="0 0 450 54" id="ruler-svg"></svg>
+  <div id="ruler-handle">اِسْحَبْنِي أَوْ دَوِّرْنِي بِإِصْبَعَيْنِ</div>
+</div>
+
+<!-- ========================================
+     سكريبت الحماية — قفل الاشتراك الإجباري
+     ======================================== -->
+<script>
+  const CHANNEL_ID = "-1004456852024";
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  async function verifySubscription() {
+    const statusMsg = document.getElementById('sub-status-msg');
+    statusMsg.style.color = "#0288d1";
+    statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+    let userId = null;
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      userId = tg.initDataUnsafe.user.id;
+    }
+
+    if (!userId) {
+      statusMsg.style.color = "#e65100";
+      statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+      return;
+    }
+
+    try {
+      const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.isSubscribed) {
+        statusMsg.style.color = "#2e7d32";
+        statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+        setTimeout(() => {
+          document.getElementById('sub-lock-screen').style.display = 'none';
+        }, 600);
+      } else {
+        statusMsg.style.color = "#c62828";
+        statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+      }
+    } catch (error) {
+      statusMsg.style.color = "#c62828";
+      statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+    }
+  }
+
+  window.addEventListener('load', () => {
+    verifySubscription();
+  });
+</script>
+
+<!-- ========================================
+     سكريبت الدرس الأصلي
+     ======================================== -->
+<script>
+  const selected = {};
+  const answered = {};
+  const stageMap = {
+    d1: 'discover', d2: 'discover',
+    do1: 'do', do2: 'do',
+    p1: 'practice', p2a: 'practice', p2b: 'practice',
+    s1: 'search'
+  };
+
+  function selectSingle(group, val, btn) {
+    selected[group] = val;
+    document.querySelectorAll(`[data-group="${group}"] .choice-btn`).forEach(b => {
+      b.classList.remove('selected');
+      const box = b.querySelector('.checkbox-box');
+      if (box) box.textContent = '';
+    });
+    btn.classList.add('selected');
+    const box = btn.querySelector('.checkbox-box');
+    if (box) box.textContent = '×';
+  }
+
+  function recordResult(qId, isOk, msgOk, msgErr) {
+    answered[qId] = isOk ? 'ok' : 'err';
+    const fb = document.getElementById('fb-' + qId);
+    fb.className = 'feedback-msg ' + (isOk ? 'ok' : 'err');
+    fb.textContent = isOk ? '✓ ' + msgOk : '✗ ' + msgErr;
+    updateCounters();
+  }
+
+  function checkSingle(qId, correctVal, stage, msgOk, msgErr) {
+    const val = selected[qId];
+    const fb = document.getElementById('fb-' + qId);
+    if (!val) {
+      fb.className = 'feedback-msg err';
+      fb.textContent = 'يُرْجَى اخْتِيَارُ إِجَابَةٍ أَوَّلاً.';
+      return;
+    }
+    const buttons = document.querySelectorAll(`[data-group="${qId}"] .choice-btn`);
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+    const chosenBtn = document.querySelector(`[data-group="${qId}"] .choice-btn.selected`);
+    const isOk = (val === correctVal);
+    if (chosenBtn) chosenBtn.classList.add(isOk ? 'correct' : 'wrong');
+    recordResult(qId, isOk, msgOk, msgErr);
+  }
+
+  function toggleDisc(el) {
+    if (el.dataset.selected === '1') {
+      el.dataset.selected = '0';
+      el.setAttribute('fill', '#ffffff');
+    } else {
+      el.dataset.selected = '1';
+      el.setAttribute('fill', '#facc15');
+    }
+  }
+
+  function checkDo2() {
+    const discs = document.querySelectorAll('#svg-do2 .tap-disc');
+    let allCorrect = true;
+    let pickedAny = false;
+    discs.forEach(d => {
+      const sel = d.dataset.selected === '1';
+      const aligned = d.dataset.aligned === '1';
+      if (sel) pickedAny = true;
+      if (sel !== aligned) allCorrect = false;
+      if (sel && aligned) d.setAttribute('stroke', '#16a34a');
+      else if (sel && !aligned) d.setAttribute('stroke', '#dc2626');
+      else d.setAttribute('stroke', '#475569');
+    });
+    if (!pickedAny) {
+      const fb = document.getElementById('fb-do2');
+      fb.className = 'feedback-msg err';
+      fb.textContent = 'اُنْقُرْ عَلَى الْقُرَيْصَاتِ الَّتِي تَرَاهَا فِي اسْتِقَامِيَّةٍ أَوَّلاً.';
+      return;
+    }
+    recordResult('do2', allCorrect,
+      'مُمْتَازٌ! لَقَدْ لَوَّنْتَ الْقُرَيْصَاتِ الثَّلَاثَ الْمُوجُودَةَ فِي اسْتِقَامِيَّةٍ مَعَ الصَّفْرَاوَيْنِ.',
+      'تَحَقَّقْ بِالْمِسْطَرَةِ! تُوجَدُ 3 قُرَيْصَاتٍ فِي نَفْسِ الْخَطِّ مَعَ الصَّفْرَاوَيْنِ فَقَطْ.');
+  }
+
+  function toggleVase(el) {
+    const path = el.querySelector('path');
+    if (el.dataset.selected === '1') {
+      el.dataset.selected = '0';
+      path.setAttribute('fill', '#ffffff');
+    } else {
+      el.dataset.selected = '1';
+      path.setAttribute('fill', '#86efac');
+    }
+  }
+
+  function checkPractice1() {
+    const inp = document.getElementById('inp-p1');
+    const val = inp.value.trim();
+    const isNumOk = (val === '4');
+    inp.classList.remove('correct', 'wrong');
+    inp.classList.add(isNumOk ? 'correct' : 'wrong');
+
+    const vases = document.querySelectorAll('#svg-p1 .tap-vase');
+    let vaseOk = true;
+    vases.forEach(v => {
+      const sel = v.dataset.selected === '1';
+      const aligned = v.dataset.aligned === '1';
+      if (sel !== aligned) vaseOk = false;
+    });
+
+    const isOk = isNumOk && vaseOk;
+    recordResult('p1', isOk,
+      'رَائِعٌ! عَدَدُ الْمِزْهَرِيَاتِ فِي اسْتِقَامِيَّةٍ هُوَ 4 وَقَدْ لَوَّنْتَهَا بِشَكْلٍ صَحِيحٍ.',
+      'لَاحِظْ جَيِّدًا: تُوجَدُ 4 مِزْهَرِيَاتٍ عَلَى نَفْسِ الْخَطِّ الْأُفُقِيِّ، اُكْتُبْ (4) وَلَوِّنْهَا جَمِيعَهَا.');
+  }
+
+  let studentPos = null;
+  function placeSearchDisc(evt) {
+    const svg = document.getElementById('svg-search');
+    const rect = svg.getBoundingClientRect();
+    const x = (evt.clientX - rect.left) * (360 / rect.width);
+    const y = (evt.clientY - rect.top) * (220 / rect.height);
+    studentPos = { x, y };
+    const dot = document.getElementById('student-dot');
+    dot.setAttribute('cx', x);
+    dot.setAttribute('cy', y);
+  }
+
+  function checkSearch() {
+    const fb = document.getElementById('fb-s1');
+    if (!studentPos) {
+      fb.className = 'feedback-msg err';
+      fb.textContent = 'اُنْقُرْ عَلَى الشَّبَكَةِ لِرَسْمِ الْقُرَيْصَةِ أَوَّلاً.';
+      return;
+    }
+    const dist = Math.hypot(studentPos.x - 240, studentPos.y - 110);
+    const isOk = dist <= 18;
+    document.getElementById('ans-line1').style.display = 'block';
+    document.getElementById('ans-line2').style.display = 'block';
+    recordResult('s1', isOk,
+      'عَبْقَرِيٌّ! وَضَعْتَ الْقُرَيْصَةَ فِي نُقْطَةِ تَقَاطُعِ الْخَطَّيْنِ بِدِقَّةٍ.',
+      'قَرِيبٌ جِدًّا! اُنْظُرْ إِلَى تَقَاطُعِ الْخَطِّ الْأَحْمَرِ وَالْخَطِّ الْأَخْضَرِ.');
+  }
+
+  function updateCounters() {
+    const stages = {
+      discover: { ok: 0, err: 0 },
+      do: { ok: 0, err: 0 },
+      practice: { ok: 0, err: 0 },
+      search: { ok: 0, err: 0 }
+    };
+    let totalOk = 0;
+    let totalErr = 0;
+
+    for (const [qId, status] of Object.entries(answered)) {
+      const st = stageMap[qId];
+      if (status === 'ok') {
+        stages[st].ok++;
+        totalOk++;
+      } else {
+        stages[st].err++;
+        totalErr++;
+      }
+    }
+
+    for (const st of Object.keys(stages)) {
+      const el = document.getElementById('cnt-' + st);
+      if (el) {
+        el.innerHTML = `<span class="c-ok">✓ الصَّوَابُ: <span class="ltr">${stages[st].ok}</span></span>` +
+                       `<span class="c-err">✗ الْخَطَأُ: <span class="ltr">${stages[st].err}</span></span>`;
+      }
+    }
+
+    document.getElementById('total-ok').textContent = totalOk;
+    document.getElementById('total-err').textContent = totalErr;
+
+    const totalAttempts = totalOk + totalErr;
+    const rawPct = totalAttempts === 0 ? 0 : Math.round((totalOk / totalAttempts) * 100);
+    const pct = Math.min(100, Math.max(0, rawPct));
+
+    document.getElementById('gauge-pct').textContent = pct + '%';
+    const circle = document.getElementById('gauge-circle');
+    const circumference = 2 * Math.PI * 52;
+    const offset = circumference - (pct / 100) * circumference;
+    circle.style.strokeDashoffset = offset;
+
+    const noteEl = document.getElementById('final-note');
+    if (pct >= 85) {
+      circle.style.stroke = '#16a34a';
+      noteEl.textContent = 'مُمْتَازٌ جِدًّا! أَنْتَ بَطَلٌ فِي الِاسْتِقَامِيَّةِ 🌟';
+    } else if (pct >= 60) {
+      circle.style.stroke = '#2563eb';
+      noteEl.textContent = 'جَيِّدٌ! وَاَصِلِ التَّمَرُّنَ بِاسْتِعْمَالِ الْمِسْطَرَةِ 👍';
+    } else if (totalAttempts > 0) {
+      circle.style.stroke = '#dc2626';
+      noteEl.textContent = 'تَحْتَاجُ إِلَى بَعْضِ الْمُرَاجَعَةِ، اسْتَعْمِلِ الْمِسْطَرَةَ الرَّقْمِيَّةَ وَأَعِدِ الْمُحَاوَلَةَ 💪';
+    }
+  }
+
+  (function buildRuler() {
+    const svg = document.getElementById('ruler-svg');
+    const ns = 'http://www.w3.org/2000/svg';
+    for (let cm = 0; cm <= 15; cm++) {
+      const x = cm * 30;
+      const line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', x); line.setAttribute('y1', 0);
+      line.setAttribute('x2', x); line.setAttribute('y2', 18);
+      line.setAttribute('stroke', '#0f172a'); line.setAttribute('stroke-width', '2');
+      svg.appendChild(line);
+
+      if (cm < 15) {
+        const half = document.createElementNS(ns, 'line');
+        half.setAttribute('x1', x + 15); half.setAttribute('y1', 0);
+        half.setAttribute('x2', x + 15); half.setAttribute('y2', 12);
+        half.setAttribute('stroke', '#475569'); half.setAttribute('stroke-width', '1');
+        svg.appendChild(half);
+      }
+
+      const txt = document.createElementNS(ns, 'text');
+      txt.setAttribute('x', cm === 0 ? 4 : x);
+      txt.setAttribute('y', 32);
+      txt.setAttribute('font-size', '11');
+      txt.setAttribute('font-weight', '700');
+      txt.setAttribute('text-anchor', cm === 0 ? 'start' : 'middle');
+      txt.setAttribute('fill', '#0f172a');
+      txt.textContent = cm;
+      svg.appendChild(txt);
+    }
+  })();
+
+  const ruler = document.getElementById('floating-ruler');
+  const handle = document.getElementById('ruler-handle');
+  let rx = 20, ry = 180, angle = 0;
+  let dragging = false, startX = 0, startY = 0;
+  let pinchStartAngle = null, pinchInitialAngle = 0;
+
+  function applyRuler() {
+    ruler.style.left = rx + 'px';
+    ruler.style.top = ry + 'px';
+    ruler.style.transform = `rotate(${angle}deg)`;
+  }
+  applyRuler();
+
+  function toggleRuler() {
+    ruler.classList.toggle('visible');
+    const btn = document.getElementById('toggle-ruler-btn');
+    btn.textContent = ruler.classList.contains('visible') ? '📏 إِخْفَاءُ الْمِسْطَرَةِ' : '📏 إِظْهَارُ الْمِسْطَرَةِ';
+  }
+
+  function rotateRuler(deg) {
+    angle += deg;
+    if (!ruler.classList.contains('visible')) toggleRuler();
+    applyRuler();
+  }
+
+  function resetRuler() {
+    rx = 20; ry = 180; angle = 0;
+    applyRuler();
+  }
+
+  handle.addEventListener('pointerdown', (e) => {
+    if (e.isPrimary) {
+      dragging = true;
+      startX = e.clientX - rx;
+      startY = e.clientY - ry;
+      handle.setPointerCapture(e.pointerId);
+    }
+  });
+  handle.addEventListener('pointermove', (e) => {
+    if (dragging) {
+      rx = e.clientX - startX;
+      ry = e.clientY - startY;
+      applyRuler();
+    }
+  });
+  handle.addEventListener('pointerup', () => { dragging = false; });
+
+  ruler.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2) {
+      const t1 = e.touches[0], t2 = e.touches[1];
+      pinchStartAngle = Math.atan2(t2.clientY - t1.clientY, t2.clientX - t1.clientX) * (180 / Math.PI);
+      pinchInitialAngle = angle;
+    }
+  }, { passive: true });
+
+  ruler.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 2 && pinchStartAngle !== null) {
+      const t1 = e.touches[0], t2 = e.touches[1];
+      const curAngle = Math.atan2(t2.clientY - t1.clientY, t2.clientX - t1.clientX) * (180 / Math.PI);
+      angle = pinchInitialAngle + (curAngle - pinchStartAngle);
+      applyRuler();
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>
