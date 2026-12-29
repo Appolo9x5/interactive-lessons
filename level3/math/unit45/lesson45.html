@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدرس 45: حَلُّ مُشْكِلَاتٍ (1) - رياضيات السنة الثالثة</title>
+    <!-- مكتبة Telegram WebApp (أُضيفت للحماية) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+        :root {
+            --primary: #1e88e5;
+            --primary-dark: #1565c0;
+            --secondary: #ff9800;
+            --success: #2e7d32;
+            --success-bg: #e8f5e9;
+            --error: #c62828;
+            --error-bg: #ffebee;
+            --bg-page: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-main: #263238;
+            --text-muted: #546e7a;
+            --border: #cfd8dc;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(30, 136, 229, 0.25);
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        section.stage {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e0e7ef;
+        }
+
+        .stage-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stage-header.learn { border-color: #2e7d32; }
+        .stage-header.practice { border-color: #ef6c00; }
+        .stage-header.search { border-color: #6a1b9a; }
+
+        .stage-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .stage-header.learn .stage-title { color: #2e7d32; }
+        .stage-header.practice .stage-title { color: #ef6c00; }
+        .stage-header.search .stage-title { color: #6a1b9a; }
+
+        .problem-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .problem-text {
+            font-size: 1.12rem;
+            font-weight: 500;
+            margin-bottom: 14px;
+            color: #1e293b;
+        }
+
+        .math-ltr {
+            display: inline-block;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-weight: 700;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e3f2fd;
+            padding: 2px 8px;
+            border-radius: 6px;
+            color: #0d47a1;
+            margin: 2px;
+        }
+
+        .eq-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            direction: ltr;
+            unicode-bidi: isolate;
+            margin: 12px 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        input[type="number"], input[type="text"] {
+            width: 85px;
+            padding: 8px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            direction: ltr;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.2);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .option-card {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            text-align: center;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: #e3f2fd;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .correct {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+            color: var(--success) !important;
+        }
+
+        .incorrect {
+            border-color: var(--error) !important;
+            background-color: var(--error-bg) !important;
+            color: var(--error) !important;
+        }
+
+        .btn-check {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-check:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-check:disabled {
+            background: #b0bec5;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .stage-counter {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+            display: flex;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .stage-counter .c-ok { color: var(--success); }
+        .stage-counter .c-err { color: var(--error); }
+
+        .learn-box {
+            background: #e8f5e9;
+            border-right: 5px solid #2e7d32;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1.12rem;
+            color: #1b5e20;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .shop-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .shop-item .emoji { font-size: 2rem; display: block; }
+        .shop-item .name { font-weight: 700; font-size: 0.95rem; margin: 4px 0; }
+        .shop-item .price {
+            background: #fff3e0;
+            color: #e65100;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            direction: ltr;
+        }
+
+        .map-svg-container {
+            text-align: center;
+            margin: 14px 0;
+            background: #faf6eb;
+            border: 2px solid #d4c5a9;
+            border-radius: 12px;
+            padding: 10px;
+            overflow-x: auto;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .circle-wrap {
+            width: 160px;
+            height: 160px;
+            margin: 16px auto;
+            position: relative;
+        }
+
+        .circle-wrap svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: #e2e8f0;
+            stroke-width: 14;
+        }
+
+        .circle-progress {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 14;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.6s ease, stroke 0.4s ease;
+        }
+
+        .circle-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            direction: ltr;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 16px 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .btn-reset {
+            background: #ef6c00;
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-reset:hover { background: #e65100; }
+
+        /* ========================================
+           نافذة قفل الاشتراك الإجباري (أُضيفت)
+           ======================================== */
+        #sub-lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            text-align: center;
+        }
+        .lock-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+            border: 2px solid #e1f5fe;
+            max-width: 380px;
+            width: 100%;
+        }
+        .lock-icon { font-size: 50px; margin-bottom: 12px; }
+        .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+        .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+        .btn-channel {
+            display: block;
+            width: 100%;
+            background: #0288d1;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+        }
+        .btn-check-sub {
+            width: 100%;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            padding: 13px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .sub-status-msg {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            min-height: 24px;
+        }
+
+        /* زر العودة إلى الفهرس (أُضيف) */
+        .btn-back-home {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 20px auto 10px auto;
+            background: #0d47a1;
+            color: #ffffff;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========================================
+     نافذة قفل الاشتراك الإجباري (أُضيفت)
+     ======================================== -->
+<div id="sub-lock-screen">
+    <div class="lock-box">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+        <div class="lock-desc">
+            لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+        </div>
+        <a href="https://t.me/c/3910412986" target="_blank" class="btn-channel" id="channel-link">
+            📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+        </a>
+        <button class="btn-check-sub" onclick="verifySubscription()">
+            ✅ تَأْكِيدُ الاِشْتِرَاكِ
+        </button>
+        <div id="sub-status-msg" class="sub-status-msg"></div>
+    </div>
+</div>
+
+    <header>
+        <h1>حَلُّ مُشْكِلَاتٍ (1)</h1>
+        <p>الرياضيات – السَّنَةُ الثَّالِثَةُ ابْتِدَائِيٌّ – الدَّرْسُ 45</p>
+        <span class="badge">الْمَرْجِعُ: كِتَابُ التِّلْمِيذِ ص 70 | كُرَّاسُ الْأَنْشِطَةِ ص 44</span>
+    </header>
+
+    <!-- 1. أكتشف -->
+    <section class="stage" id="stage-discover">
+        <div class="stage-header">
+            <span class="stage-title">🔍 أَكْتَشِفُ</span>
+        </div>
+
+        <!-- الجزء الأول من أكتشف -->
+        <div class="problem-box">
+            <p class="problem-text">
+                <strong>1.</strong> عُمُرُ سَعِيدٍ <span class="math-ltr">22</span> سَنَةً وَوَزْنُهُ <span class="math-ltr">61 kg</span>. عُمُرُ أَحْمَدَ يَقِلُّ <span class="math-ltr">7</span> سَنَوَاتٍ عَنْ عُمُرِ سَعِيدٍ.<br>
+                <strong>السُّؤَالُ:</strong> مَا هُوَ عُمُرُ أَحْمَدَ؟ اخْتَرِ الْجَوَابَ الصَّحِيحَ:
+            </p>
+            <div class="options-grid" id="q1-options">
+                <div class="option-card" onclick="selectOption('q1', 0, this)">
+                    <strong>الْحَلُّ الْأَوَّلُ</strong><br>
+                    <span class="math-ltr">61 - 22 = 39</span><br>
+                    عُمُرُ أَحْمَدَ: <span class="math-ltr">39</span> سَنَةً
+                </div>
+                <div class="option-card" onclick="selectOption('q1', 1, this)">
+                    <strong>الْحَلُّ الثَّانِي</strong><br>
+                    عُمُرُ سَعِيدٍ <span class="math-ltr">22</span><br>
+                    عُمُرُ أَحْمَدَ <span class="math-ltr">7</span><br>
+                    عُمُرُ أَحْمَدَ: <span class="math-ltr">15</span> سَنَةً
+                </div>
+                <div class="option-card" onclick="selectOption('q1', 2, this)">
+                    <strong>الْحَلُّ الثَّالِثُ</strong><br>
+                    <span class="math-ltr">22 - 7 = 15</span><br>
+                    عُمُرُ أَحْمَدَ: <span class="math-ltr">15</span> سَنَةً
+                </div>
+            </div>
+            <button class="btn-check" id="btn-q1" onclick="checkQ1()">تَحَقَّقْ</button>
+            <div class="feedback" id="fb-q1"></div>
+        </div>
+
+        <!-- الجزء الثاني من أكتشف -->
+        <div class="problem-box">
+            <p class="problem-text">
+                <strong>2.</strong> لِتَحْضِيرِ طَبَقٍ مِنَ الْمَعْكُرُونَةِ، أَخَذَتِ الْأُمُّ <span class="math-ltr">380 g</span> مِنْ كِيسٍ وَزْنُهُ <span class="math-ltr">500 g</span> وَقَامَتْ بِطَهْيِهِ لِمُدَّةِ <span class="math-ltr">20</span> دَقِيقَةً.<br>
+                <strong>أ) مَا هُوَ وَزْنُ الْمَعْكُرُونَةِ الْبَاقِيَةِ فِي الْكِيسِ؟</strong>
+            </p>
+            <div class="eq-row">
+                <input type="number" id="q2a-1" aria-label="العدد الأول">
+                <span>−</span>
+                <input type="number" id="q2a-2" aria-label="العدد الثاني">
+                <span>=</span>
+                <input type="number" id="q2a-res" aria-label="النتيجة">
+                <span>g</span>
+            </div>
+            <p class="problem-text" style="margin-top:14px;">
+                <strong>ب) أَيْنَ الْمَعْلُومَةُ غَيْرُ الضَّرُورِيَّةِ لِلْحَلِّ؟</strong>
+            </p>
+            <div class="options-grid" id="q2b-options">
+                <div class="option-card" onclick="selectOption('q2b', 0, this)">وَزْنُ الْكِيسِ (<span class="math-ltr">500 g</span>)</div>
+                <div class="option-card" onclick="selectOption('q2b', 1, this)">مُدَّةُ الطَّهْيِ (<span class="math-ltr">20</span> دَقِيقَةً)</div>
+                <div class="option-card" onclick="selectOption('q2b', 2, this)">الْكَمِّيَّةُ الْمَأْخُوذَةُ (<span class="math-ltr">380 g</span>)</div>
+            </div>
+            <button class="btn-check" id="btn-q2" onclick="checkQ2()">تَحَقَّقْ</button>
+            <div class="feedback" id="fb-q2"></div>
+        </div>
+
+        <div class="stage-counter">
+            <span class="c-ok">✓ الصَّوَابُ: <span id="discover-ok">0</span></span>
+            <span class="c-err">✗ الْخَطَأُ: <span id="discover-err">0</span></span>
+        </div>
+    </section>
+
+    <!-- 2. أنجز -->
+    <section class="stage" id="stage-do">
+        <div class="stage-header">
+            <span class="stage-title">✏️ أُنْجِزُ</span>
+        </div>
+        <div class="problem-box">
+            <p class="problem-text">
+                فَتَحَ فِي الْحَيِّ مَحَلٌّ جَدِيدٌ لِبَيْعِ لَوَازِمِ الرِّيَاضَةِ:
+            </p>
+            <div class="shop-grid">
+                <div class="shop-item">
+                    <span class="emoji">⚽</span>
+                    <div class="name">كُرَةُ قَدَمٍ</div>
+                    <span class="price">850 DA</span>
+                </div>
+                <div class="shop-item">
+                    <span class="emoji">🩳</span>
+                    <div class="name">تُبَّانٌ</div>
+                    <span class="price">800 DA</span>
+                </div>
+                <div class="shop-item">
+                    <span class="emoji">🏓</span>
+                    <div class="name">كُرَةُ تِنِسِ الطَّاوِلَةِ</div>
+                    <span class="price">90 DA</span>
+                </div>
+                <div class="shop-item">
+                    <span class="emoji">🎾</span>
+                    <div class="name">مِضْرَبٌ</div>
+                    <span class="price">500 DA</span>
+                </div>
+            </div>
+
+            <p class="problem-text" style="margin-top:16px;">
+                <strong>1.</strong> اشْتَرَى مِنْهُ أَيْمَنُ <span class="math-ltr">12</span> كُرَةَ تِنِسِ الطَّاوِلَةِ وَمَضْرَبَيْنِ لِفَرِيقِ الْمَدْرَسَةِ.<br>
+                مَا هُوَ ثَمَنُ مُشْتَرَيَاتِ أَيْمَنَ؟
+            </p>
+            <div class="eq-row">
+                <span>(12 × 90) + (2 × 500) =</span>
+                <input type="number" id="q3a-res" aria-label="ثمن مشتريات أيمن">
+                <span>DA</span>
+            </div>
+
+            <p class="problem-text" style="margin-top:16px;">
+                <strong>2.</strong> اشْتَرَى أَحْمَدُ كُرَةَ قَدَمٍ وَتُبَّانًا.<br>
+                مَا هُوَ ثَمَنُ مُشْتَرَيَاتِ أَحْمَدَ؟
+            </p>
+            <div class="eq-row">
+                <input type="number" id="q3b-1" aria-label="ثمن الكرة">
+                <span>+</span>
+                <input type="number" id="q3b-2" aria-label="ثمن التبان">
+                <span>=</span>
+                <input type="number" id="q3b-res" aria-label="ثمن مشتريات أحمد">
+                <span>DA</span>
+            </div>
+
+            <button class="btn-check" id="btn-q3" onclick="checkQ3()">تَحَقَّقْ</button>
+            <div class="feedback" id="fb-q3"></div>
+        </div>
+        <div class="stage-counter">
+            <span class="c-ok">✓ الصَّوَابُ: <span id="do-ok">0</span></span>
+            <span class="c-err">✗ الْخَطَأُ: <span id="do-err">0</span></span>
+        </div>
+    </section>
+
+    <!-- 3. تعلمت -->
+    <section class="stage">
+        <div class="stage-header learn">
+            <span class="stage-title">💡 تَعَلَّمْتُ</span>
+        </div>
+        <div class="learn-box">
+            تَتَكَوَّنُ الْمُشْكِلَةُ مِنْ نَصٍّ وَأَسْئِلَةٍ. يُمْكِنُنِي الْإِجَابَةُ عَنِ الْأَسْئِلَةِ عِنْدَمَا أَفْهَمُ النَّصَّ وَأَسْتَخْرِجُ مِنْهُ الْمَعْلُومَاتِ الَّتِي تُفِيدُنِي فِي الْإِجَابَةِ.<br>
+            الْمُشْكِلَةُ تَكُونُ فِي أَشْكَالٍ مُخْتَلِفَةٍ (نَصٌّ، وَثِيقَةٌ، جَدْوَلٌ، مُخَطَّطٌ أَوْ رَسْمٌ).<br>
+            لِلْإِجَابَةِ عَنِ الْأَسْئِلَةِ نَحْتَاجُ أَحْيَانًا إِلَى إِجْرَاءِ حِسَابَاتٍ.
+        </div>
+    </section>
+
+    <!-- 4. أتمرن -->
+    <section class="stage" id="stage-practice">
+        <div class="stage-header practice">
+            <span class="stage-title">📝 أَتَمَرَّنُ</span>
+        </div>
+
+        <!-- تمرين 1 -->
+        <div class="problem-box">
+            <p class="problem-text">
+                <strong>1.</strong> مَا هُوَ وَزْنُ مِحْفَظَةِ أَيْمَنَ عِنْدَمَا يَضَعُ فِيهَا كُلَّ أَدَوَاتِهِ الَّتِي تَظْهَرُ فِي الصُّورَةِ؟<br>
+                (الْمِحْفَظَةُ فَارِغَةٌ <span class="math-ltr">1200 g</span>، كِتَابَانِ كُلُّ وَاحِدٍ <span class="math-ltr">125 g</span>، كُرَّاسٌ <span class="math-ltr">135 g</span>، مِقْلَمَةٌ <span class="math-ltr">35 g</span>، وَ<span class="math-ltr">5</span> أَقْلَامٍ كُلُّ قَلَمٍ <span class="math-ltr">15 g</span>).
+            </p>
+            <div class="eq-row">
+                <span>1200 + 125 + 125 + 135 + 35 + (5 × 15) =</span>
+                <input type="number" id="q4-res" aria-label="وزن المحفظة">
+                <span>g</span>
+            </div>
+            <button class="btn-check" id="btn-q4" onclick="checkQ4()">تَحَقَّقْ</button>
+            <div class="feedback" id="fb-q4"></div>
+        </div>
+
+        <!-- تمرين 2 -->
+        <div class="problem-box">
+            <p class="problem-text">
+                <strong>2.</strong> مَا هُوَ الْفَرْقُ (بِالْكِيلُومِتْرِ) بَيْنَ طُولَيِ الْمَسَارَيْنِ الْأَخْضَرِ وَالْأَحْمَرِ؟
+            </p>
+            <div class="map-svg-container">
+                <svg viewBox="0 0 420 260" width="380" height="235">
+                    <path d="M 40,220 Q 120,240 200,230 T 380,200 L 400,60 L 320,30 L 220,35 L 120,65 L 60,150 Z" fill="#d4b46a" stroke="#5d4037" stroke-width="2"/>
+                    <!-- المسار الأحمر: الجزائر - وهران - بشار -->
+                    <path d="M 240,42 Q 180,68 125,70" fill="none" stroke="#d32f2f" stroke-width="4"/>
+                    <path d="M 125,70 Q 100,130 95,205" fill="none" stroke="#d32f2f" stroke-width="4"/>
+                    <!-- المسار الأخضر: الجزائر - قسنطينة - غرداية -->
+                    <path d="M 240,42 Q 290,52 330,68" fill="none" stroke="#2e7d32" stroke-width="4"/>
+                    <path d="M 330,68 Q 270,130 220,200" fill="none" stroke="#2e7d32" stroke-width="4"/>
+                    <!-- النقاط -->
+                    <circle cx="240" cy="42" r="5" fill="#000"/><text x="240" y="25" font-size="14" font-weight="bold" fill="#b71c1c" text-anchor="middle">الجزائر</text>
+                    <circle cx="125" cy="70" r="5" fill="#000"/><text x="105" y="65" font-size="13" font-weight="bold" fill="#000" text-anchor="end">وهران</text>
+                    <circle cx="95" cy="205" r="5" fill="#000"/><text x="75" y="210" font-size="13" font-weight="bold" fill="#000" text-anchor="end">بشار</text>
+                    <circle cx="330" cy="68" r="5" fill="#000"/><text x="345" y="85" font-size="13" font-weight="bold" fill="#000" text-anchor="start">قسنطينة</text>
+                    <circle cx="220" cy="200" r="5" fill="#000"/><text x="220" y="220" font-size="13" font-weight="bold" fill="#000" text-anchor="middle">غرداية</text>
+                    <!-- المسافات -->
+                    <text x="180" y="80" font-size="12" font-weight="bold" fill="#b71c1c" direction="ltr">425 km</text>
+                    <text x="108" y="145" font-size="12" font-weight="bold" fill="#b71c1c" direction="ltr">658 km</text>
+                    <text x="280" y="45" font-size="12" font-weight="bold" fill="#1b5e20" direction="ltr">431 km</text>
+                    <text x="255" y="135" font-size="12" font-weight="bold" fill="#1b5e20" direction="ltr">733 km</text>
+                </svg>
+            </div>
+            <p class="problem-text">الْمَسَافَةُ بَيْنَ الْجَزَائِرِ وَغَرْدَايَةَ (الْمَسَارُ الْأَخْضَرُ):</p>
+            <div class="eq-row">
+                <input type="number" id="q5-g1"> <span>+</span> <input type="number" id="q5-g2"> <span>=</span> <input type="number" id="q5-gres"> <span>km</span>
+            </div>
+            <p class="problem-text">الْمَسَافَةُ بَيْنَ الْجَزَائِرِ وَبَشَّارَ (الْمَسَارُ الْأَحْمَرُ):</p>
+            <div class="eq-row">
+                <input type="number" id="q5-r1"> <span>+</span> <input type="number" id="q5-r2"> <span>=</span> <input type="number" id="q5-rres"> <span>km</span>
+            </div>
+            <p class="problem-text">الْفَرْقُ بَيْنَ الْمَسَارَيْنِ:</p>
+            <div class="eq-row">
+                <input type="number" id="q5-d1"> <span>−</span> <input type="number" id="q5-d2"> <span>=</span> <input type="number" id="q5-dres"> <span>km</span>
+            </div>
+            <button class="btn-check" id="btn-q5" onclick="checkQ5()">تَحَقَّقْ</button>
+            <div class="feedback" id="fb-q5"></div>
+        </div>
+
+        <!-- تمرين 3 -->
+        <div class="problem-box">
+            <p class="problem-text">
+                <strong>3.</strong> وَصَلَتْ مَرْيَمُ إِلَى الْمَلْعَبِ عَلَى السَّاعَةِ <span class="math-ltr">9:00</span>، قَامَتْ بِـ <span class="math-ltr">4</span> دَوْرَاتٍ عَلَى مِضْمَارِ أَلْعَابِ الْقُوَى الَّذِي يَبْلُغُ طُولُهُ <span class="math-ltr">400 m</span>، ثُمَّ غَادَرَتِ الْمَلْعَبَ عَلَى السَّاعَةِ <span class="math-ltr">10:30</span>. فِي طَرِيقِ عَوْدَتِهَا اشْتَرَتْ عُلْبَةَ عَصِيرٍ بِـ <span class="math-ltr">85 DA</span> وَقِطْعَةَ شُوكُولَاطَةٍ بِـ <span class="math-ltr">110 DA</span>.<br>
+                <strong>أ) مَا هِيَ الْمَسَافَةُ الَّتِي قَطَعَتْهَا أَثْنَاءَ التَّدْرِيبِ؟</strong>
+            </p>
+            <div class="eq-row">
+                <span>4 × 400 =</span>
+                <input type="number" id="q6a-res">
+                <span>m</span>
+            </div>
+            <p class="problem-text"><strong>ب) مَا هُوَ الْمَبْلَغُ الَّذِي صَرَفَتْهُ مَرْيَمُ؟</strong></p>
+            <div class="eq-row">
+                <span>85 + 110 =</span>
+                <input type="number" id="q6b-res">
+                <span>DA</span>
+            </div>
+            <button class="btn-check" id="btn-q6" onclick="checkQ6()">تَحَقَّقْ</button>
+            <div class="feedback" id="fb-q6"></div>
+        </div>
+
+        <div class="stage-counter">
+            <span class="c-ok">✓ الصَّوَابُ: <span id="practice-ok">0</span></span>
+            <span class="c-err">✗ الْخَطَأُ: <span id="practice-err">0</span></span>
+        </div>
+    </section>
+
+    <!-- 5. أبحث -->
+    <section class="stage" id="stage-search">
+        <div class="stage-header search">
+            <span class="stage-title">🏆 أَبْحَثُ</span>
+        </div>
+        <div class="problem-box">
+            <p class="problem-text">
+                وَزْنُ كَرِيمٍ <span class="math-ltr">31 kg</span> وَوَزْنُ سُعَادَ <span class="math-ltr">39 kg</span>. قَالَتْ لَهُمَا لَيْلَى: الْفَرْقُ بَيْنَ وَزْنِي وَوَزْنِ كُلٍّ مِنْكُمَا هُوَ <span class="math-ltr">4 kg</span>.<br>
+                <strong>مَا هُوَ وَزْنُ لَيْلَى؟</strong>
+            </p>
+            <div class="eq-row">
+                <span>وَزْنُ لَيْلَى:</span>
+                <input type="number" id="q7-res">
+                <span>kg</span>
+            </div>
+            <button class="btn-check" id="btn-q7" onclick="checkQ7()">تَحَقَّقْ</button>
+            <div class="feedback" id="fb-q7"></div>
+        </div>
+        <div class="stage-counter">
+            <span class="c-ok">✓ الصَّوَابُ: <span id="search-ok">0</span></span>
+            <span class="c-err">✗ الْخَطَأُ: <span id="search-err">0</span></span>
+        </div>
+    </section>
+
+    <!-- التقرير النهائي الشامل -->
+    <section class="summary-card">
+        <h2 style="color: var(--primary-dark); font-size: 1.5rem;">📊 حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ</h2>
+        <div class="circle-wrap">
+            <svg viewBox="0 0 160 160">
+                <circle class="circle-bg" cx="80" cy="80" r="68"></circle>
+                <circle class="circle-progress" id="progress-ring" cx="80" cy="80" r="68" stroke-dasharray="427.26" stroke-dashoffset="427.26"></circle>
+            </svg>
+            <div class="circle-text" id="score-percent">0%</div>
+        </div>
+        <div class="stats-row">
+            <span style="color: var(--success);">✓ مَجْمُوعُ الصَّوَابِ: <span id="total-ok">0</span></span>
+            <span style="color: var(--error);">✗ مَجْمُوعُ الْخَطَأِ: <span id="total-err">0</span></span>
+        </div>
+        <button class="btn-reset" onclick="location.reload()">🔄 إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ</button>
+    </section>
+
+    <!-- ========================================
+         زر العودة إلى الفهرس (أُضيف)
+         ======================================== -->
+    <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+
+<!-- ========================================
+     سكريبت الحماية (أُضيف)
+     ======================================== -->
+<script>
+    // إعدادات القناة - السنة الثالثة
+    const CHANNEL_ID = "-1003910412986";
+
+    // تهيئة Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+        tg.ready();
+        tg.expand();
+    }
+
+    async function verifySubscription() {
+        const statusMsg = document.getElementById('sub-status-msg');
+        statusMsg.style.color = "#0288d1";
+        statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+        let userId = null;
+        if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            userId = tg.initDataUnsafe.user.id;
+        }
+
+        if (!userId) {
+            statusMsg.style.color = "#e65100";
+            statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+            return;
+        }
+
+        try {
+            const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.isSubscribed) {
+                statusMsg.style.color = "#2e7d32";
+                statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+                setTimeout(() => {
+                    document.getElementById('sub-lock-screen').style.display = 'none';
+                }, 600);
+            } else {
+                statusMsg.style.color = "#c62828";
+                statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+            }
+        } catch (error) {
+            statusMsg.style.color = "#c62828";
+            statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+        }
+    }
+
+    window.addEventListener('load', () => {
+        verifySubscription();
+    });
+</script>
+
+    <!-- ========================================
+         سكريبت الدرس الأصلي (كما هو دون تغيير)
+         ======================================== -->
+    <script>
+        const selections = { q1: null, q2b: null };
+        const scores = {
+            discover: { ok: 0, err: 0 },
+            do: { ok: 0, err: 0 },
+            practice: { ok: 0, err: 0 },
+            search: { ok: 0, err: 0 }
+        };
+
+        function selectOption(q, idx, el) {
+            const container = document.getElementById(q + '-options');
+            container.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selections[q] = idx;
+        }
+
+        function updateTotals() {
+            let totalOk = 0;
+            let totalErr = 0;
+            for (const stage in scores) {
+                document.getElementById(stage + '-ok').textContent = scores[stage].ok;
+                document.getElementById(stage + '-err').textContent = scores[stage].err;
+                totalOk += scores[stage].ok;
+                totalErr += scores[stage].err;
+            }
+            document.getElementById('total-ok').textContent = totalOk;
+            document.getElementById('total-err').textContent = totalErr;
+
+            const totalAttempts = totalOk + totalErr;
+            let pct = totalAttempts > 0 ? Math.round((totalOk / totalAttempts) * 100) : 0;
+            if (pct > 100) pct = 100;
+
+            document.getElementById('score-percent').textContent = pct + '%';
+            const ring = document.getElementById('progress-ring');
+            const circumference = 427.26;
+            ring.style.strokeDashoffset = circumference - (pct / 100) * circumference;
+
+            if (pct >= 80) ring.style.stroke = '#2e7d32';
+            else if (pct >= 50) ring.style.stroke = '#ff9800';
+            else ring.style.stroke = '#c62828';
+        }
+
+        function showFeedback(id, isOk, msg) {
+            const fb = document.getElementById(id);
+            fb.className = 'feedback show ' + (isOk ? 'correct' : 'incorrect');
+            fb.innerHTML = msg;
+        }
+
+        function checkQ1() {
+            if (selections.q1 === null) {
+                showFeedback('fb-q1', false, 'اخْتَرْ إِجَابَةً أَوَّلًا.');
+                return;
+            }
+            const cards = document.getElementById('q1-options').querySelectorAll('.option-card');
+            cards.forEach(c => c.classList.remove('correct', 'incorrect'));
+            if (selections.q1 === 2) {
+                cards[2].classList.add('correct');
+                scores.discover.ok++;
+                showFeedback('fb-q1', true, 'أَحْسَنْتَ! الْحَلُّ الثَّالِثُ صَحِيحٌ: 22 - 7 = 15 سَنَةً، لِأَنَّ وَزْنَ سَعِيدٍ (61 kg) مَعْلُومَةٌ غَيْرُ ضَرُورِيَّةٍ.');
+                document.getElementById('btn-q1').disabled = true;
+            } else {
+                cards[selections.q1].classList.add('incorrect');
+                scores.discover.err++;
+                showFeedback('fb-q1', false, 'حَاوِلْ مَرَّةً أُخْرَى. اِسْتَخْرِجْ عُمُرَ سَعِيدٍ (22) وَاِطْرَحْ مِنْهُ 7.');
+            }
+            updateTotals();
+        }
+
+        function checkQ2() {
+            const n1 = parseInt(document.getElementById('q2a-1').value);
+            const n2 = parseInt(document.getElementById('q2a-2').value);
+            const res = parseInt(document.getElementById('q2a-res').value);
+            const okA = (n1 === 500 && n2 === 380 && res === 120);
+            const okB = (selections.q2b === 1);
+
+            if (okA) { scores.discover.ok++; } else { scores.discover.err++; }
+            if (okB) { scores.discover.ok++; } else { scores.discover.err++; }
+
+            if (okA && okB) {
+                showFeedback('fb-q2', true, 'إِجَابَتُكَ صَحِيحَةٌ! 500 - 380 = 120 g، وَمُدَّةُ الطَّهْيِ (20 دَقِيقَةً) غَيْرُ ضَرُورِيَّةٍ لِلْحَلِّ.');
+                document.getElementById('btn-q2').disabled = true;
+            } else {
+                showFeedback('fb-q2', false, 'رَاجِعْ إِجَابَتَكَ: 500 − 380 = 120 g، وَالْمَعْلُومَةُ غَيْرُ الضَّرُورِيَّةِ هِيَ مُدَّةُ الطَّهْيِ.');
+            }
+            updateTotals();
+        }
+
+        function checkQ3() {
+            const aymen = parseInt(document.getElementById('q3a-res').value);
+            const a1 = parseInt(document.getElementById('q3b-1').value);
+            const a2 = parseInt(document.getElementById('q3b-2').value);
+            const ahmed = parseInt(document.getElementById('q3b-res').value);
+
+            const okA = (aymen === 2080);
+            const okB = ((a1 === 850 && a2 === 800 || a1 === 800 && a2 === 850) && ahmed === 1650);
+
+            if (okA) scores.do.ok++; else scores.do.err++;
+            if (okB) scores.do.ok++; else scores.do.err++;
+
+            if (okA && okB) {
+                showFeedback('fb-q3', true, 'مُمْتَازٌ! مُشْتَرَيَاتُ أَيْمَنَ 2080 DA، وَمُشْتَرَيَاتُ أَحْمَدَ 1650 DA.');
+                document.getElementById('btn-q3').disabled = true;
+            } else {
+                showFeedback('fb-q3', false, 'تَحَقَّقْ مِنَ الْحِسَابِ: أَيْمَنُ (1080 + 1000 = 2080 DA)، أَحْمَدُ (850 + 800 = 1650 DA).');
+            }
+            updateTotals();
+        }
+
+        function checkQ4() {
+            const res = parseInt(document.getElementById('q4-res').value);
+            if (res === 1695) {
+                scores.practice.ok++;
+                showFeedback('fb-q4', true, 'رَائِعٌ! وَزْنُ مِحْفَظَةِ أَيْمَنَ هُوَ 1695 g.');
+                document.getElementById('btn-q4').disabled = true;
+            } else {
+                scores.practice.err++;
+                showFeedback('fb-q4', false, 'خَطَأٌ. اِجْمَعْ: 1200 + 250 + 135 + 35 + 75.');
+            }
+            updateTotals();
+        }
+
+        function checkQ5() {
+            const g1 = parseInt(document.getElementById('q5-g1').value);
+            const g2 = parseInt(document.getElementById('q5-g2').value);
+            const gres = parseInt(document.getElementById('q5-gres').value);
+            const r1 = parseInt(document.getElementById('q5-r1').value);
+            const r2 = parseInt(document.getElementById('q5-r2').value);
+            const rres = parseInt(document.getElementById('q5-rres').value);
+            const d1 = parseInt(document.getElementById('q5-d1').value);
+            const d2 = parseInt(document.getElementById('q5-d2').value);
+            const dres = parseInt(document.getElementById('q5-dres').value);
+
+            const okG = ((g1 === 431 && g2 === 733 || g1 === 733 && g2 === 431) && gres === 1164);
+            const okR = ((r1 === 425 && r2 === 658 || r1 === 658 && r2 === 425) && rres === 1083);
+            const okD = (d1 === 1164 && d2 === 1083 && dres === 81);
+
+            if (okG) scores.practice.ok++; else scores.practice.err++;
+            if (okR) scores.practice.ok++; else scores.practice.err++;
+            if (okD) scores.practice.ok++; else scores.practice.err++;
+
+            if (okG && okR && okD) {
+                showFeedback('fb-q5', true, 'عَمَلٌ مُتْقَنٌ! الْمَسَارُ الْأَخْضَرُ 1164 km، الْأَحْمَرُ 1083 km، وَالْفَرْقُ 81 km.');
+                document.getElementById('btn-q5').disabled = true;
+            } else {
+                showFeedback('fb-q5', false, 'رَاجِعِ الْمَسَافَاتِ: الْأَخْضَرُ (431 + 733 = 1164)، الْأَحْمَرُ (425 + 658 = 1083)، الْفَرْقُ (1164 − 1083 = 81).');
+            }
+            updateTotals();
+        }
+
+        function checkQ6() {
+            const dist = parseInt(document.getElementById('q6a-res').value);
+            const spent = parseInt(document.getElementById('q6b-res').value);
+            const okA = (dist === 1600);
+            const okB = (spent === 195);
+
+            if (okA) scores.practice.ok++; else scores.practice.err++;
+            if (okB) scores.practice.ok++; else scores.practice.err++;
+
+            if (okA && okB) {
+                showFeedback('fb-q6', true, 'أَحْسَنْتَ! الْمَسَافَةُ 1600 m، وَالْمَبْلَغُ الْمَصْرُوفُ 195 DA.');
+                document.getElementById('btn-q6').disabled = true;
+            } else {
+                showFeedback('fb-q6', false, 'تَحَقَّقْ: 4 × 400 = 1600 m، وَ85 + 110 = 195 DA.');
+            }
+            updateTotals();
+        }
+
+        function checkQ7() {
+            const res = parseInt(document.getElementById('q7-res').value);
+            if (res === 35) {
+                scores.search.ok++;
+                showFeedback('fb-q7', true, 'بَرَعْتَ! وَزْنُ لَيْلَى هُوَ 35 kg (لِأَنَّ 35 − 31 = 4 وَ 39 − 35 = 4).');
+                document.getElementById('btn-q7').disabled = true;
+            } else {
+                scores.search.err++;
+                showFeedback('fb-q7', false, 'حَاوِلْ مَرَّةً أُخْرَى. اِبْحَثْ عَنِ الْعَدَدِ الَّذِي يَقَعُ فِي الْمُنْتَصَفِ بَيْنَ 31 وَ 39.');
+            }
+            updateTotals();
+        }
+    </script>
+</body>
+</html>
+```[cite: 4, 5]
