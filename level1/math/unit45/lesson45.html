@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كِتَابَةُ مَعْلُومَاتٍ فِي جَدْوَلٍ - الدَّرْسُ 45</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- تحميل خط Cairo العربي الواضح والمناسب للأطفال -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fefce8 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        .ltr-num {
+            display: inline-block;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-variant-numeric: tabular-nums;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.12), 0 8px 10px -6px rgba(14, 165, 233, 0.08);
+        }
+        .btn-bounce:active {
+            transform: scale(0.96);
+        }
+        /* إخفاء أسهم حقول الأرقام لتكون أنظف للأطفال */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        .cell-mark {
+            transition: all 0.18s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .cell-mark:hover:not(.locked) {
+            background-color: #e0f2fe;
+            transform: scale(1.04);
+        }
+        .gauge-circle {
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+        }
+        .section-badge {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ========================================
+           نافذة قفل الاشتراك الإجباري
+           ======================================== */
+        #sub-lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            text-align: center;
+        }
+        .lock-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(2, 136, 209, 0.15);
+            border: 2px solid #e1f5fe;
+            max-width: 380px;
+            width: 100%;
+        }
+        .lock-icon { font-size: 50px; margin-bottom: 12px; }
+        .lock-title { font-size: 1.3rem; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+        .lock-desc { font-size: 1rem; color: #546e7a; line-height: 1.6; margin-bottom: 22px; }
+        .btn-channel {
+            display: block;
+            width: 100%;
+            background: #0288d1;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(2, 136, 209, 0.3);
+            font-family: 'Cairo', sans-serif;
+        }
+        .btn-check-sub {
+            width: 100%;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            padding: 13px;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+        .sub-status-msg {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            min-height: 24px;
+        }
+        .btn-back-home {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 20px auto 30px auto;
+            background: #0d47a1;
+            color: #ffffff;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body class="pb-16">
+
+    <!-- ========================================
+         نافذة قفل الاشتراك الإجباري
+         ======================================== -->
+    <div id="sub-lock-screen">
+        <div class="lock-box">
+            <div class="lock-icon">🔒</div>
+            <div class="lock-title">اشْتِرَاكٌ إِجْبَارِيٌّ</div>
+            <div class="lock-desc">
+                لِفَتْحِ الدَّرْسِ وَمُتَابَعَةِ الأَنْشِطَةِ التَّفَاعُلِيَّةِ، يُرْجَى الاِنْضِمَامُ إِلَى قَنَاتِنَا أَوَّلًا ثُمَّ الضَّغْطُ عَلَى تَأْكِيدِ الاِشْتِرَاكِ.
+            </div>
+            <a href="https://t.me/c/4456852024" target="_blank" class="btn-channel">
+                📢 الاِنْضِمَامُ إِلَى الْقَنَاةِ
+            </a>
+            <button class="btn-check-sub" onclick="verifySubscription()">
+                ✅ تَأْكِيدُ الاِشْتِرَاكِ
+            </button>
+            <div id="sub-status-msg" class="sub-status-msg"></div>
+        </div>
+    </div>
+
+    <!-- الترويسة الرئيسية -->
+    <header class="bg-gradient-to-l from-sky-500 via-blue-500 to-indigo-500 text-white py-6 px-4 shadow-lg mb-8 rounded-b-3xl">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-bold mb-3">
+                <span>📐</span>
+                <span>رِيَاضِيَّاتُ – السَّنَةُ الأُولَى ابْتِدَائِي – الدَّرْسُ <span class="ltr-num">45</span> (المَرْجِعُ ص <span class="ltr-num">63</span>)</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black tracking-wide drop-shadow-sm">
+                كِتَابَةُ مَعْلُومَاتٍ فِي جَدْوَلٍ
+            </h1>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 space-y-8">
+
+        <!-- 1. محطة أَكْتَشِفُ -->
+        <section id="sec-discover" class="bg-white rounded-3xl p-5 sm:p-8 card-shadow border-2 border-amber-200">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="section-badge bg-amber-400 text-amber-950 font-black text-xl px-5 py-2 rounded-2xl inline-flex items-center gap-2">
+                    <span>🔍</span> أَكْتَشِفُ
+                </span>
+            </div>
+
+            <p class="text-lg sm:text-xl font-bold text-slate-800 mb-4 leading-relaxed">
+                هَذِهِ مَعْلُومَاتٌ عَنْ عَدَدِ الْأَطْفَالِ الَّذِينَ يُمَارِسُونَ الرِّيَاضَةَ فِي الْمَدْرَسَةِ :
+            </p>
+
+            <!-- بطاقات المعلومات -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex items-center gap-3 text-lg font-bold">
+                    <span class="text-2xl">🏓</span>
+                    <span>تِنْسُ الطَّاوِلَةِ : <span class="ltr-num text-blue-700 font-black">3</span> أَوْلَادٍ وَ <span class="ltr-num text-pink-600 font-black">3</span> بَنَاتٍ .</span>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 flex items-center gap-3 text-lg font-bold">
+                    <span class="text-2xl">⚽</span>
+                    <span>كُرَةُ الْقَدَمِ : <span class="ltr-num text-blue-700 font-black">11</span> وَلَدًا .</span>
+                </div>
+                <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3 flex items-center gap-3 text-lg font-bold">
+                    <span class="text-2xl">🏀</span>
+                    <span>كُرَةُ السَّلَّةِ : <span class="ltr-num text-blue-700 font-black">5</span> أَوْلَادٍ وَ <span class="ltr-num text-pink-600 font-black">10</span> بَنَاتٍ .</span>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 flex items-center gap-3 text-lg font-bold">
+                    <span class="text-2xl">🏐</span>
+                    <span>الْكُرَةُ الطَّائِرَةُ : <span class="ltr-num text-blue-700 font-black">7</span> أَوْلَادٍ وَ <span class="ltr-num text-pink-600 font-black">4</span> بَنَاتٍ .</span>
+                </div>
+            </div>
+
+            <p class="text-lg font-extrabold text-indigo-700 mb-3">
+                ✍️ سَجِّلْ هَذِهِ الْمَعْلُومَاتِ فِي الْجَدْوَلِ .
+            </p>
+
+            <!-- جدول أكتشف التفاعلي -->
+            <div class="overflow-x-auto rounded-2xl border-2 border-slate-200 mb-5">
+                <table class="w-full text-center border-collapse min-w-[460px]">
+                    <thead>
+                        <tr class="bg-sky-100 text-slate-800 text-base sm:text-lg font-extrabold">
+                            <th class="p-3 border border-slate-300 bg-sky-200/70 w-28"></th>
+                            <th class="p-3 border border-slate-300">⚽ كُرَةُ الْقَدَمِ</th>
+                            <th class="p-3 border border-slate-300">🏓 تِنْسُ الطَّاوِلَةِ</th>
+                            <th class="p-3 border border-slate-300">🏐 الْكُرَةُ الطَّائِرَةُ</th>
+                            <th class="p-3 border border-slate-300">🏀 كُرَةُ السَّلَّةِ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-blue-50/40">
+                            <td class="p-3 border border-slate-300 font-black text-blue-800 text-lg bg-blue-100/60">👦 أَوْلَادٌ</td>
+                            <td class="p-2 border border-slate-300">
+                                <input type="number" dir="ltr" data-answer="11" class="discover-input w-16 h-12 text-center text-xl font-black border-2 border-slate-300 rounded-xl focus:outline-none focus:border-blue-500 bg-white">
+                            </td>
+                            <td class="p-2 border border-slate-300">
+                                <input type="number" dir="ltr" data-answer="3" class="discover-input w-16 h-12 text-center text-xl font-black border-2 border-slate-300 rounded-xl focus:outline-none focus:border-blue-500 bg-white">
+                            </td>
+                            <td class="p-2 border border-slate-300">
+                                <input type="number" dir="ltr" data-answer="7" class="discover-input w-16 h-12 text-center text-xl font-black border-2 border-slate-300 rounded-xl focus:outline-none focus:border-blue-500 bg-white">
+                            </td>
+                            <td class="p-2 border border-slate-300">
+                                <input type="number" dir="ltr" data-answer="5" class="discover-input w-16 h-12 text-center text-xl font-black border-2 border-slate-300 rounded-xl focus:outline-none focus:border-blue-500 bg-white">
+                            </td>
+                        </tr>
+                        <tr class="bg-pink-50/40">
+                            <td class="p-3 border border-slate-300 font-black text-pink-800 text-lg bg-pink-100/60">👧 بَنَاتٌ</td>
+                            <td class="p-2 border border-slate-300">
+                                <input type="number" dir="ltr" data-answer="0" class="discover-input w-16 h-12 text-center text-xl font-black border-2 border-slate-300 rounded-xl focus:outline-none focus:border-pink-500 bg-white">
+                            </td>
+                            <td class="p-2 border border-slate-300">
+                                <input type="number" dir="ltr" data-answer="3" class="discover-input w-16 h-12 text-center text-xl font-black border-2 border-slate-300 rounded-xl focus:outline-none focus:border-pink-500 bg-white">
+                            </td>
+                            <td class="p-2 border border-slate-300">
+                                <input type="number" dir="ltr" data-answer="4" class="discover-input w-16 h-12 text-center text-xl font-black border-2 border-slate-300 rounded-xl focus:outline-none focus:border-pink-500 bg-white">
+                            </td>
+                            <td class="p-2 border border-slate-300">
+                                <input type="number" dir="ltr" data-answer="10" class="discover-input w-16 h-12 text-center text-xl font-black border-2 border-slate-300 rounded-xl focus:outline-none focus:border-pink-500 bg-white">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <button onclick="checkDiscover()" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg px-8 py-3 rounded-2xl shadow-md transition">
+                    تَحَقَّقْ
+                </button>
+                <div id="counter-discover" class="bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl font-bold text-base">
+                    <span class="text-emerald-600">✓ الصَّوَابُ: <span class="ltr-num">0</span></span>
+                    <span class="mx-2 text-slate-400">|</span>
+                    <span class="text-rose-600">✗ الخَطَأُ: <span class="ltr-num">0</span></span>
+                </div>
+            </div>
+            <div id="feedback-discover" class="mt-3 text-base font-bold"></div>
+        </section>
+
+        <!-- 2. محطة أُنْجِزُ -->
+        <section id="sec-practice" class="bg-white rounded-3xl p-5 sm:p-8 card-shadow border-2 border-emerald-200">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="section-badge bg-emerald-400 text-emerald-950 font-black text-xl px-5 py-2 rounded-2xl inline-flex items-center gap-2">
+                    <span>✏️</span> أُنْجِزُ
+                </span>
+            </div>
+
+            <div class="space-y-1 mb-5">
+                <p class="text-lg font-extrabold text-slate-800">
+                    <span class="ltr-num">1.</span> لَاحِظِ الْمِثَالَ وَأَكْمِلْ مَلْءَ الْجَدْوَلِ .
+                </p>
+                <p class="text-lg font-extrabold text-slate-800">
+                    <span class="ltr-num">2.</span> أَكْمِلِ الْجَدْوَلَ بِوَضْعِ الْعَلَامَةِ (<span class="ltr-num font-black text-indigo-600">×</span>) فِي الْخَانَةِ الْمُنَاسِبَةِ .
+                </p>
+            </div>
+
+            <!-- بطاقات الأدوات المدرسية وأسعارها -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+                <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-3 text-center">
+                    <div class="text-4xl mb-1">📒</div>
+                    <div class="font-extrabold text-slate-800">الكُرَّاسُ</div>
+                    <div class="text-violet-700 font-black text-lg mt-1"><span class="ltr-num">50</span> دِينَارًا</div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 text-center">
+                    <div class="text-4xl mb-1">✏️</div>
+                    <div class="font-extrabold text-slate-800">المُبْرَاةُ</div>
+                    <div class="text-sky-700 font-black text-lg mt-1"><span class="ltr-num">25</span> دِينَارًا</div>
+                </div>
+                <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3 text-center">
+                    <div class="text-4xl mb-1">🧽</div>
+                    <div class="font-extrabold text-slate-800">المُمْحَاةُ</div>
+                    <div class="text-pink-700 font-black text-lg mt-1"><span class="ltr-num">20</span> دِينَارًا</div>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 text-center">
+                    <div class="text-4xl mb-1">✂️</div>
+                    <div class="font-extrabold text-slate-800">المِقَصُّ</div>
+                    <div class="text-amber-700 font-black text-lg mt-1"><span class="ltr-num">35</span> دِينَارًا</div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-center col-span-2 sm:col-span-1">
+                    <div class="text-4xl mb-1">🖍️</div>
+                    <div class="font-extrabold text-slate-800">الأَلْوَانُ</div>
+                    <div class="text-emerald-700 font-black text-lg mt-1"><span class="ltr-num">65</span> دِينَارًا</div>
+                </div>
+            </div>
+
+            <p class="text-sm font-bold text-slate-500 mb-2">💡 اِنْقُرْ عَلَى الْخَانَةِ الْمُنَاسِبَةِ لِوَضْعِ أَوْ إِزَالَةِ الْعَلَامَةِ (<span class="ltr-num">×</span>).</p>
+
+            <!-- شبكة الجدول التفاعلي -->
+            <div class="overflow-x-auto rounded-2xl border-2 border-slate-200 mb-5">
+                <table class="w-full text-center border-collapse min-w-[500px]" id="price-grid-table">
+                    <thead>
+                        <tr class="bg-emerald-100 text-slate-800 text-base font-extrabold">
+                            <th class="p-3 border border-slate-300 bg-emerald-200/70">الأَدَاةُ / الثَّمَنُ</th>
+                            <th class="p-3 border border-slate-300">📒 الكُرَّاسُ</th>
+                            <th class="p-3 border border-slate-300">✏️ المُبْرَاةُ</th>
+                            <th class="p-3 border border-slate-300">🧽 المُمْحَاةُ</th>
+                            <th class="p-3 border border-slate-300">✂️ المِقَصُّ</th>
+                            <th class="p-3 border border-slate-300">🖍️ الأَلْوَانُ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="price-grid-body">
+                        <!-- يُبنى ديناميكياً عبر JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <button onclick="checkPractice()" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg px-8 py-3 rounded-2xl shadow-md transition">
+                    تَحَقَّقْ
+                </button>
+                <div id="counter-practice" class="bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl font-bold text-base">
+                    <span class="text-emerald-600">✓ الصَّوَابُ: <span class="ltr-num">0</span></span>
+                    <span class="mx-2 text-slate-400">|</span>
+                    <span class="text-rose-600">✗ الخَطَأُ: <span class="ltr-num">0</span></span>
+                </div>
+            </div>
+            <div id="feedback-practice" class="mt-3 text-base font-bold"></div>
+        </section>
+
+        <!-- 3. بطاقة تَعَلَّمْتُ -->
+        <section class="bg-gradient-to-l from-amber-100 via-yellow-50 to-orange-100 rounded-3xl p-6 sm:p-8 border-4 border-amber-400 card-shadow text-center">
+            <div class="inline-flex items-center gap-2 bg-amber-400 text-amber-950 font-black text-xl px-6 py-2 rounded-full mb-4 shadow-sm">
+                <span>💡</span> تَعَلَّمْتُ
+            </div>
+            <p class="text-2xl sm:text-3xl font-black text-slate-900 leading-relaxed">
+                لِتَعْيِينِ خَانَةٍ فِي الْجَدْوَلِ أُلَاحِظُ تَقَاطُعَ السَّطْرِ وَالْعَمُودِ .
+            </p>
+        </section>
+
+        <!-- 4. محطة أَتَمَرَّنُ -->
+        <section id="sec-exercises" class="bg-white rounded-3xl p-5 sm:p-8 card-shadow border-2 border-indigo-200 space-y-10">
+            <div class="flex items-center gap-3">
+                <span class="section-badge bg-indigo-500 text-white font-black text-xl px-5 py-2 rounded-2xl inline-flex items-center gap-2">
+                    <span>📚</span> أَتَمَرَّنُ
+                </span>
+            </div>
+
+            <!-- التمرين 1: برنامج الأنشطة في قاعة الرياضة -->
+            <div>
+                <p class="text-lg sm:text-xl font-extrabold text-slate-800 mb-3">
+                    <span class="ltr-num">1.</span> بَرْنَامَجُ الأَنْشِطَةِ فِي قَاعَةِ الرِّيَاضَةِ . أَكْمِلْ مَلْءَ الْجَدْوَلِ .
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mb-4">
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 font-bold text-base">السَّبْتُ : الْمُصَارَعَةُ</div>
+                    <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-2.5 font-bold text-base">الاثْنَيْنِ : الْجُمْبَازُ (مِثَالٌ مَحْلُولٌ)</div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 font-bold text-base">الثُّلَاثَاءُ : كُرَةُ اليَدِ</div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 font-bold text-base">الأَرْبِعَاءُ : الكُرَةُ الطَّائِرَةُ</div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 font-bold text-base">الخَمِيسُ : كُرَةُ السَّلَّةِ</div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border-2 border-slate-200 mb-4">
+                    <table class="w-full text-center border-collapse min-w-[680px]">
+                        <thead>
+                            <tr class="bg-indigo-100 text-indigo-950 font-extrabold text-base">
+                                <th class="p-3 border border-slate-300 bg-indigo-200/70">الْيَوْمُ</th>
+                                <th class="p-2 border border-slate-300">السَّبْتُ</th>
+                                <th class="p-2 border border-slate-300">الأَحَدُ</th>
+                                <th class="p-2 border border-slate-300">الاثْنَيْنِ</th>
+                                <th class="p-2 border border-slate-300">الثُّلَاثَاءُ</th>
+                                <th class="p-2 border border-slate-300">الأَرْبِعَاءُ</th>
+                                <th class="p-2 border border-slate-300">الخَمِيسُ</th>
+                                <th class="p-2 border border-slate-300">الجُمُعَةُ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-3 border border-slate-300 font-black bg-slate-50">الرِّيَاضَةُ</td>
+                                <td class="p-2 border border-slate-300">
+                                    <select data-answer="الْمُصَارَعَةُ" class="ex1-select w-full p-2 border-2 border-slate-300 rounded-xl font-bold text-sm bg-white focus:border-indigo-500 outline-none">
+                                        <option value="">-- اخْتَرْ --</option>
+                                        <option value="الْمُصَارَعَةُ">الْمُصَارَعَةُ</option>
+                                        <option value="الْجُمْبَازُ">الْجُمْبَازُ</option>
+                                        <option value="كُرَةُ اليَدِ">كُرَةُ اليَدِ</option>
+                                        <option value="الكُرَةُ الطَّائِرَةُ">الكُرَةُ الطَّائِرَةُ</option>
+                                        <option value="كُرَةُ السَّلَّةِ">كُرَةُ السَّلَّةِ</option>
+                                        <option value="رَاحَةٌ / فَاَرِغٌ">رَاحَةٌ / فَاَرِغٌ</option>
+                                    </select>
+                                </td>
+                                <td class="p-2 border border-slate-300">
+                                    <select data-answer="رَاحَةٌ / فَاَرِغٌ" class="ex1-select w-full p-2 border-2 border-slate-300 rounded-xl font-bold text-sm bg-white focus:border-indigo-500 outline-none">
+                                        <option value="">-- اخْتَرْ --</option>
+                                        <option value="الْمُصَارَعَةُ">الْمُصَارَعَةُ</option>
+                                        <option value="الْجُمْبَازُ">الْجُمْبَازُ</option>
+                                        <option value="كُرَةُ اليَدِ">كُرَةُ اليَدِ</option>
+                                        <option value="الكُرَةُ الطَّائِرَةُ">الكُرَةُ الطَّائِرَةُ</option>
+                                        <option value="كُرَةُ السَّلَّةِ">كُرَةُ السَّلَّةِ</option>
+                                        <option value="رَاحَةٌ / فَاَرِغٌ">رَاحَةٌ / فَاَرِغٌ</option>
+                                    </select>
+                                </td>
+                                <td class="p-2 border border-slate-300 bg-emerald-50 font-black text-emerald-700 text-sm">
+                                    الْجُمْبَازُ ✓
+                                </td>
+                                <td class="p-2 border border-slate-300">
+                                    <select data-answer="كُرَةُ اليَدِ" class="ex1-select w-full p-2 border-2 border-slate-300 rounded-xl font-bold text-sm bg-white focus:border-indigo-500 outline-none">
+                                        <option value="">-- اخْتَرْ --</option>
+                                        <option value="الْمُصَارَعَةُ">الْمُصَارَعَةُ</option>
+                                        <option value="الْجُمْبَازُ">الْجُمْبَازُ</option>
+                                        <option value="كُرَةُ اليَدِ">كُرَةُ اليَدِ</option>
+                                        <option value="الكُرَةُ الطَّائِرَةُ">الكُرَةُ الطَّائِرَةُ</option>
+                                        <option value="كُرَةُ السَّلَّةِ">كُرَةُ السَّلَّةِ</option>
+                                        <option value="رَاحَةٌ / فَاَرِغٌ">رَاحَةٌ / فَاَرِغٌ</option>
+                                    </select>
+                                </td>
+                                <td class="p-2 border border-slate-300">
+                                    <select data-answer="الكُرَةُ الطَّائِرَةُ" class="ex1-select w-full p-2 border-2 border-slate-300 rounded-xl font-bold text-sm bg-white focus:border-indigo-500 outline-none">
+                                        <option value="">-- اخْتَرْ --</option>
+                                        <option value="الْمُصَارَعَةُ">الْمُصَارَعَةُ</option>
+                                        <option value="الْجُمْبَازُ">الْجُمْبَازُ</option>
+                                        <option value="كُرَةُ اليَدِ">كُرَةُ اليَدِ</option>
+                                        <option value="الكُرَةُ الطَّائِرَةُ">الكُرَةُ الطَّائِرَةُ</option>
+                                        <option value="كُرَةُ السَّلَّةِ">كُرَةُ السَّلَّةِ</option>
+                                        <option value="رَاحَةٌ / فَاَرِغٌ">رَاحَةٌ / فَاَرِغٌ</option>
+                                    </select>
+                                </td>
+                                <td class="p-2 border border-slate-300">
+                                    <select data-answer="كُرَةُ السَّلَّةِ" class="ex1-select w-full p-2 border-2 border-slate-300 rounded-xl font-bold text-sm bg-white focus:border-indigo-500 outline-none">
+                                        <option value="">-- اخْتَرْ --</option>
+                                        <option value="الْمُصَارَعَةُ">الْمُصَارَعَةُ</option>
+                                        <option value="الْجُمْبَازُ">الْجُمْبَازُ</option>
+                                        <option value="كُرَةُ اليَدِ">كُرَةُ اليَدِ</option>
+                                        <option value="الكُرَةُ الطَّائِرَةُ">الكُرَةُ الطَّائِرَةُ</option>
+                                        <option value="كُرَةُ السَّلَّةِ">كُرَةُ السَّلَّةِ</option>
+                                        <option value="رَاحَةٌ / فَاَرِغٌ">رَاحَةٌ / فَاَرِغٌ</option>
+                                    </select>
+                                </td>
+                                <td class="p-2 border border-slate-300">
+                                    <select data-answer="رَاحَةٌ / فَاَرِغٌ" class="ex1-select w-full p-2 border-2 border-slate-300 rounded-xl font-bold text-sm bg-white focus:border-indigo-500 outline-none">
+                                        <option value="">-- اخْتَرْ --</option>
+                                        <option value="الْمُصَارَعَةُ">الْمُصَارَعَةُ</option>
+                                        <option value="الْجُمْبَازُ">الْجُمْبَازُ</option>
+                                        <option value="كُرَةُ اليَدِ">كُرَةُ اليَدِ</option>
+                                        <option value="الكُرَةُ الطَّائِرَةُ">الكُرَةُ الطَّائِرَةُ</option>
+                                        <option value="كُرَةُ السَّلَّةِ">كُرَةُ السَّلَّةِ</option>
+                                        <option value="رَاحَةٌ / فَاَرِغٌ">رَاحَةٌ / فَاَرِغٌ</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button onclick="checkEx1()" class="btn-bounce bg-indigo-500 hover:bg-indigo-600 text-white font-black text-base px-7 py-2.5 rounded-2xl shadow-md transition">
+                    تَحَقَّقْ (التَّمْرِينُ <span class="ltr-num">1</span>)
+                </button>
+                <div id="feedback-ex1" class="mt-2 text-base font-bold"></div>
+            </div>
+
+            <hr class="border-slate-200 border-dashed border-2">
+
+            <!-- التمرين 2: برنامج قاعة الإعلام الآلي -->
+            <div>
+                <p class="text-lg sm:text-xl font-extrabold text-slate-800 mb-3">
+                    <span class="ltr-num">2.</span> أَكْمِلْ مَلْءَ الْفَرَاغَاتِ بِالْأَيَّامِ : الأَحَدُ ، الاثْنَيْنِ ، الأَرْبِعَاءُ ، الخَمِيسُ .
+                </p>
+
+                <div class="max-w-md mx-auto overflow-hidden rounded-2xl border-2 border-sky-200 mb-5 shadow-sm">
+                    <div class="bg-sky-500 text-white font-black text-center py-2 text-lg">
+                        💻 بَرْنَامَجُ قَاعَةِ الإِعْلَامِ الآلِي
+                    </div>
+                    <table class="w-full text-center border-collapse">
+                        <thead>
+                            <tr class="bg-sky-100 font-extrabold text-slate-800">
+                                <th class="p-2.5 border border-sky-200">الْيَوْمُ</th>
+                                <th class="p-2.5 border border-sky-200">الْقِسْمُ</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-bold">
+                            <tr>
+                                <td class="p-2 border border-sky-200">الأَحَدُ</td>
+                                <td class="p-2 border border-sky-200">السَّنَةُ <span class="ltr-num">1</span> وَالسَّنَةُ <span class="ltr-num">2</span></td>
+                            </tr>
+                            <tr class="bg-sky-50/50">
+                                <td class="p-2 border border-sky-200">الاثْنَيْنِ</td>
+                                <td class="p-2 border border-sky-200">السَّنَةُ <span class="ltr-num">5</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-sky-200">الأَرْبِعَاءُ</td>
+                                <td class="p-2 border border-sky-200">السَّنَةُ <span class="ltr-num">4</span></td>
+                            </tr>
+                            <tr class="bg-sky-50/50">
+                                <td class="p-2 border border-sky-200">الخَمِيسُ</td>
+                                <td class="p-2 border border-sky-200">السَّنَةُ <span class="ltr-num">3</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 text-lg sm:text-xl font-bold leading-loose text-slate-800 mb-4">
+                    يَشْغَلُ قَاعَةَ الْإِعْلَامِ الآلِي يَوْمَ
+                    <select data-answer="الأَحَدُ" class="ex2-select inline-block mx-1 p-1.5 border-2 border-indigo-300 rounded-xl bg-white font-black text-indigo-700">
+                        <option value="">-- اخْتَرِ اليَوْمَ --</option>
+                        <option value="الأَحَدُ">الأَحَدُ</option>
+                        <option value="الاثْنَيْنِ">الاثْنَيْنِ</option>
+                        <option value="الأَرْبِعَاءُ">الأَرْبِعَاءُ</option>
+                        <option value="الخَمِيسُ">الخَمِيسُ</option>
+                    </select>
+                    قِسْمُ السَّنَةِ الأُولَى وَالثَّانِيَةِ، وَيَوْمَ
+                    <select data-answer="الاثْنَيْنِ" class="ex2-select inline-block mx-1 p-1.5 border-2 border-indigo-300 rounded-xl bg-white font-black text-indigo-700">
+                        <option value="">-- اخْتَرِ اليَوْمَ --</option>
+                        <option value="الأَحَدُ">الأَحَدُ</option>
+                        <option value="الاثْنَيْنِ">الاثْنَيْنِ</option>
+                        <option value="الأَرْبِعَاءُ">الأَرْبِعَاءُ</option>
+                        <option value="الخَمِيسُ">الخَمِيسُ</option>
+                    </select>
+                    قِسْمُ السَّنَةِ الخَامِسَةِ، وَيَوْمَ
+                    <select data-answer="الأَرْبِعَاءُ" class="ex2-select inline-block mx-1 p-1.5 border-2 border-indigo-300 rounded-xl bg-white font-black text-indigo-700">
+                        <option value="">-- اخْتَرِ اليَوْمَ --</option>
+                        <option value="الأَحَدُ">الأَحَدُ</option>
+                        <option value="الاثْنَيْنِ">الاثْنَيْنِ</option>
+                        <option value="الأَرْبِعَاءُ">الأَرْبِعَاءُ</option>
+                        <option value="الخَمِيسُ">الخَمِيسُ</option>
+                    </select>
+                    قِسْمُ السَّنَةِ الرَّابِعَةِ، وَيَوْمَ
+                    <select data-answer="الخَمِيسُ" class="ex2-select inline-block mx-1 p-1.5 border-2 border-indigo-300 rounded-xl bg-white font-black text-indigo-700">
+                        <option value="">-- اخْتَرِ اليَوْمَ --</option>
+                        <option value="الأَحَدُ">الأَحَدُ</option>
+                        <option value="الاثْنَيْنِ">الاثْنَيْنِ</option>
+                        <option value="الأَرْبِعَاءُ">الأَرْبِعَاءُ</option>
+                        <option value="الخَمِيسُ">الخَمِيسُ</option>
+                    </select>
+                    قِسْمُ السَّنَةِ الثَّالِثَةِ .
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="checkEx2()" class="btn-bounce bg-indigo-500 hover:bg-indigo-600 text-white font-black text-base px-7 py-2.5 rounded-2xl shadow-md transition">
+                        تَحَقَّقْ (التَّمْرِينُ <span class="ltr-num">2</span>)
+                    </button>
+                    <div id="counter-exercises" class="bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl font-bold text-base">
+                        <span class="text-emerald-600">✓ الصَّوَابُ: <span class="ltr-num">0</span></span>
+                        <span class="mx-2 text-slate-400">|</span>
+                        <span class="text-rose-600">✗ الخَطَأُ: <span class="ltr-num">0</span></span>
+                    </div>
+                </div>
+                <div id="feedback-ex2" class="mt-2 text-base font-bold"></div>
+            </div>
+        </section>
+
+        <!-- 5. محطة أَبْحَثُ -->
+        <section id="sec-search" class="bg-white rounded-3xl p-5 sm:p-8 card-shadow border-2 border-purple-200">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="section-badge bg-purple-500 text-white font-black text-xl px-5 py-2 rounded-2xl inline-flex items-center gap-2">
+                    <span>🧩</span> أَبْحَثُ
+                </span>
+            </div>
+
+            <p class="text-lg sm:text-xl font-extrabold text-slate-800 mb-6">
+                لَاحِظِ الانْتِظَامَ ثُمَّ اكْتُبِ الْعَدَدَ النَّاقِصَ .
+            </p>
+
+            <!-- المتتالية باتجاه LTR الصارم -->
+            <div class="flex items-center justify-center flex-wrap gap-3 sm:gap-5 mb-6" dir="ltr">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-purple-100 border-2 border-purple-300 flex items-center justify-center text-2xl sm:text-3xl font-black text-purple-800 shadow-sm">
+                    10
+                </div>
+                <span class="text-2xl font-black text-purple-400">➔</span>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-purple-100 border-2 border-purple-300 flex items-center justify-center text-2xl sm:text-3xl font-black text-purple-800 shadow-sm">
+                    30
+                </div>
+                <span class="text-2xl font-black text-purple-400">➔</span>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-purple-100 border-2 border-purple-300 flex items-center justify-center text-2xl sm:text-3xl font-black text-purple-800 shadow-sm">
+                    50
+                </div>
+                <span class="text-2xl font-black text-purple-400">➔</span>
+                <input type="number" dir="ltr" id="search-input" data-answer="70" class="w-20 h-16 sm:w-24 sm:h-20 rounded-2xl border-4 border-purple-400 text-center text-2xl sm:text-3xl font-black text-purple-900 bg-white focus:outline-none focus:border-purple-600 shadow-inner">
+                <span class="text-2xl font-black text-purple-400">➔</span>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-purple-100 border-2 border-purple-300 flex items-center justify-center text-2xl sm:text-3xl font-black text-purple-800 shadow-sm">
+                    90
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <button onclick="checkSearch()" class="btn-bounce bg-purple-500 hover:bg-purple-600 text-white font-black text-lg px-8 py-3 rounded-2xl shadow-md transition">
+                    تَحَقَّقْ
+                </button>
+                <div id="counter-search" class="bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl font-bold text-base">
+                    <span class="text-emerald-600">✓ الصَّوَابُ: <span class="ltr-num">0</span></span>
+                    <span class="mx-2 text-slate-400">|</span>
+                    <span class="text-rose-600">✗ الخَطَأُ: <span class="ltr-num">0</span></span>
+                </div>
+            </div>
+            <div id="feedback-search" class="mt-3 text-base font-bold"></div>
+        </section>
+
+        <!-- 6. بطاقة حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ -->
+        <section class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
+            <h2 class="text-2xl sm:text-3xl font-black mb-6 flex items-center justify-center gap-2">
+                <span>📊</span> حَصِيلَةُ الدَّرْسِ وَالتَّقْيِيمُ الْعَامُّ
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center mb-8">
+                <!-- الصواب -->
+                <div class="bg-emerald-500/20 border-2 border-emerald-400/50 rounded-2xl p-5">
+                    <div class="text-emerald-300 font-bold text-lg mb-1">✓ الإِجَابَاتُ الصَّحِيحَةُ</div>
+                    <div id="total-correct" class="text-5xl font-black text-emerald-400 ltr-num">0</div>
+                </div>
+
+                <!-- دائرة النسبة المئوية -->
+                <div class="flex flex-col items-center justify-center">
+                    <div class="relative w-36 h-36">
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#334155" stroke-width="12" />
+                            <circle id="gauge-progress" class="gauge-circle" cx="60" cy="60" r="50" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span id="total-percent" class="text-3xl font-black ltr-num text-white">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الخطأ -->
+                <div class="bg-rose-500/20 border-2 border-rose-400/50 rounded-2xl p-5">
+                    <div class="text-rose-300 font-bold text-lg mb-1">✗ الإِجَابَاتُ الخَاطِئَةُ</div>
+                    <div id="total-wrong" class="text-5xl font-black text-rose-400 ltr-num">0</div>
+                </div>
+            </div>
+
+            <!-- الملاحظة التشجيعية -->
+            <div id="final-note" class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl py-4 px-6 text-xl font-black text-amber-300 mb-6">
+                أَجِبْ عَنِ التَّمَارِينِ وَاضْغَطْ عَلَى «تَحَقَّقْ» لِرُؤْيَةِ نَتِيجَتِكَ !
+            </div>
+
+            <button onclick="resetAll()" class="btn-bounce bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-lg px-8 py-3.5 rounded-2xl shadow-lg transition inline-flex items-center gap-2">
+                <span>🔄</span> إِعَادَةُ الْمُحَاوَلَةِ مِنْ جَدِيدٍ
+            </button>
+        </section>
+
+        <!-- زر العودة إلى الفهرس -->
+        <a href="../../../index.html" class="btn-back-home">← العودة إلى الفهرس</a>
+
+    </main>
+
+    <!-- ========================================
+         سكريبت الحماية — قفل الاشتراك الإجباري
+         ======================================== -->
+    <script>
+        const CHANNEL_ID = "-1004456852024";
+        const tg = window.Telegram?.WebApp;
+        if (tg) { tg.ready(); tg.expand(); }
+
+        async function verifySubscription() {
+            const statusMsg = document.getElementById('sub-status-msg');
+            statusMsg.style.color = "#0288d1";
+            statusMsg.textContent = "جَارِي التَّحَقُّقُ مِنَ الاِشْتِرَاكِ...";
+
+            let userId = null;
+            if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                userId = tg.initDataUnsafe.user.id;
+            }
+
+            if (!userId) {
+                statusMsg.style.color = "#e65100";
+                statusMsg.textContent = "يُرْجَى فَتْحُ التَّطْبِيقِ دَاخِلَ تِلْيِجْرَام لِلتَّحَقُّقِ.";
+                return;
+            }
+
+            try {
+                const url = `https://interactive-lessons-nine.vercel.app/api/check-subscription?userId=${userId}&channelId=${CHANNEL_ID}`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.isSubscribed) {
+                    statusMsg.style.color = "#2e7d32";
+                    statusMsg.textContent = "تَمَّ التَّأَكُّدُ بِنَجَاحٍ! جَارِي فَتْحُ الدَّرْسِ...";
+                    setTimeout(() => {
+                        document.getElementById('sub-lock-screen').style.display = 'none';
+                    }, 600);
+                } else {
+                    statusMsg.style.color = "#c62828";
+                    statusMsg.textContent = "لَمْ تَنْتَسِبْ إِلَى الْقَنَاةِ بَعْدُ، يُرْجَى الاِنْضِمَامُ أَوَّلًا.";
+                }
+            } catch (error) {
+                statusMsg.style.color = "#c62828";
+                statusMsg.textContent = "حَدَثَ خَطَأٌ فِي الاِتِّصَالِ، حَاوِلْ مَرَّةً أُخْرَى.";
+            }
+        }
+
+        window.addEventListener('load', () => {
+            verifySubscription();
+        });
+    </script>
+
+    <!-- ========================================
+         سكريبت الدرس الأصلي
+         ======================================== -->
+    <script>
+        // تخزين نتائج كل محطة
+        const stats = {
+            discover: { correct: 0, wrong: 0 },
+            practice: { correct: 0, wrong: 0 },
+            ex1: { correct: 0, wrong: 0 },
+            ex2: { correct: 0, wrong: 0 },
+            search: { correct: 0, wrong: 0 }
+        };
+
+        // بيانات جدول الأسعار في قسم أُنْجِزُ
+        const pricesRows = [
+            { price: '65', label: '65 دِينَارًا', correctCol: 4, prefilled: true }, // الألوان (مثال محلول)
+            { price: '50', label: '50 دِينَارًا', correctCol: 0, prefilled: false }, // الكراس
+            { price: '35', label: '35 دِينَارًا', correctCol: 3, prefilled: false }, // المقص
+            { price: '25', label: '25 دِينَارًا', correctCol: 1, prefilled: false }, // المبراة
+            { price: '20', label: '20 دِينَارًا', correctCol: 2, prefilled: false }  // الممحاة
+        ];
+
+        // بناء جدول الأسعار التفاعلي عند تحميل الصفحة
+        function buildPriceGrid() {
+            const tbody = document.getElementById('price-grid-body');
+            tbody.innerHTML = '';
+            pricesRows.forEach((row, rIdx) => {
+                const tr = document.createElement('tr');
+                tr.className = rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+
+                const th = document.createElement('td');
+                th.className = 'p-3 border border-slate-300 font-black text-slate-800 text-lg bg-emerald-50/60';
+                th.innerHTML = `<span class="ltr-num">${row.price}</span> دِينَارًا`;
+                tr.appendChild(th);
+
+                for (let cIdx = 0; cIdx < 5; cIdx++) {
+                    const td = document.createElement('td');
+                    td.className = 'p-2 border border-slate-300 h-14 text-2xl font-black cursor-pointer cell-mark';
+                    td.dataset.row = rIdx;
+                    td.dataset.col = cIdx;
+
+                    if (row.prefilled && cIdx === row.correctCol) {
+                        td.innerHTML = '<span class="text-emerald-600 ltr-num">×</span>';
+                        td.dataset.marked = 'true';
+                        td.classList.add('locked', 'bg-emerald-50', 'cursor-default');
+                    } else if (row.prefilled) {
+                        td.dataset.marked = 'false';
+                        td.classList.add('locked', 'bg-slate-100/50', 'cursor-default');
+                    } else {
+                        td.dataset.marked = 'false';
+                        td.addEventListener('click', () => {
+                            if (td.dataset.marked === 'true') {
+                                td.dataset.marked = 'false';
+                                td.innerHTML = '';
+                                td.classList.remove('bg-indigo-100', 'text-indigo-700');
+                            } else {
+                                td.dataset.marked = 'true';
+                                td.innerHTML = '<span class="ltr-num">×</span>';
+                                td.classList.add('bg-indigo-100', 'text-indigo-700');
+                            }
+                            td.classList.remove('bg-emerald-200', 'text-emerald-800', 'bg-rose-200', 'text-rose-800');
+                        });
+                    }
+                    tr.appendChild(td);
+                }
+                tbody.appendChild(tr);
+            });
+        }
+
+        // تحديث عداد قسم معين والتقييم الكلي
+        function updateCounterUI(id, c, w) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = `
+                <span class="text-emerald-600">✓ الصَّوَابُ: <span class="ltr-num">${c}</span></span>
+                <span class="mx-2 text-slate-400">|</span>
+                <span class="text-rose-600">✗ الخَطَأُ: <span class="ltr-num">${w}</span></span>
+            `;
+        }
+
+        function updateGlobalScore() {
+            const totalC = stats.discover.correct + stats.practice.correct + stats.ex1.correct + stats.ex2.correct + stats.search.correct;
+            const totalW = stats.discover.wrong + stats.practice.wrong + stats.ex1.wrong + stats.ex2.wrong + stats.search.wrong;
+            const totalAll = totalC + totalW;
+            const percent = totalAll > 0 ? Math.min(100, Math.round((totalC / totalAll) * 100)) : 0;
+
+            document.getElementById('total-correct').textContent = totalC;
+            document.getElementById('total-wrong').textContent = totalW;
+            document.getElementById('total-percent').textContent = `${percent}%`;
+
+            // تحريك الدائرة
+            const circle = document.getElementById('gauge-progress');
+            const circumference = 314.16;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            const noteEl = document.getElementById('final-note');
+            if (totalAll === 0) {
+                circle.style.stroke = '#38bdf8';
+                noteEl.textContent = 'أَجِبْ عَنِ التَّمَارِينِ وَاضْغَطْ عَلَى «تَحَقَّقْ» لِرُؤْيَةِ نَتِيجَتِكَ !';
+            } else if (percent >= 90) {
+                circle.style.stroke = '#10b981';
+                noteEl.textContent = '🌟 مُمْتَازٌ جِدًّا! أَنْتَ بَطَلُ الرِّيَاضِيَّاتِ!';
+            } else if (percent >= 70) {
+                circle.style.stroke = '#38bdf8';
+                noteEl.textContent = '👏 جَيِّدٌ جِدًّا! وَاصِلِ التَّمَيُّزَ!';
+            } else if (percent >= 50) {
+                circle.style.stroke = '#f59e0b';
+                noteEl.textContent = '👍 عَمَلٌ جَيِّدٌ! حَاوِلْ مُجَدَّدًا لِتَتَحَسَّنَ!';
+            } else {
+                circle.style.stroke = '#f43f5e';
+                noteEl.textContent = '💪 لَا بَأْسَ! رَاجِعِ الدَّرْسَ وَحَاوِلْ مَرَّةً أُخْرَى!';
+            }
+        }
+
+        // التحقق من قسم أَكْتَشِفُ
+        function checkDiscover() {
+            const inputs = document.querySelectorAll('.discover-input');
+            let c = 0, w = 0;
+            inputs.forEach(inp => {
+                const val = inp.value.trim();
+                const ans = inp.dataset.answer;
+                inp.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+                if (val !== '' && val === ans) {
+                    inp.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900');
+                    c++;
+                } else {
+                    inp.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+                    w++;
+                }
+            });
+            stats.discover = { correct: c, wrong: w };
+            updateCounterUI('counter-discover', c, w);
+            document.getElementById('feedback-discover').innerHTML = w === 0
+                ? '<span class="text-emerald-600">🎉 رَائِعٌ! جَمِيعُ إِجَابَاتِكَ صَحِيحَةٌ!</span>'
+                : '<span class="text-rose-600">💡 تَأَكَّدْ مِنَ الأَعْدَادِ المُلَوَّنَةِ بِالأَحْمَرِ (تَذَكَّرْ: لَا يُوجَدُ بَنَاتٌ فِي كُرَةِ الْقَدَمِ أَيْ <span class="ltr-num">0</span>).</span>';
+            updateGlobalScore();
+        }
+
+        // التحقق من قسم أُنْجِزُ
+        function checkPractice() {
+            let c = 0, w = 0;
+            pricesRows.forEach((row, rIdx) => {
+                if (row.prefilled) return; // تجاوز المثال المحلول
+                const rowCells = document.querySelectorAll(`#price-grid-body td[data-row="${rIdx}"]`);
+                let markedCorrectly = false;
+                let hasWrongMark = false;
+
+                rowCells.forEach((td, cIdx) => {
+                    const isMarked = td.dataset.marked === 'true';
+                    td.classList.remove('bg-emerald-200', 'text-emerald-800', 'bg-rose-200', 'text-rose-800', 'bg-indigo-100', 'text-indigo-700');
+                    if (isMarked && cIdx === row.correctCol) {
+                        td.classList.add('bg-emerald-200', 'text-emerald-800');
+                        markedCorrectly = true;
+                    } else if (isMarked && cIdx !== row.correctCol) {
+                        td.classList.add('bg-rose-200', 'text-rose-800');
+                        hasWrongMark = true;
+                    }
+                });
+
+                if (markedCorrectly && !hasWrongMark) {
+                    c++;
+                } else {
+                    w++;
+                }
+            });
+            stats.practice = { correct: c, wrong: w };
+            updateCounterUI('counter-practice', c, w);
+            document.getElementById('feedback-practice').innerHTML = w === 0
+                ? '<span class="text-emerald-600">🎉 أَحْسَنْتَ! كُلُّ عَلَامَاتِ (<span class="ltr-num">×</span>) فِي مَكَانِهَا الصَّحِيحِ!</span>'
+                : '<span class="text-rose-600">💡 رَاجِعْ ثَمَنَ كُلِّ أَدَاةٍ وَضَعْ عَلَامَةَ (<span class="ltr-num">×</span>) وَاحِدَةً فِي الْخَانَةِ الْمُنَاسِبَةِ.</span>';
+            updateGlobalScore();
+        }
+
+        // التحقق من التمرين 1 (أَتَمَرَّنُ)
+        function checkEx1() {
+            const selects = document.querySelectorAll('.ex1-select');
+            let c = 0, w = 0;
+            selects.forEach(sel => {
+                sel.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+                if (sel.value === sel.dataset.answer) {
+                    sel.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900');
+                    c++;
+                } else {
+                    sel.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+                    w++;
+                }
+            });
+            stats.ex1 = { correct: c, wrong: w };
+            updateCounterUI('counter-exercises', stats.ex1.correct + stats.ex2.correct, stats.ex1.wrong + stats.ex2.wrong);
+            document.getElementById('feedback-ex1').innerHTML = w === 0
+                ? '<span class="text-emerald-600">🎉 مُمْتَازٌ! بَرْنَامَجُ قَاعَةِ الرِّيَاضَةِ صَحِيحٌ تَمَامًا!</span>'
+                : '<span class="text-rose-600">💡 صَحِّحِ الْخَانَاتِ الْحَمْرَاءَ (الأَحَدُ وَالجُمُعَةُ: رَاحَةٌ / فَاَرِغٌ).</span>';
+            updateGlobalScore();
+        }
+
+        // التحقق من التمرين 2 (أَتَمَرَّنُ)
+        function checkEx2() {
+            const selects = document.querySelectorAll('.ex2-select');
+            let c = 0, w = 0;
+            selects.forEach(sel => {
+                sel.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+                if (sel.value === sel.dataset.answer) {
+                    sel.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900');
+                    c++;
+                } else {
+                    sel.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+                    w++;
+                }
+            });
+            stats.ex2 = { correct: c, wrong: w };
+            updateCounterUI('counter-exercises', stats.ex1.correct + stats.ex2.correct, stats.ex1.wrong + stats.ex2.wrong);
+            document.getElementById('feedback-ex2').innerHTML = w === 0
+                ? '<span class="text-emerald-600">🎉 أَحْسَنْتَ! جَمِيعُ الأَيَّامِ صَحِيحَةٌ!</span>'
+                : '<span class="text-rose-600">💡 انْظُرْ إِلَى جَدْوَلِ قَاعَةِ الإِعْلَامِ الآلِي وَصَحِّحِ الإِجَابَاتِ الْحَمْرَاءَ.</span>';
+            updateGlobalScore();
+        }
+
+        // التحقق من قسم أَبْحَثُ
+        function checkSearch() {
+            const inp = document.getElementById('search-input');
+            inp.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+            if (inp.value.trim() === '70') {
+                inp.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900');
+                stats.search = { correct: 1, wrong: 0 };
+                document.getElementById('feedback-search').innerHTML = '<span class="text-emerald-600">🎉 عَبْقَرِيٌّ! نُضِيفُ <span class="ltr-num">20</span> فِي كُلِّ مَرَّةٍ (<span class="ltr-num">50 + 20 = 70</span>).</span>';
+            } else {
+                inp.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+                stats.search = { correct: 0, wrong: 1 };
+                document.getElementById('feedback-search').innerHTML = '<span class="text-rose-600">💡 حَاوِلْ مَرَّةً أُخْرَى! الإِجَابَةُ الصَّحِيحَةُ هِيَ <span class="ltr-num">70</span> (نُضِيفُ <span class="ltr-num">20</span> فِي كُلِّ خُطْوَةٍ).</span>';
+            }
+            updateCounterUI('counter-search', stats.search.correct, stats.search.wrong);
+            updateGlobalScore();
+        }
+
+        // إعادة المحاولة من جديد
+        function resetAll() {
+            stats.discover = { correct: 0, wrong: 0 };
+            stats.practice = { correct: 0, wrong: 0 };
+            stats.ex1 = { correct: 0, wrong: 0 };
+            stats.ex2 = { correct: 0, wrong: 0 };
+            stats.search = { correct: 0, wrong: 0 };
+
+            document.querySelectorAll('input[type="number"]').forEach(inp => {
+                inp.value = '';
+                inp.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+            });
+            document.querySelectorAll('select').forEach(sel => {
+                sel.value = '';
+                sel.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+            });
+
+            buildPriceGrid();
+
+            ['counter-discover', 'counter-practice', 'counter-exercises', 'counter-search'].forEach(id => updateCounterUI(id, 0, 0));
+            ['feedback-discover', 'feedback-practice', 'feedback-ex1', 'feedback-ex2', 'feedback-search'].forEach(id => {
+                document.getElementById(id).innerHTML = '';
+            });
+
+            updateGlobalScore();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // تشغيل التهيئة عند فتح الصفحة
+        window.onload = function () {
+            buildPriceGrid();
+            updateGlobalScore();
+        };
+    </script>
+</body>
+</html>
+```[cite: 4, 5]
